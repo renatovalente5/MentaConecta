@@ -617,7 +617,7 @@ ${marca.demo ? '<p><strong>Esta é uma pré-visualização do site: os produtos,
 <h2>Prazos e entrega</h2>
 <p>${esc(marca.entrega[0].toUpperCase() + marca.entrega.slice(1))}, salvo indicação diferente no orçamento.</p>
 <h2 id="livre-resolucao">Livre resolução</h2>
-<p>Peças com o seu logótipo ou texto são feitas por medida: depois de aprovar a maquete e o orçamento, não há direito de livre resolução (Decreto-Lei n.º 24/2014, artigo 17.º, n.º 1, alínea c)). Em produtos sem personalização, tem 14 dias para resolver o contrato sem indicar o motivo. A garantia legal de conformidade de 3 anos mantém-se sempre.</p>
+<p>Peças com o seu logótipo ou texto são feitas por medida: depois de aprovar a maquete e o orçamento, não há direito de livre resolução (Decreto-Lei n.º 24/2014, artigo 17.º, n.º 1, alínea c)). Em produtos sem personalização, tem 14 dias para desistir da compra. A garantia legal de conformidade de 3 anos mantém-se sempre.</p>
 <h2>O seu logótipo</h2>
 <p>Quem encomenda garante que pode usar o logótipo e os textos que nos envia. Recusamos marcas de terceiros sem autorização.</p>
 <h2>Reclamações e litígios</h2>
