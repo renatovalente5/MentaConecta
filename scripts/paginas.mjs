@@ -341,7 +341,7 @@ export function paginaProduto(p) {
       ${fotos.map((fd, k) => `<button class="vistas__botao" type="button" data-ver="foto-${k}" aria-pressed="${k === 0}" aria-label="Fotografia ${k + 1}">${imagemDaFoto(fd, { tamanhos: '72px' })}</button>`).join('')}
       <button class="vistas__botao vistas__botao--simular" type="button" data-ver="simular" aria-pressed="false">${icone('pincel')}<span>Simular</span></button>
     </div>` : ''}
-    <p class="nota-desenho">${fotos.length ? 'Em «Simular» vê a cor e o seu logótipo; o tom exacto confirma-se na maquete.' : 'O desenho mostra o modelo e a cor; o tom exacto confirma-se na maquete.'}</p>
+    <p class="nota-desenho">${fotos.length ? 'Em «Simular» vê a cor e o seu logótipo; o tom exato confirma-se na maquete.' : 'O desenho mostra o modelo e a cor; o tom exato confirma-se na maquete.'}</p>
   </div>
   <form class="configurador" data-configurador novalidate>
     <p class="etiqueta">${esc(p.tipo)}</p>
@@ -649,7 +649,7 @@ export function paginaPrivacidade() {
 <h2>Onde está alojado o site</h2>
 <p>No GitHub Pages (GitHub, Inc., Estados Unidos), que regista o endereço IP de quem visita por razões de segurança. A transferência está coberta pelo Quadro de Privacidade de Dados UE-EUA.</p>
 <h2>Os seus direitos</h2>
-<p>Pode pedir acesso, rectificação, apagamento, limitação, portabilidade ou opor-se ao tratamento, pelos contactos acima. Pode também reclamar à Comissão Nacional de Protecção de Dados (www.cnpd.pt).</p>
+<p>Pode pedir acesso, retificação, apagamento, limitação, portabilidade ou opor-se ao tratamento, pelos contactos acima. Pode também reclamar à Comissão Nacional de Proteção de Dados (www.cnpd.pt).</p>
 </div></section>`;
   return pagina({ caminho: 'privacidade/', titulo: 'Política de privacidade', descricao: `Como a ${marca.nome} trata os seus dados: sem cookies, sem estatísticas; o orçamento e o logótipo ficam no seu aparelho.`, corpo, desenhos: [] });
 }
