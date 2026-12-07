@@ -377,16 +377,19 @@ html.menu-aberto { overflow: hidden; }
 .campo { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; font-weight: 600; }
 .campo input, .campo textarea { border: 1.5px solid var(--linha-campo); border-radius: 14px; padding: 10px 12px; background: var(--branco); font-weight: 400; }
 .campo textarea { min-height: 64px; resize: vertical; }
-/* Com o telemóvel em modo escuro, o browser pintaria de escuro o preenchimento automático e a pega da caixa de texto:
-   ficam como no modo claro. */
+/* Com o telemóvel em modo escuro, o browser pintaria de escuro o preenchimento automático: fica como no modo claro.
+   A pega da caixa de texto só se desenha no Safari, que a põe clara (quase invisível) no escuro; o Chromium mantém a
+   dele igual, e com esta regra dava-lhe uma caixa de 4 px (a pega desaparecia). */
 @media (prefers-color-scheme: dark) {
   .campo input:-webkit-autofill, .campo input:-webkit-autofill:hover, .campo input:-webkit-autofill:focus, .campo textarea:-webkit-autofill {
     -webkit-text-fill-color: #000; caret-color: #000; box-shadow: inset 0 0 0 100vmax #e8f0fe;
   }
+}
+@media (prefers-color-scheme: dark) { @supports (font: -apple-system-body) {
   .campo textarea::-webkit-resizer {
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M9.5 2.5 2.5 9.5M9.5 6 6 9.5' fill='none' stroke='%2386868D' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 3px bottom 3px / 9px 9px;
   }
-}
+} }
 .orcamento-vazio { padding: 28px 0; color: var(--tinta-2); text-align: center; }
 .orcamento-vazio .botao { margin-top: 14px; }
 .orc-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
