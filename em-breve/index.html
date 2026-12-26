@@ -87,7 +87,7 @@ h1 .p:nth-child(2) { animation-delay: .08s; }
 .rodape { justify-content: center; flex-wrap: wrap; gap: 6px 18px; color: var(--texto-2); font-size: .82rem; }
 .rodape a { text-underline-offset: 3px; }
 
-/* A faixa «Desenvolvido por R-Digital» (a peça de ~/Websites/_ferramentas/assinatura-r-digital, na versão 1.3.0): fecha a página, de um lado ao outro. */
+/* A faixa «Desenvolvido por R-Digital» (a peça de ~/Websites/_ferramentas/assinatura-r-digital, na versão 1.3.1): fecha a página, de um lado ao outro. */
 .rodape { padding-bottom: 0; }
 .assinatura-rd { flex: none; width: calc(100% + 2 * clamp(16px, 5vw, 56px)); margin: 16px calc(-1 * clamp(16px, 5vw, 56px)) 0; }
 /* A cor e o tamanho das letras são os do «©» de cada site: dão-se em .assinatura-rd, na folha dele. O fundo é um véu por cima da cor do rodapé. */
@@ -181,7 +181,7 @@ h1 .p:nth-child(2) { animation-delay: .08s; }
     // a faixa tem de fechar a página, de lado a lado. No Safari a tira entra já com 48 px de rodapé: com menos, via-se por baixo dos cantos redondos
     var f = faixa.getBoundingClientRect(), chao = rodape.getBoundingClientRect().top, c,
       fecha = f.bottom + scrollY >= html.scrollHeight - 1 && f.width >= html.clientWidth - 1,
-      quer = fecha && (cedo ? chao - pressa * 120 : f.top) <= innerHeight - (cedo ? 48 : 12) + .5;
+      quer = fecha && (posta && pressa > 0 || (cedo ? chao - pressa * 120 : f.top) <= innerHeight - (cedo ? 48 : 12) + .5); // depois de entrar, fica enquanto a página descer: há notícias mal medidas, e a cor piscava
     if (fecha === fechada && quer === posta) return;
     c = fecha ? cor() : '';
     cauda.style.color = c; cauda.style.display = c ? 'block' : 'none'; // a cauda está sempre posta: a meio de um impulso, o Safari já não a mostrava a tempo
@@ -202,7 +202,7 @@ h1 .p:nth-child(2) { animation-delay: .08s; }
   addEventListener('scroll', function () {
     var t = performance.now(), v = (scrollY - onde) / Math.max(16, Math.min(t - quando, 100));
     onde = scrollY; quando = t;
-    if (dedo) corre(t - largou < 200 ? Math.max(v, impulso) : v); else ver();
+    if (dedo && v) corre(t - largou < 200 ? Math.max(v, impulso) : v); else ver();
   }, { passive: true });
   if (cedo) ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(function (nome, i) {
     addEventListener(nome, function (e) {
