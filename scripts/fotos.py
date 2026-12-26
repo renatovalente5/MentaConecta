@@ -3,7 +3,8 @@
 
 O painel guarda cada fotografia como um JPEG em media/fotos/ (já reduzida no browser a 2048 px, sem
 EXIF). Aqui fazem-se as versões que o site serve: WebP com 480, 960 e 1600 px de largura (sem passar
-da largura do original; a de 480 faz-se sempre, é a da lista da família e a do painel), em
+da largura do original; a de 480 faz-se sempre, é a da lista da família e a do painel; e uma
+fotografia entre os 480 e os 960 tem também a do tamanho dela, para a página do artigo), em
 .cache/fotos/<nome>-<largura>.webp, e o manifesto .cache/fotos/manifesto.json, que o scripts/site.mjs
 lê para escrever as <img> e o gerar.mjs copia para _site/assets/fotos/.
 
@@ -55,7 +56,8 @@ def main():
             with Image.open(original) as im:
                 im = ImageOps.exif_transpose(im).convert('RGB')
                 largura, altura = im.size
-                larguras = sorted({w for w in LARGURAS if w <= largura} | {LARGURAS[0]})
+                larguras = sorted({w for w in LARGURAS if w <= largura} | {LARGURAS[0]}
+                                  | ({largura} if LARGURAS[0] < largura < LARGURAS[1] else set()))
                 for w in larguras:
                     destino = os.path.join(CACHE, f'{base}-{w}.webp')
                     if os.path.isfile(destino):

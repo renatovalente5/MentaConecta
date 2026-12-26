@@ -806,7 +806,10 @@ prova('paraOSite: pela posição e, com a mesma, pelo slug; sem posição vale 5
 
 /* ------------------------------------------------------------- ajudantes -- */
 grupo('os ajudantes que o painel também usa');
-prova('serializar: cada ficheiro de dados/ volta a gravar-se igual, byte a byte (JSON com um espaço, a terminação de cada um)', () => {
+/* No CI não: um ficheiro mudado à mão, com outros espaços, publica-se na mesma (e o painel, ao gravá-lo, arruma-o). */
+const NO_CI = process.env.GITHUB_ACTIONS === 'true';
+prova(`serializar: cada ficheiro de dados/ volta a gravar-se igual, byte a byte (JSON com um espaço, a terminação de cada um)${NO_CI ? ' (só fora do CI)' : ''}`, () => {
+  if (NO_CI) return;
   const { dados } = lerDados(RAIZ);
   for (const k of Object.keys(R.FICHEIROS)) assert.equal(R.serializar(JSON.parse(dados[k]), R.terminacaoDe(dados[k])), dados[k], k);
   for (const [n, t] of Object.entries(dados.artigos)) assert.equal(R.serializar(JSON.parse(t), R.terminacaoDe(t)), t, n);
@@ -977,7 +980,6 @@ prova('o que não se contorna (o WhatsApp mal escrito, um JSON partido): sai com
    um rascunho gravado no painel (com o lembrete do pack que o usa) ou um artigo com um erro (que o
    gerador esconde) não podem parar a publicação — é para isso que há a guarda e a neutralização. */
 grupo('os dados de hoje (dados/)');
-const NO_CI = process.env.GITHUB_ACTIONS === 'true';
 const HOJE = lerDados(RAIZ).dados;
 const PROBLEMAS_DE_HOJE = R.problemas(HOJE);
 const CONFERENCIA = conferir(RAIZ);

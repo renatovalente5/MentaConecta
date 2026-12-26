@@ -27,7 +27,7 @@ document.querySelectorAll('[data-kit]').forEach((kit) => {
   });
   kit.querySelector('[data-kit-juntar]').addEventListener('click', () => {
     const n = conta();
-    if (n < minimo) { aviso(`O mínimo são ${minimo} kits.`); return; }
+    if (n < minimo) { aviso(minimo === 1 ? 'O mínimo é 1 pack.' : `O mínimo são ${minimo} packs.`); return; }
     const cores = [...kit.querySelectorAll('[data-peca]')].map((p) => p.querySelector('input:checked').value);
     const hex = kit.querySelector('[data-peca] input:checked').dataset.hex;
     juntar({ tipo: 'kit', slug: kit.dataset.kit, pessoas: n, cores, hex });
