@@ -12,6 +12,8 @@ const html = document.documentElement;
 const reduz = matchMedia('(prefers-reduced-motion: reduce)');
 const IVA = P.iva ?? IVA_NORMAL;
 const unidade = P.unidade;
+/* A unidade é um texto da loja: nas notas com negrito, entra escapada. */
+const unidadeHtml = String(unidade).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 const $ = (s) => form.querySelector(s);
 const estado = { cor: $('input[name="cor"]:checked').value, q: minimo(P), escolhas: P.opcoes.map(() => 0), livre: false };
@@ -64,12 +66,12 @@ function porQuantidade(q, { livre }) {
 }
 function empurrao() {
   const q = estado.q;
-  if (q < minimo(P)) { nota.innerHTML = `O mínimo são <b>${minimo(P)} ${unidade}</b>. Para menos, pergunte-nos no WhatsApp.`; return; }
-  if (q > maximo(P)) { nota.innerHTML = `Acima de ${maximo(P)} ${unidade} fazemos um preço especial: junte ao orçamento e diga-nos.`; return; }
+  if (q < minimo(P)) { nota.innerHTML = `O mínimo são <b>${minimo(P)} ${unidadeHtml}</b>. Para menos, pergunte-nos no WhatsApp.`; return; }
+  if (q > maximo(P)) { nota.innerHTML = `Acima de ${maximo(P)} ${unidadeHtml} fazemos um preço especial: junte ao orçamento e diga-nos.`; return; }
   const s = seguinte(P, q);
   if (!s) { nota.textContent = 'Este é o melhor preço por unidade.'; return; }
   const agora = unitario(P, q, estado.escolhas), depois = unitario(P, s.q, estado.escolhas);
-  nota.innerHTML = `Com <b>${s.q} ${unidade}</b> fica a <b>${euros(depois)}/un.</b> (−${Math.round((1 - depois / agora) * 100)} %).`;
+  nota.innerHTML = `Com <b>${s.q} ${unidadeHtml}</b> fica a <b>${euros(depois)}/un.</b> (−${Math.round((1 - depois / agora) * 100)} %).`;
 }
 escaloes.addEventListener('change', (e) => { if (e.target.name === 'q') porQuantidade(Number(e.target.value), { livre: false }); });
 outra.addEventListener('input', () => { const q = Math.round(Number(outra.value)); if (q > 0) porQuantidade(q, { livre: true }); });
@@ -93,6 +95,7 @@ const sem = $('[data-preco-sem]'), com = $('[data-preco-com]'), un = $('[data-pr
 const barraSem = document.querySelector('[data-barra-sem]'), barraCom = document.querySelector('[data-barra-com]');
 let mostrado = { sem: null, com: null }, raf = 0, tAnuncio = 0;
 function contarAte(el, de, ate, dur = 520) {
+  if (!el) return; /* isento de IVA: não há segundo preço */
   if (de == null || reduz.matches || de === ate) { el.textContent = euros(ate); return; }
   const t0 = performance.now();
   const passo = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - (1 - p) ** 3; el.textContent = euros(Math.round(de + (ate - de) * e)); if (p < 1) raf = requestAnimationFrame(passo); };
@@ -102,17 +105,18 @@ function preco() {
   const t = total(P, estado.q, estado.escolhas);
   cancelAnimationFrame(raf);
   if (t == null) {
-    sem.textContent = '—'; com.textContent = '—'; un.textContent = `Abaixo do mínimo de ${minimo(P)} ${unidade}`;
+    sem.textContent = '—'; if (com) com.textContent = '—'; un.textContent = `Abaixo do mínimo de ${minimo(P)} ${unidade}`;
     rotulo.textContent = `${estado.q} ${unidade}`; mostrado = { sem: null, com: null }; return;
   }
   const ti = comIva(t, IVA), u = unitario(P, estado.q, estado.escolhas);
   contarAte(sem, mostrado.sem, t); contarAte(com, mostrado.com, ti);
-  if (barraSem) { barraSem.textContent = euros(t); barraCom.textContent = euros(ti); }
+  if (barraSem) barraSem.textContent = euros(t);
+  if (barraCom) barraCom.textContent = euros(ti);
   mostrado = { sem: t, com: ti };
-  un.textContent = `${euros(u)} + IVA por unidade · ${euros(comIva(u, IVA))} com IVA`;
+  un.textContent = IVA ? `${euros(u)} + IVA por unidade · ${euros(comIva(u, IVA))} com IVA` : `${euros(u)} por unidade`;
   rotulo.textContent = `${estado.q} ${unidade}${estado.livre && escalao(P, estado.q)?.q !== estado.q ? ` (preço do escalão de ${escalao(P, estado.q).q})` : ''}`;
   clearTimeout(tAnuncio);
-  tAnuncio = setTimeout(() => { leitor.textContent = `${estado.q} ${unidade}: ${euros(t)} mais IVA, ${euros(ti)} com IVA.`; }, 500);
+  tAnuncio = setTimeout(() => { leitor.textContent = `${estado.q} ${unidade}: ${euros(t)}${IVA ? ` mais IVA, ${euros(ti)} com IVA` : ', isento de IVA'}.`; }, 500);
 }
 
 /* ——— Juntar ao orçamento ——— */

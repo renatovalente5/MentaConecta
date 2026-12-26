@@ -12,6 +12,7 @@
  *     com a chave e a classe certas — e só isso;
  *   · a neutralização (o que o gerador esconde) e o que vai para o site (rascunhos, famílias vazias,
  *     packs com artigos que não estão no site);
+ *   · as páginas repetidas (o mesmo título, a mesma descrição), que a auditoria recusava sem o dizer a ninguém;
  *   · a guarda sai com 1 só pelo que não se contorna;
  *   · os dados de hoje (dados/) não têm nenhum problema, e cada ficheiro volta a gravar-se igual, byte
  *     a byte;
@@ -149,7 +150,7 @@ prova('corre fora do Node (num contexto só com o JavaScript e o TextEncoder) e 
 const USADAS = ['problemas', 'problemasDoArtigo', 'problemasDaMarca', 'problemasDasFamilias', 'problemasDasCores', 'problemasDosPacks', 'problemasDasDuvidas',
   'mudancasBloqueadas', 'neutralizar', 'paraOSite', 'descreverEfeitos', 'ordenarComo', 'serializar', 'terminacaoDe', 'gerarSlug', 'slugValido', 'slugDoFicheiro',
   'ficheiroDoArtigo', 'noSite', 'ordemDe', 'nomeDoArtigo', 'familiasDe', 'coresEmUso', 'textoDoHorario', 'nifValido', 'emailValido', 'numeroPortugues',
-  'eTelemovel', 'whatsappValido', 'corValida', 'horaValida', 'redeValida', 'mesmoValor', 'alegacaoDe'];
+  'eTelemovel', 'whatsappValido', 'corValida', 'horaValida', 'redeValida', 'mesmoValor', 'alegacaoDe', 'tituloDoArtigo', 'tituloDaFamilia'];
 const CONSTANTES = ['FICHEIROS', 'PASTAS', 'CAMPOS_ARTIGO', 'CAMPOS_FAMILIA', 'CAMPOS_PACK', 'CAMPOS_COR', 'CAMPOS_MARCA', 'POR_OMISSAO', 'LIMITES', 'TAMANHOS',
   'NOMES_DESENHOS', 'TECNICAS', 'ICONES_FAMILIA', 'CHAVES_GRUPOS_COR', 'NOMES_GRUPOS_COR', 'TINTAS', 'TAXAS_IVA', 'BLOQUEADOS_MARCA', 'RE_ALEGACOES', 'NOMES_CAMPOS'];
 prova(`exporta o que o painel usa (${USADAS.length} funções, ${CONSTANTES.length} constantes)`, () => {
@@ -696,6 +697,41 @@ prova('os tamanhos e as palavras que a lei só deixa usar com prova', () => {
 });
 
 /* ------------------------------------------------------------- a neutralização -- */
+grupo('as páginas repetidas (paginasRepetidas, dentro do problemas)');
+prova('as páginas fixas são as do gerador (scripts/paginas.mjs), e os títulos escrevem-se como ele', () => {
+  const fonte = readFileSync(join(RAIZ, 'scripts/paginas.mjs'), 'utf8');
+  const fixos = [...fonte.matchAll(/return pagina\(\{ caminho: '[^']+', titulo: '([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual([...fixos].sort(), [...R.TITULOS_FIXOS].sort());
+  assert.ok(fonte.includes("titulo: `${p.titulo} personalizad${f.artigo === 'o' ? 'o' : 'a'}`") && fonte.includes('titulo: `${f.h1.antes} ${f.h1.destaque}`'));
+  assert.equal(R.tituloDoArtigo({ titulo: 'Polo' }, { artigo: 'o' }), 'Polo personalizado');
+  assert.equal(R.tituloDoArtigo({ titulo: 'Caneta' }, {}), 'Caneta personalizada');
+});
+const COPIA = (mudar = () => {}) => dadosBase((x) => { x.artigos['classica-2'] = { ...artigoBase(), slug: 'classica-2', nome: 'Clássica 2' }; mudar(x); });
+prova('um artigo copiado (o mesmo nome completo e a mesma descrição) pára os dois, no campo certo', () => {
+  const ps = R.problemas(COPIA());
+  igual(ps, ['classica', 'classica-2'].flatMap((s) => [`bloqueia artigo:${s}:titulo-repetido`, `bloqueia artigo:${s}:descricao-repetida`]));
+  const p = ps.find((x) => x.chave === 'artigo:classica-2:titulo-repetido');
+  assert.deepEqual([p.campo, p.slug, p.ficheiro], ['titulo', 'classica-2', 'dados/produtos/classica-2.json']);
+  assert.ok(p.mensagem.includes('«T-shirt Clássica» (o modelo «Clássica»)'), p.mensagem);
+  assert.equal(ps.find((x) => x.chave === 'artigo:classica-2:descricao-repetida').campo, 'descricao');
+});
+prova('fora do site não repete nada; com outro nome e outra descrição também não', () => {
+  igual(R.problemas(COPIA((x) => { x.artigos['classica-2'].publicado = false; })), []);
+  igual(R.problemas(COPIA((x) => { Object.assign(x.artigos['classica-2'], { titulo: 'T-shirt Pesada', descricao: 'T-shirt de 220 g.' }); })), []);
+});
+prova('uma família com o título, ou a frase, de outra; e com o título de uma página fixa', () => {
+  const ps = R.problemas(dadosBase((x) => { x.familias[1].h1 = { ...x.familias[0].h1 }; x.familias[1].frase = ` ${x.familias[0].frase}`; }));
+  igual(ps, ['t-shirts', 'canetas'].flatMap((s) => [`bloqueia familias:${s}.h1:repetido`, `bloqueia familias:${s}.frase:repetida`]));
+  assert.deepEqual(ps.filter((p) => p.chave.startsWith('familias:canetas')).map((p) => p.campo), ['1.h1.antes', '1.frase']);
+  igual(R.problemas(dadosBase((x) => { x.familias[1].h1 = { antes: 'O seu', destaque: 'orçamento' }; })), ['bloqueia familias:canetas.h1:repetido']);
+});
+prova('sem as famílias, ou só com um artigo, não se confere (o painel confere às partes)', () => {
+  const d = COPIA(); delete d.familias;
+  igual(R.problemas(d), []);
+  igual(R.problemas({ artigos: { classica: artigoBase() } }), []);
+});
+
+/* ------------------------------------------------------------- a cópia que o gerador lê -- */
 grupo('a cópia que o gerador lê (neutralizar e paraOSite)');
 prova('um artigo com um erro sai do site (publicado: false), na cópia; os ficheiros não mudam', () => {
   const d = dadosBase((x) => { x.artigos.tejo.desenho = 'nave'; });
@@ -918,6 +954,7 @@ prova('os dados de hoje: sai com 0', () => {
 prova('um artigo com um erro e outro em rascunho: sai com 0, e diz o que fica fora do site', () => {
   const { dados } = lerDados(RAIZ);
   const [errado, rascunho] = R.paraOSite(dados).artigos.map((a) => a.slug);
+  if (!rascunho) return; /* a loja pode ter menos de dois artigos no site */
   const r = correrGuarda((p) => {
     mudarJson(p, R.ficheiroDoArtigo(errado), (a) => { a.desenho = 'nave'; });
     mudarJson(p, R.ficheiroDoArtigo(rascunho), (a) => { a.publicado = false; });
@@ -945,7 +982,7 @@ const HOJE = lerDados(RAIZ).dados;
 const PROBLEMAS_DE_HOJE = R.problemas(HOJE);
 const CONFERENCIA = conferir(RAIZ);
 console.log(`    (hoje: ${PROBLEMAS_DE_HOJE.length} problemas; no site ${CONFERENCIA.site.familias.length} famílias, ${CONFERENCIA.site.artigos.length} artigos, ${CONFERENCIA.site.kits.length} packs; ${CONFERENCIA.site.fora.artigos.length} artigos fora)`);
-prova('nada que pare a publicação', () => igual(PROBLEMAS_DE_HOJE.filter((p) => p.classe === 'bloqueia'), []));
+prova(`nada que pare a publicação${NO_CI ? ' (no CI, já o disse a guarda, no passo anterior)' : ''}`, () => { if (!NO_CI) igual(PROBLEMAS_DE_HOJE.filter((p) => p.classe === 'bloqueia'), []); });
 prova(`não têm nenhum problema, e o site sai inteiro, só sem os rascunhos${NO_CI ? ' (no CI, quem decide é a guarda)' : ''}`, () => {
   if (NO_CI) return;
   igual(PROBLEMAS_DE_HOJE, []);
@@ -963,6 +1000,7 @@ prova('os rascunhos funcionam com os dados de hoje: um artigo que um pack usa, e
   const ler = (n) => JSON.parse(d.artigos[n]);
   const kits = JSON.parse(HOJE.kits);
   const antes = R.paraOSite(HOJE);
+  if (!antes.artigos.length) return; /* a loja pode ter todos os artigos fora do site */
   const noSiteHoje = new Set(antes.artigos.map((a) => a.slug));
   const doPack = antes.kits.flatMap((k) => k.pecas.map((pc) => pc.produto)).find((n) => noSiteHoje.has(n));
   const familia = antes.familias[antes.familias.length - 1].slug;

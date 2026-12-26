@@ -5,7 +5,7 @@
 // manifesto, o robots e — só com domínio — o sitemap e o .htaccess do alojamento.
 import { writeFileSync, mkdirSync, rmSync, cpSync, copyFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, relative, resolve } from 'node:path';
-import { RAIZ, BASE, SITE, u, abs, dominio, marca, familias, produtos, kits, cores, conferencia, foraDoSite } from './site.mjs';
+import { RAIZ, BASE, SITE, u, abs, dominio, marca, familias, produtos, kits, cores, conferencia, foraDoSite, temPacks } from './site.mjs';
 import * as P from './paginas.mjs';
 import { descreverEfeitos } from './regras.mjs';
 import { verificarIdentificacao } from '../legal-comum/index.mjs';
@@ -54,7 +54,7 @@ pag('', P.inicio());
 pag('produtos/', P.produtosIndice());
 for (const f of familias) pag(`produtos/${f.slug}/`, P.paginaFamilia(f));
 for (const p of produtos) pag(`produtos/${p.familia}/${p.slug}/`, P.paginaProduto(p));
-pag('packs/', P.paginaKits());
+if (temPacks) pag('packs/', P.paginaKits());
 pag('orcamento/', P.paginaOrcamento());
 pag('sobre/', P.paginaSobre());
 pag('contactos/', P.paginaContactos());

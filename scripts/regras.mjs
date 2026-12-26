@@ -1029,7 +1029,63 @@ export function problemas(dados = {}, opcoes = {}) {
   if (tem(docs, 'kits')) lista.push(...problemasDosPacks(docs.kits, { artigos: vistos }));
   if (tem(docs, 'duvidas')) lista.push(...problemasDasDuvidas(docs.duvidas));
   lista.push(...dosArtigos);
+  if (eObjecto(mapa) && Array.isArray(docs.familias)) lista.push(...paginasRepetidas(d, lista));
   return lista;
+}
+
+/* ------------------------------------------------------------------ */
+/* As páginas repetidas                                                */
+/* ------------------------------------------------------------------ */
+
+/* Duas páginas com o mesmo título, ou com a mesma descrição, param a publicação na auditoria
+   (scripts/auditar.mjs), onde a razão fica escondida no registo da corrida. Aqui são um «bloqueia» como
+   os outros: o painel di-lo por baixo do campo e a guarda escreve-o numa anotação. (26 dez 2026: vieram
+   do painel, onde estavam por enquanto.)
+   Os títulos são os que o gerador escreve (scripts/paginas.mjs): o de um artigo é «<nome completo>
+   personalizad<o|a>», o de uma família é «<título> <destaque>», e as páginas fixas têm os delas. A
+   descrição de um artigo começa pela descrição dele, e a de uma família pela frase dela. Só contam as
+   páginas que vão para o site: um rascunho igual a outro artigo não repete nada até ser publicado. */
+export const TITULOS_FIXOS = Object.freeze(['Produtos', 'Packs para equipas e eventos', 'O seu orçamento', 'Sobre', 'Contactos', 'Ligações',
+  'Termos e informação legal', 'Política de privacidade', 'Página não encontrada']);
+export const tituloDoArtigo = (a, familia) => `${a.titulo} personalizad${familia && familia.artigo === 'o' ? 'o' : 'a'}`;
+export const tituloDaFamilia = (f) => `${f.h1.antes} ${f.h1.destaque}`;
+
+function paginasRepetidas(d, lista) {
+  const site = paraOSite(d, neutralizar(d, lista));
+  const out = [];
+  const familias = new Map(site.familias.map((f) => [f.slug, f]));
+  const todas = lerJson(d.familias).obj;
+  const nomeDe = (f) => (temTexto(f.nome) ? f.nome.trim() : f.slug);
+  const quemE = (a) => ({ tipo: 'artigo', slug: a.slug, nome: nomeDoArtigo(a, a.slug), modelo: temTexto(a.nome) ? a.nome.trim() : '' });
+  const daFamilia = (f) => ({ tipo: 'familia', slug: f.slug, nome: nomeDe(f) });
+  const juntar = (m, k, quem) => { if (temTexto(k)) m.set(k.trim(), [...(m.get(k.trim()) || []), quem]); };
+  const titulos = new Map(TITULOS_FIXOS.map((x) => [x, [{ tipo: 'fixa', nome: x }]]));
+  const descricoes = new Map();
+  const frases = new Map();
+  for (const f of site.familias) {
+    if (eObjecto(f.h1) && temTexto(f.h1.antes) && temTexto(f.h1.destaque)) juntar(titulos, tituloDaFamilia(f), daFamilia(f));
+    juntar(frases, f.frase, daFamilia(f));
+  }
+  for (const a of site.artigos) {
+    if (temTexto(a.titulo)) juntar(titulos, tituloDoArtigo(a, familias.get(a.familia)), quemE(a));
+    juntar(descricoes, a.descricao, quemE(a));
+  }
+  /* Os outros, pelo nome; com o mesmo nome que este (um artigo copiado), pelo modelo ou pelo endereço. */
+  const outros = (l, quem) => l.filter((x) => x !== quem).map((x) => {
+    if (x.tipo === 'fixa') return `a página «${x.nome}»`;
+    if (x.tipo === 'familia') return `a família «${curto(x.nome)}»`;
+    if (x.nome !== quem.nome) return `«${curto(x.nome)}»`;
+    return `«${curto(x.nome)}» (${x.modelo && x.modelo !== quem.modelo ? `o modelo «${curto(x.modelo, 30)}»` : `o artigo ${x.slug}`})`;
+  }).join(' e ');
+  const doArtigo = (quem, regra, campo, mensagem) => out.push({ classe: 'bloqueia', chave: `artigo:${quem.slug}:${regra}`, ficheiro: ficheiroDoArtigo(quem.slug), ecra: `Artigos › ${quem.nome}`, slug: quem.slug, campo, mensagem });
+  const deFamilia = (quem, regra, campo, mensagem) => out.push({ classe: 'bloqueia', chave: `familias:${quem.slug}${regra}`, ficheiro: FICHEIROS.familias, ecra: `Famílias › ${curto(quem.nome, 60)}`, campo: `${todas.findIndex((f) => eObjecto(f) && f.slug === quem.slug)}.${campo}`, mensagem });
+  for (const [titulo, l] of titulos) for (const quem of l.length > 1 ? l : []) {
+    if (quem.tipo === 'artigo') doArtigo(quem, 'titulo-repetido', 'titulo', `O título da página («${curto(titulo, 70)}») é igual ao de ${outros(l, quem)}: o site não publica duas páginas com o mesmo título. Mude o nome completo.`);
+    else if (quem.tipo === 'familia') deFamilia(quem, '.h1:repetido', 'h1.antes', `O título da página («${curto(titulo, 70)}») é igual ao de ${outros(l, quem)}: o site não publica duas páginas com o mesmo título. Mude o título.`);
+  }
+  for (const [, l] of descricoes) for (const quem of l.length > 1 ? l : []) doArtigo(quem, 'descricao-repetida', 'descricao', `A descrição é igual à de ${outros(l, quem)}: o site não publica duas páginas com a mesma descrição. Escreva uma só para este artigo.`);
+  for (const [, l] of frases) for (const quem of l.length > 1 ? l : []) deFamilia(quem, '.frase:repetida', 'frase', `A frase é igual à de ${outros(l, quem)}: o site não publica duas páginas com a mesma descrição. Escreva uma só para esta família.`);
+  return out;
 }
 
 /* ------------------------------------------------------------------ */

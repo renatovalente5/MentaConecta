@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { RAIZ, BASE, dominio, marca, produtos, cores, conferencia, foraDoSite } from './site.mjs';
+import { RAIZ, BASE, abs, dominio, marca, produtos, cores, conferencia, foraDoSite } from './site.mjs';
 import { problemasDoArtigo, familiasDe } from './regras.mjs';
 import { PARES, COR, medir } from './contrastes.mjs';
 import { total, minimo, euros, comIva } from '../assets/js/preco.js';
@@ -70,7 +70,9 @@ for (const p of produtos) {
   const sem = h.match(/data-preco-sem>([^<]+)</)?.[1]?.trim();
   const com = h.match(/data-preco-com>([^<]+)</)?.[1]?.trim();
   if (sem !== euros(t)) mal(`${p.slug}: preço sem IVA «${sem}» ≠ contas «${euros(t)}»`);
-  if (com !== euros(comIva(t, marca.iva ?? 23))) mal(`${p.slug}: preço com IVA «${com}» ≠ contas`);
+  const iva = marca.iva ?? 23;
+  if (iva && com !== euros(comIva(t, iva))) mal(`${p.slug}: preço com IVA «${com}» ≠ contas`);
+  if (!iva && (com !== undefined || />\+ IVA<|com IVA</.test(h))) mal(`${p.slug}: isento de IVA, e a página fala de um preço com IVA`);
   // As regras (scripts/regras.mjs, as da guarda e do painel: o preço por unidade que não sobe, a
   // composição dos têxteis…): um produto no site não tem nenhum erro — o gerador escondeu os que tinham.
   const { coresDet, ...artigo } = p;
@@ -88,13 +90,16 @@ for (const p of produtos) {
     if (caminho && sitemap.includes(`/${caminho}<`)) mal(`${o}: está fora do site, mas está no sitemap`);
     for (const [rel, h] of htmls) for (const m of marcas) if (h.includes(m)) mal(`${rel}: mostra ${o}, que está fora do site (${m})`);
   };
+  /* Uma ligação para uma página: num href, ou num endereço completo dos dados estruturados. Um texto da
+     loja com o mesmo endereço escrito não é uma ligação (as aspas saem escapadas) e não pára nada. */
+  const ligacoesPara = (c) => [`href="${BASE}/${c}"`, `href="${BASE}/${c}#`, `href="${BASE}/${c}?`, `:"${abs(c)}"`];
   for (const a of foraDoSite.artigos) {
     if (catalogo.produtos.some((x) => x.slug === a.slug)) mal(`produto ${a.slug}: está fora do site, mas está no catálogo`);
-    emLadoNenhum(`o produto ${a.slug}`, `produtos/${a.familia}/${a.slug}/`, [`${BASE}/produtos/${a.familia}/${a.slug}/`, `"slug":"${a.slug}"`]);
+    emLadoNenhum(`o produto ${a.slug}`, `produtos/${a.familia}/${a.slug}/`, [...ligacoesPara(`produtos/${a.familia}/${a.slug}/`), `"slug":"${a.slug}"`]);
   }
   for (const f of foraDoSite.familias) {
     if (catalogo.familias.some((x) => x.slug === f)) mal(`família ${f}: está fora do site, mas está no catálogo`);
-    emLadoNenhum(`a família ${f}`, `produtos/${f}/`, [`${BASE}/produtos/${f}/`]);
+    emLadoNenhum(`a família ${f}`, `produtos/${f}/`, ligacoesPara(`produtos/${f}/`));
   }
   for (const k of foraDoSite.kits) {
     if (catalogo.kits.some((x) => x.slug === k)) mal(`pack ${k}: está fora do site, mas está no catálogo`);

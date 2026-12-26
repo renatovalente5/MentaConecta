@@ -29,15 +29,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      # As regras dos dados (scripts/regras.mjs, as mesmas que o painel vai usar),
-      # à prova com dados de ensaio e com os dados de hoje.
-      - name: Testar as regras
-        run: node scripts/test-regras.mjs
       # A guarda dos dados: pára só o que não se contorna (a estrutura, a marca, os
       # contactos…). Um artigo ou um pack com um erro sai do site e os outros
       # publicam-se: o gerador aplica a mesma neutralização à cópia que lê.
+      # É a primeira: o que ela diz fica em anotações, que o painel mostra à loja.
       - name: Guarda dos dados
         run: node scripts/guarda.mjs
+      # As regras dos dados (scripts/regras.mjs, as mesmas do painel), à prova com
+      # dados de ensaio e com os dados de hoje.
+      - name: Testar as regras
+        run: node scripts/test-regras.mjs
       # As fotografias dos artigos (desde 11 nov 2026): as versões para a web, em WebP, pelo
       # scripts/fotos.py. A pasta .cache/fotos fica entre publicações: só se faz o que falta.
       - uses: actions/setup-python@v5

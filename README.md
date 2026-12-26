@@ -37,7 +37,7 @@ node scripts/imagens.mjs        # ícones e imagens de partilha
 node scripts/facetas.mjs        # os fundos de triângulos (assets/img/)
 ```
 
-Cada push para `main` testa as regras, passa a guarda, gera, audita e publica
+Cada push para `main` passa a guarda, testa as regras, gera, audita e publica
 (`.github/workflows/publicar.yml`).
 
 ## Antes de abrir ao público

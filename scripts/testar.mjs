@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
-import { RAIZ, BASE } from './site.mjs';
+import { RAIZ, BASE, marca, familias, kits } from './site.mjs';
 const require = createRequire(import.meta.url);
 let pw;
 for (const c of [process.env.PLAYWRIGHT, join(homedir(), 'Websites/carimbo/node_modules/playwright'), 'playwright'].filter(Boolean)) { try { pw = require(c); break; } catch { /* tenta o seguinte */ } }
@@ -38,7 +38,7 @@ async function percorrer(motor, modo) {
 
   // Início
   certo((await ir('')).status() === 200, `${nome}: início abre`);
-  certo(await p.locator('.amostra').count() === 12, `${nome}: 12 famílias no início`);
+  certo(await p.locator('.amostra').count() === familias.length, `${nome}: as ${familias.length} famílias no início`);
   certo(await p.locator('.palco .desenho').count() === 5, `${nome}: o palco tem 5 peças`);
 
   // Família: filtro de cor
@@ -64,7 +64,12 @@ async function percorrer(motor, modo) {
   await p.locator('input[name="q"][value="100"]').check({ force: true });
   await p.waitForTimeout(800);
   certo((await p.locator('[data-preco-sem]').textContent()).includes('499,00'), `${nome}: 100 un. = 499,00 € + IVA`);
-  certo((await p.locator('[data-preco-com]').textContent()).includes('613,77'), `${nome}: com IVA = 613,77 €`);
+  /* O IVA é o que a loja escolhe no painel: isento, o preço é um só. */
+  const comIva = (c) => (Math.round(c * (100 + (marca.iva ?? 23)) / 100) / 100).toFixed(2).replace('.', ',');
+  if (marca.iva === 0) {
+    certo(await p.locator('[data-preco-com], [data-barra-com]').count() === 0, `${nome}: isento de IVA, não há segundo preço`);
+    certo(!/\+ IVA|com IVA|mais IVA/.test(await p.locator('main').innerText()), `${nome}: isento de IVA, a página não fala de IVA a mais`);
+  } else certo((await p.locator('[data-preco-com]').textContent()).includes(comIva(49900)), `${nome}: com IVA = ${comIva(49900)} €`);
   await p.locator('input[name="op0"][value="1"]').check({ force: true });
   await p.waitForTimeout(800);
   certo((await p.locator('[data-preco-sem]').textContent()).includes('719,00'), `${nome}: frente e costas soma 2,20 €/un.`);
@@ -93,7 +98,8 @@ async function percorrer(motor, modo) {
   certo((await p2.locator('.linha-orc__nome').first().textContent()).includes('T-shirt Clássica'), `${nome}: a ligação partilhada mostra o orçamento`);
   await p2.context().close();
 
-  // Kits
+  // Kits (só com o pack que a prova conhece: a loja apaga e junta packs)
+  if (kits.some((k) => k.slug === 'evento')) {
   await ir('packs/');
   const kit = p.locator('[data-kit="evento"]');
   await kit.locator('[data-pessoas]').fill('30'); await kit.locator('[data-pessoas]').dispatchEvent('input');
@@ -102,6 +108,7 @@ async function percorrer(motor, modo) {
   await p.waitForSelector('.gaveta .linha-orc >> nth=1', { timeout: 5000 });
   certo(await p.locator('.gaveta .linha-orc').count() === 2, `${nome}: o pack junta-se ao orçamento`);
   await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+  }
 
   // Logótipo
   await ir('produtos/garrafas-termicas/termica-500/');

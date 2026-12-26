@@ -1,13 +1,15 @@
 // AS PÁGINAS. Cada função devolve o HTML de uma página inteira (via `pagina()`).
-import { pagina, titulo, esc, u, abs, marca, familias, produtos, kits, cores, produtosDe, familia, desdeFamilia, whatsapp, telefoneHtml, porDefinir, ou, ler, legal, logotipo, ogDaFamilia, imagemDaFoto } from './site.mjs';
+import { pagina, titulo, esc, u, abs, marca, familias, produtos, kits, cores, produtosDe, familia, desdeFamilia, whatsapp, telefoneHtml, porDefinir, ou, ler, legal, logotipo, ogDaFamilia, imagemDaFoto, contar, comPonto, temPacks } from './site.mjs';
 import { icone, iconeFamilia } from './icones.mjs';
 import { instancia, AREAS } from '../assets/js/desenhos.js';
 import { euros, comIva, desde, unitario, total, minimo, GRUPOS_COR, textoSobre } from '../assets/js/preco.js';
 import { ralHtml, livroReclamacoes } from '../legal-comum/index.mjs';
-import { textoDoHorario } from './regras.mjs';
+import { textoDoHorario, gerarSlug } from './regras.mjs';
 
 const IVA = marca.iva ?? 23;
 const comI = (c) => comIva(c, IVA);
+/* Isento (IVA 0), o preço é um só: nada diz «+ IVA» nem «com IVA». */
+const maisIva = IVA ? ' + IVA' : '';
 const duvidasGerais = ler('dados/duvidas.json');
 
 /* O preço com e sem IVA, ao mesmo tamanho (DL 138/90: o site é público, o preço
@@ -79,8 +81,8 @@ function amostraFamilia(f, i = 0) {
     <span class="amostra__corpo">
       <b class="amostra__titulo">${iconeFamilia(f.icone)}${esc(f.nome)}</b>
       <span class="amostra__frase">${esc(f.frase)}</span>
-      <span class="amostra__preco">desde <b class="preco-num">${euros(desdeFamilia(f.slug))}</b> + IVA/un.</span>
-      <span class="amostra__n">${ps.length} modelos ${icone('seta', { classe: 'seta' })}</span>
+      <span class="amostra__preco">desde <b class="preco-num">${euros(desdeFamilia(f.slug))}</b>${maisIva}/un.</span>
+      <span class="amostra__n">${contar(ps.length, 'modelo', 'modelos')} ${icone('seta', { classe: 'seta' })}</span>
     </span>
   </a>
 </li>`;
@@ -130,7 +132,7 @@ function cartaoKit(k, { ligacao = true } = {}) {
     <h3 class="kit__nome">${esc(k.nome)}</h3>
     <p class="kit__frase">${esc(k.frase)}</p>
     <ul class="kit__lista">${c.map((pc) => `<li><b>${pc.quantidade}×</b> ${esc(pc.p.titulo)}</li>`).join('')}</ul>
-    <p class="kit__preco">${precoPar(preco)}<small>por pack · mínimo ${k.minimo} packs</small></p>
+    <p class="kit__preco">${precoPar(preco)}<small>por pack · mínimo ${contar(k.minimo, 'pack', 'packs')}</small></p>
     ${ligacao ? `<a class="botao botao--claro botao--pequeno" href="${u(`packs/#kit-${k.slug}`)}">Montar este pack ${icone('seta', { classe: 'seta' })}</a>` : ''}
   </div>
 </article>`;
@@ -169,7 +171,7 @@ export function inicio() {
   </div>
 </section>
 
-<section class="seccao" id="produtos" aria-labelledby="produtos-t">
+${familias.length ? `<section class="seccao" id="produtos" aria-labelledby="produtos-t">
   <div class="contentor">
     <header class="seccao__topo">
       <p class="etiqueta">Produtos</p>
@@ -178,9 +180,9 @@ export function inicio() {
     </header>
     <ul class="amostras" role="list">${familias.map(amostraFamilia).join('')}</ul>
   </div>
-</section>
+</section>` : ''}
 
-<section class="seccao seccao--kits" aria-labelledby="packs-t">
+${temPacks ? `<section class="seccao seccao--kits" aria-labelledby="packs-t">
   <div class="contentor">
     <header class="seccao__topo seccao__topo--lado">
       <div>
@@ -192,7 +194,7 @@ export function inicio() {
     <div class="kits">${kits.map((k) => cartaoKit(k)).join('')}</div>
   </div>
 </section>
-
+` : ''}
 <section class="seccao seccao--passos" aria-labelledby="passos-t">
   <div class="contentor">
     <header class="seccao__topo">
@@ -207,12 +209,12 @@ export function inicio() {
   </div>
 </section>
 
-${duvidas(duvidasGerais)}
+${duvidasGerais.length ? duvidas(duvidasGerais) : ''}
 ${fecho()}`;
   const ld = [{
     '@context': 'https://schema.org', '@type': 'Organization', name: marca.nome, url: abs(''), logo: abs('assets/logo/menta-m.png'), slogan: marca.assinatura,
     ...(porDefinir(marca.email) ? { email: marca.email } : {}), ...(porDefinir(marca.telefone) ? { telephone: marca.telefone } : {}),
-  }, faqLd(duvidasGerais)];
+  }, duvidasGerais.length ? faqLd(duvidasGerais) : null];
   const desenhos = [...palco.map((p) => p[0]), ...familias.map((f) => f.desenhos[0]), ...kits.flatMap((k) => k.pecas.map((pc) => produtos.find((p) => p.slug === pc.produto).desenho))];
   return pagina({ caminho: '', titulo: '', descricao: marca.descricao, corpo, classe: 'p-inicio', jsonld: ld, desenhos, scripts: ['inicio.js'] });
 }
@@ -227,17 +229,17 @@ export function produtosIndice() {
     ${m.html}
     <p class="etiqueta">Produtos</p>
     ${titulo({ antes: 'Tudo o que leva', destaque: 'a sua marca.', nivel: 1 })}
-    <p class="lead">${familias.length} famílias, ${produtos.length} modelos. Os preços já incluem a personalização indicada e os portes no continente.</p>
+    <p class="lead">${produtos.length ? `${contar(familias.length, 'família', 'famílias')}, ${contar(produtos.length, 'modelo', 'modelos')}. Os preços já incluem a personalização indicada. ${esc(marca.portes)}.` : 'Estamos a preparar o catálogo. Diga-nos o que precisa pelo WhatsApp.'}</p>
   </div>
 </section>
-${grupos.map((g) => `<section class="seccao seccao--grupo" aria-labelledby="g-${esc(g)}">
+${grupos.map((g) => `<section class="seccao seccao--grupo" aria-labelledby="g-${gerarSlug(g)}">
   <div class="contentor">
-    <h2 class="grupo__titulo" id="g-${esc(g)}">${esc(g)}</h2>
+    <h2 class="grupo__titulo" id="g-${gerarSlug(g)}">${esc(g)}</h2>
     <ul class="amostras" role="list">${familias.filter((f) => f.grupo === g).map(amostraFamilia).join('')}</ul>
   </div>
 </section>`).join('')}
 ${fecho()}`;
-  return pagina({ caminho: 'produtos/', titulo: 'Produtos', descricao: `${familias.map((f) => f.nome).join(', ').replace(/, ([^,]+)$/, ' e $1')} com o logótipo da sua empresa.`, corpo, jsonld: [m.ld], desenhos: familias.map((f) => f.desenhos[0]) });
+  return pagina({ caminho: 'produtos/', titulo: 'Produtos', descricao: `${familias.map((f) => f.nome).join(', ').replace(/, ([^,]+)$/, ' e $1') || 'Fardamentos e brindes'} com o logótipo da sua empresa.`, corpo, jsonld: [m.ld], desenhos: familias.map((f) => f.desenhos[0]) });
 }
 
 /* ———————————————————————————————— FAMÍLIA ———————————————————————————————— */
@@ -259,7 +261,7 @@ export function paginaFamilia(f) {
       ${titulo({ antes: f.h1.antes, destaque: f.h1.destaque, nivel: 1 })}
       <p class="lead">${esc(f.frase)}</p>
       <p class="familia-topo__preco">desde ${precoPar(d)} <small>por unidade</small></p>
-      <ul class="incluidos">${f.vantagens.slice(0, 3).map((v) => `<li>${icone('visto')}${esc(v)}</li>`).join('')}</ul>
+      ${f.vantagens.length ? `<ul class="incluidos">${f.vantagens.slice(0, 3).map((v) => `<li>${icone('visto')}${esc(v)}</li>`).join('')}</ul>` : ''}
     </div>
     <div class="familia-topo__desenhos" aria-hidden="true">
       ${f.desenhos.map((dd, i) => `<span class="familia-topo__peca" style="--i:${i}">${instancia(dd, { cor: ['#FFFFFF', '#209478', '#1B1D24'][i] })}</span>`).join('')}
@@ -280,7 +282,7 @@ export function paginaFamilia(f) {
         ${tipos.length >= 2 ? `<label class="seletor"><span>Tipo</span><select name="tipo"><option value="">Todos</option>${tipos.map((t) => `<option>${esc(t)}</option>`).join('')}</select></label>` : ''}
         ${tintas.length >= 2 ? `<label class="seletor"><span>Tinta</span><select name="tinta"><option value="">Azul e preta</option>${tintas.map((t) => `<option value="${t}">${t[0].toUpperCase() + t.slice(1)}</option>`).join('')}</select></label>` : ''}
         <label class="seletor"><span>Ordenar</span><select name="ordem"><option value="">Sugestão</option><option value="preco">Preço mais baixo</option><option value="-preco">Preço mais alto</option></select></label>
-        <p class="filtros__conta" data-conta aria-live="polite">${ps.length} modelos</p>
+        <p class="filtros__conta" data-conta aria-live="polite">${contar(ps.length, 'modelo', 'modelos')}</p>
       </div>
     </div>
     <ul class="grelha" role="list" data-grelha>${ps.map(cartaoProduto).join('')}</ul>
@@ -303,7 +305,7 @@ export function paginaFamilia(f) {
 ${f.duvidas?.length ? duvidas(f.duvidas, { id: 'duvidas-familia', tituloAntes: 'Dúvidas sobre', destaque: f.nome.toLowerCase() + '.' }) : ''}`;
   const ld = [m.ld, f.duvidas?.length ? faqLd(f.duvidas) : null,
     marca.demo ? null : { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`produtos/${f.slug}/${p.slug}/`), name: p.titulo })) }];
-  return pagina({ caminho: `produtos/${f.slug}/`, titulo: `${f.h1.antes} ${f.h1.destaque}`, descricao: `${f.frase} Desde ${euros(d)} + IVA por unidade. Maquete grátis e acompanhamento por WhatsApp.`, corpo, classe: 'p-familia', jsonld: ld, desenhos: [...ps.map((p) => p.desenho), ...f.desenhos], scripts: ['familia.js'], og: ogDaFamilia(f.slug) });
+  return pagina({ caminho: `produtos/${f.slug}/`, titulo: `${f.h1.antes} ${f.h1.destaque}`, descricao: `${comPonto(f.frase)} Desde ${euros(d)}${maisIva} por unidade. Maquete grátis e acompanhamento por WhatsApp.`, corpo, classe: 'p-familia', jsonld: ld, desenhos: [...ps.map((p) => p.desenho), ...f.desenhos], scripts: ['familia.js'], og: ogDaFamilia(f.slug) });
 }
 
 /* ———————————————————————————————— PRODUTO ———————————————————————————————— */
@@ -383,18 +385,18 @@ export function paginaProduto(p) {
       <div class="ficha-preco__corpo">
         <p class="ficha-preco__rotulo"><span data-preco-rotulo>${q0} ${esc(unidade)}</span>${marca.demo ? ' · <em>preço de exemplo</em>' : ''}</p>
         <div class="ficha-preco__valores" aria-hidden="true">
-          <span><b class="preco-num" data-preco-sem>${euros(t0)}</b><small>+ IVA</small></span>
-          <span><b class="preco-num" data-preco-com>${euros(comI(t0))}</b><small>com IVA</small></span>
+          <span><b class="preco-num" data-preco-sem>${euros(t0)}</b><small>${IVA ? '+ IVA' : 'isento de IVA'}</small></span>
+          ${IVA ? `<span><b class="preco-num" data-preco-com>${euros(comI(t0))}</b><small>com IVA</small></span>` : ''}
         </div>
         <p class="so-leitor" data-preco-leitor aria-live="polite" aria-atomic="true"></p>
-        <p class="ficha-preco__un" data-preco-un>${euros(unitario(p, q0))} + IVA por unidade · ${euros(comI(unitario(p, q0)))} com IVA</p>
+        <p class="ficha-preco__un" data-preco-un>${euros(unitario(p, q0))}${maisIva} por unidade${IVA ? ` · ${euros(comI(unitario(p, q0)))} com IVA` : ''}</p>
         <ul class="ficha-preco__inclui"><li>${icone('visto')}${esc((p.opcoes?.[0]?.opcoes?.[0]?.nome) || 'Personalização')} incluída</li><li>${icone('visto')}Maquete grátis</li><li>${icone('visto')}${esc(marca.portes.split(';')[0])}</li></ul>
       </div>
     </div>
 
     <div class="configurador__accoes">
       <button class="botao botao--principal botao--bloco" type="submit" data-juntar>${icone('orcamento')} Juntar ao orçamento</button>
-      <a class="ligacao configurador__duvida" href="${whatsapp(marca.mensagens.duvida.replace('{produto}', p.titulo))}" target="_blank" rel="noopener">Dúvidas? Pergunte no WhatsApp</a>
+      <a class="ligacao configurador__duvida" href="${whatsapp(marca.mensagens.duvida.replace('{produto}', () => p.titulo))}" target="_blank" rel="noopener">Dúvidas? Pergunte no WhatsApp</a>
     </div>
     <p class="nota-legal">Preço indicativo para esta configuração. O preço final chega por escrito com a maquete, antes de pagar, e só muda se mudar o logótipo, a técnica ou a quantidade. Peças com o seu logótipo são feitas por medida: depois de aprovar a maquete e o orçamento, não há livre resolução. <a href="${u('termos/#livre-resolucao')}">Saber mais</a></p>
   </form>
@@ -407,16 +409,16 @@ export function paginaProduto(p) {
   </div>
 </section>
 
-<section class="seccao seccao--combina" aria-labelledby="combina-t">
+${combina.length ? `<section class="seccao seccao--combina" aria-labelledby="combina-t">
   <div class="contentor">
-    <header class="seccao__topo seccao__topo--lado"><h2 id="combina-t" class="titulo titulo--pequeno">Combina com</h2><a class="ligacao" href="${u('packs/')}">Ver os packs</a></header>
+    <header class="seccao__topo seccao__topo--lado"><h2 id="combina-t" class="titulo titulo--pequeno">Combina com</h2>${temPacks ? `<a class="ligacao" href="${u('packs/')}">Ver os packs</a>` : ''}</header>
     <ul class="grelha grelha--3" role="list">${combina.map(cartaoProduto).join('')}</ul>
   </div>
 </section>
-${f.duvidas?.length ? duvidas(f.duvidas, { id: 'duvidas-produto', tituloAntes: 'Dúvidas sobre', destaque: f.nome.toLowerCase() + '.' }) : ''}
+` : ''}${f.duvidas?.length ? duvidas(f.duvidas, { id: 'duvidas-produto', tituloAntes: 'Dúvidas sobre', destaque: f.nome.toLowerCase() + '.' }) : ''}
 
 <div class="barra-produto" data-barra aria-hidden="true">
-  <span class="barra-produto__preco"><b class="preco-num" data-barra-sem>${euros(t0)}</b><small>+ IVA</small><b class="preco-num" data-barra-com>${euros(comI(t0))}</b><small>com IVA</small></span>
+  <span class="barra-produto__preco"><b class="preco-num" data-barra-sem>${euros(t0)}</b><small>${IVA ? '+ IVA' : 'isento de IVA'}</small>${IVA ? `<b class="preco-num" data-barra-com>${euros(comI(t0))}</b><small>com IVA</small>` : ''}</span>
   <button class="botao botao--principal botao--pequeno" type="button" data-barra-juntar tabindex="-1">Juntar ao orçamento</button>
 </div>
 <script type="application/json" id="dados-produto">${JSON.stringify({ iva: IVA, slug: p.slug, familia: p.familia, nome: p.nome, titulo: p.titulo, tipo: p.tipo, desenho: p.desenho, alvo: p.corAlvo || '', unidade, tecnica: areaTec, quantidades: p.quantidades, opcoes: p.opcoes || [], cores: p.coresDet, ordem: ps.map((x) => ({ slug: x.slug, nome: x.nome })) }).replace(/</g, '\\u003c')}</script>`;
@@ -425,7 +427,7 @@ ${f.duvidas?.length ? duvidas(f.duvidas, { id: 'duvidas-produto', tituloAntes: '
     const precos = p.quantidades.map((l) => comI(unitario(p, l.q)) / 100);
     ld.push({ '@context': 'https://schema.org', '@type': 'Product', name: p.titulo, description: p.descricao, brand: { '@type': 'Brand', name: marca.nome }, image: p.fotosDet.length ? p.fotosDet.map((fd) => abs([...fd.ficheiros].sort((a, b) => b.w - a.w)[0].para)) : abs(`assets/${ogDaFamilia(p.familia)}`), url: abs(`produtos/${f.slug}/${p.slug}/`), offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: Math.min(...precos).toFixed(2), highPrice: Math.max(...precos).toFixed(2), offerCount: p.quantidades.length } });
   }
-  return pagina({ caminho: `produtos/${f.slug}/${p.slug}/`, titulo: `${p.titulo} personalizad${f.artigo === 'o' ? 'o' : 'a'}`, descricao: `${p.descricao} Desde ${euros(desde(p))} + IVA por unidade, com ${(p.opcoes?.[0]?.opcoes?.[0]?.nome || 'personalização').toLowerCase()} e maquete grátis.`, corpo, classe: 'p-produto', jsonld: ld, desenhos: [p.desenho, ...combina.map((x) => x.desenho)], scripts: ['produto.js'], og: ogDaFamilia(f.slug) });
+  return pagina({ caminho: `produtos/${f.slug}/${p.slug}/`, titulo: `${p.titulo} personalizad${f.artigo === 'o' ? 'o' : 'a'}`, descricao: `${comPonto(p.descricao)} Desde ${euros(desde(p))}${maisIva} por unidade, com ${(p.opcoes?.[0]?.opcoes?.[0]?.nome || 'personalização').toLowerCase()} e maquete grátis.`, corpo, classe: 'p-produto', jsonld: ld, desenhos: [p.desenho, ...combina.map((x) => x.desenho)], scripts: ['produto.js'], og: ogDaFamilia(f.slug) });
 }
 
 /* ———————————————————————————————— PACKS ———————————————————————————————— */
@@ -512,7 +514,7 @@ export function paginaSobre() {
       ${m.html}
       <p class="etiqueta">Sobre</p>
       ${titulo({ antes: 'A sua marca,', destaque: 'em boas mãos.', nivel: 1 })}
-      <p class="lead">Fazemos fardamentos, gráfica rápida e brindes com a marca de empresas, associações e eventos. ${esc(marca.assinatura)}</p>
+      <p class="lead">Fazemos fardamentos, gráfica rápida e brindes com a marca de empresas, associações e eventos. ${esc(comPonto(marca.assinatura))}</p>
     </div>
     <div class="leque" aria-hidden="true">${['#209478', '#FFEC08', '#D81C5C', '#F48020', '#E43C30'].map((c, i) => `<span class="leque__folha" style="--i:${i};--cor:${c}"></span>`).join('')}</div>
   </div>
@@ -536,6 +538,8 @@ export function paginaContactos() {
   const m = migalhas([['Início', ''], ['Contactos', 'contactos/']]);
   const email = porDefinir(marca.email);
   const morada = porDefinir(marca.morada);
+  const horario = textoDoHorario(marca.horario);
+  const atendimento = porDefinir(marca.atendimento);
   const corpo = `
 <section class="pagina-topo">
   <div class="contentor">
@@ -555,11 +559,11 @@ export function paginaContactos() {
     <div class="contacto"><span class="contacto__icone">${icone('telefone')}</span><h2>Telefone</h2><p>${telefoneHtml()}</p></div>
   </div>
   <div class="contentor contactos-info">
-    <div class="horario">
+    ${horario.length || atendimento ? `<div class="horario">
       <h2>${icone('relogio')}Horário</h2>
-      <dl>${textoDoHorario(marca.horario).map((h) => `<div><dt>${esc(h.dias)}</dt><dd>${esc(h.horas)}</dd></div>`).join('')}</dl>
-      <p>${esc(marca.atendimento)}</p>
-    </div>
+      ${horario.length ? `<dl>${horario.map((h) => `<div><dt>${esc(h.dias)}</dt><dd>${esc(h.horas)}</dd></div>`).join('')}</dl>` : ''}
+      ${atendimento ? `<p>${esc(atendimento)}</p>` : ''}
+    </div>` : ''}
     <div class="horario">
       <h2>${icone('morada')}Morada</h2>
       ${morada ? `<p>${esc(marca.morada)}<br>${esc(marca.codigoPostal)} ${esc(marca.localidade)}</p><a class="ligacao" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${marca.morada}, ${marca.codigoPostal} ${marca.localidade}`)}" target="_blank" rel="noopener">Abrir no mapa</a>` : '<p class="por-indicar">(por indicar)</p>'}
@@ -578,7 +582,7 @@ export function paginaLigacoes() {
     <h1 class="ligacoes__frase">${esc(marca.assinatura)}</h1>
     <ul class="ligacoes__lista">
       ${familias.map((f) => `<li><a href="${u(`produtos/${f.slug}/`)}" style="--cor:${f.coresCapa[0]}">${iconeFamilia(f.icone)}<span>${esc(f.nome)}</span>${icone('seta')}</a></li>`).join('')}
-      <li><a href="${u('packs/')}" style="--cor:#FFEC08">${iconeFamilia('equipa')}<span>Packs</span>${icone('seta')}</a></li>
+      ${temPacks ? `<li><a href="${u('packs/')}" style="--cor:#FFEC08">${iconeFamilia('equipa')}<span>Packs</span>${icone('seta')}</a></li>` : ''}
     </ul>
     <a class="botao botao--whatsapp botao--bloco" href="${whatsapp()}" target="_blank" rel="noopener" data-origem>${icone('whatsapp')} Falar no WhatsApp</a>
   </div>
@@ -605,13 +609,13 @@ export function paginaTermos() {
 <p>${esc(marca.nome)} é uma marca de ${ou(marca.firma, '(firma por indicar)')}.</p>
 ${identificacao()}
 <h2>Os preços</h2>
-<p>Os preços do site são indicativos para a configuração escolhida e mostram-se sem IVA e com IVA (taxa de ${IVA} %). Incluem a personalização indicada em cada produto e os portes para Portugal continental; os envios para as ilhas vão no orçamento.</p>
+<p>Os preços do site são indicativos para a configuração escolhida e ${IVA ? `mostram-se sem IVA e com IVA (taxa de ${IVA} %)` : 'estão isentos de IVA'}. Incluem a personalização indicada em cada produto. ${esc(marca.portes)}.</p>
 <p>O preço final chega por escrito com a maquete, antes de pagar, e só muda se mudar o logótipo, a técnica ou a quantidade.</p>
 ${marca.demo ? '<p><strong>Esta é uma pré-visualização do site: os produtos, os preços e os prazos são de exemplo.</strong></p>' : ''}
 <h2>Como se faz um pedido</h2>
 <ol>
   <li>Escolhe os produtos no site e envia-nos o pedido por WhatsApp ou por e-mail. Isto é um pedido de orçamento e não o obriga a nada.</li>
-  <li>Enviamos o orçamento e a maquete: o total com IVA e portes, o prazo e as condições.</li>
+  <li>Enviamos o orçamento e a maquete: o total com ${IVA ? 'IVA e ' : ''}portes, o prazo e as condições.</li>
   <li>A encomenda fica feita quando aceita o orçamento e a maquete, por escrito. Enviamos-lhe a confirmação por e-mail, com estas condições.</li>
 </ol>
 <h2>Prazos e entrega</h2>
@@ -647,7 +651,7 @@ export function paginaPrivacidade() {
 <h2>Durante quanto tempo</h2>
 <p>Os pedidos que não chegam a encomenda guardam-se enquanto fizerem falta para responder. Os dados das encomendas guardam-se pelo prazo que a lei fiscal exige (10 anos).</p>
 <h2>Onde está alojado o site</h2>
-<p>No GitHub Pages (GitHub, Inc., Estados Unidos), que regista o endereço IP de quem visita por razões de segurança. A transferência está coberta pelo Quadro de Privacidade de Dados UE-EUA.</p>
+<p>Num servidor da PTisp, na União Europeia, que regista o endereço IP de quem visita por razões de segurança.</p>
 <h2>Os seus direitos</h2>
 <p>Pode pedir acesso, retificação, apagamento, limitação, portabilidade ou opor-se ao tratamento, pelos contactos acima. Pode também reclamar à Comissão Nacional de Proteção de Dados (www.cnpd.pt).</p>
 </div></section>`;
@@ -660,8 +664,8 @@ export function pagina404() {
   <div class="contentor contentor--estreito">
     <p class="etiqueta">Erro 404</p>
     ${titulo({ antes: 'Esta página', destaque: 'perdeu a ligação.', nivel: 1 })}
-    <p class="lead">O endereço não existe ou mudou. Estes são os produtos:</p>
-    <ul class="lista-404">${familias.map((f) => `<li><a href="${u(`produtos/${f.slug}/`)}">${iconeFamilia(f.icone)}${esc(f.nome)}</a></li>`).join('')}</ul>
+    <p class="lead">O endereço não existe ou mudou.${familias.length ? ' Estes são os produtos:' : ''}</p>
+    <ul class="lista-404"${familias.length ? '' : ' hidden'}>${familias.map((f) => `<li><a href="${u(`produtos/${f.slug}/`)}">${iconeFamilia(f.icone)}${esc(f.nome)}</a></li>`).join('')}</ul>
     <a class="botao botao--principal" href="${u('')}">Voltar ao início</a>
   </div>
 </section>`;

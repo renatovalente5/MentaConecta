@@ -196,6 +196,7 @@ html:not(.js) .escalao:has(input:checked) { background: var(--tinta); }
 .ficha-preco__rotulo em { font-style: normal; color: var(--realce); font-weight: 600; }
 .ficha-preco__valores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ficha-preco__valores span { display: flex; flex-direction: column; gap: 2px; }
+.ficha-preco__valores span:only-child { grid-column: 1 / -1; }
 .ficha-preco__valores b { font: 750 clamp(1.7rem, 1.3rem + 1.6vw, 2.3rem)/1 var(--letra-titulo); letter-spacing: -.02em; }
 .ficha-preco__valores small { font-size: .85rem; color: var(--tinta-2); font-weight: 600; }
 .ficha-preco__un { margin: 10px 0 0; font-size: .9rem; color: var(--tinta-2); }

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { icone, iconeFamilia } from './icones.mjs';
 import { sprite } from '../assets/js/desenhos.js';
 import { desde, euros } from '../assets/js/preco.js';
-import { VERSAO as VERSAO_LEGAL, livroReclamacoes } from '../legal-comum/index.mjs';
+import { VERSAO as VERSAO_LEGAL, livroReclamacoes, notaChamada } from '../legal-comum/index.mjs';
 import { conferir } from './guarda.mjs';
 import { ordemDe, fotosBoas } from './regras.mjs';
 import { assinatura } from './assinatura-r-digital.mjs';
@@ -41,6 +41,8 @@ export const conferencia = conferir(RAIZ);
   }
 }
 export const marca = JSON.parse(conferencia.dados.marca);
+/* Estes três textos entram em frases que já levam o ponto final: escritos com ele, saíam dois. */
+for (const k of ['servicos', 'entrega', 'portes']) if (typeof marca[k] === 'string') marca[k] = marca[k].trim().replace(/[\s.]+$/, '');
 const CORES = JSON.parse(conferencia.dados.cores);
 export const cores = CORES;
 // As famílias com artigos no site, pela ordem do ficheiro.
@@ -107,6 +109,10 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ENT[c]);
 export const legal = (peca, html) => `<!-- legal-comum:${peca} v${VERSAO_LEGAL} -->${html}<!-- /legal-comum:${peca} -->`;
 
 export const porDefinir = (v) => (v && String(v).trim()) || '';
+/* «1 modelo», «2 modelos». */
+export const contar = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+/* Uma frase da loja seguida de outra do site: acaba sempre com pontuação. */
+export const comPonto = (t) => { const x = String(t ?? '').trim(); return !x || /[.!?…]$/.test(x) ? x : `${x}.`; };
 export const ou = (v, alt = '(por indicar)') => esc(porDefinir(v) || alt);
 
 // O WhatsApp: com número vai direito à conversa; sem número (pré-visualização)
@@ -212,9 +218,11 @@ function faixaDemo() {
   return `<p class="faixa-demo">Pré-visualização do site · produtos, preços e prazos de exemplo</p>`;
 }
 
+/* Sem nenhum pack no site (todos apagados, ou fora do site), não há página dos packs nem ligações para ela. */
+export const temPacks = kits.length > 0;
 const NAV = [
   ['produtos/', 'Produtos'],
-  ['packs/', 'Packs'],
+  ...(temPacks ? [['packs/', 'Packs']] : []),
   ['sobre/', 'Sobre'],
   ['contactos/', 'Contactos'],
 ];
@@ -251,7 +259,7 @@ function painelProdutos() {
   </ul>
   <div class="painel-produtos__pe">
     <a class="ligacao" href="${u('produtos/')}">Ver todos os produtos</a>
-    <a class="ligacao" href="${u('packs/')}">Packs para equipas e eventos</a>
+    ${temPacks ? `<a class="ligacao" href="${u('packs/')}">Packs para equipas e eventos</a>` : ''}
   </div>
 </div>
 </div>`;
@@ -287,7 +295,9 @@ function redes() {
 export function telefoneHtml() {
   const t = porDefinir(marca.telefone);
   if (!t) return '<span class="por-indicar">(por indicar)</span>';
-  return `<a href="tel:${t.replace(/\s/g, '')}">${esc(t)}</a> <span class="chamada">(Chamada para a rede móvel nacional)</span>`;
+  /* O custo da chamada junto do número (DL 59/2021): a rede é a do número que a loja escreveu. */
+  const nota = notaChamada(t);
+  return `<a href="tel:${t.replace(/\s/g, '')}">${esc(t)}</a>${nota ? ` <span class="chamada">(${nota})</span>` : ''}`;
 }
 
 function rodape() {
@@ -297,16 +307,16 @@ function rodape() {
 <div class="contentor rodape__grelha">
   <div class="rodape__marca">
     <a href="${u('')}" class="rodape__logo" aria-label="${esc(marca.nome)} — início">${logotipo()}</a>
-    <p>${esc(marca.assinatura)} ${esc(marca.servicos)}.</p>
+    <p>${esc(comPonto(marca.assinatura))} ${esc(marca.servicos)}.</p>
     <div class="rodape__redes">${redes()}<a class="botao-redondo botao-redondo--whatsapp" href="${whatsapp()}" target="_blank" rel="noopener" aria-label="WhatsApp">${icone('whatsapp')}</a></div>
   </div>
   <div>
     <p class="rodape__titulo">Produtos</p>
-    <ul>${familias.map((f) => `<li><a href="${u(`produtos/${f.slug}/`)}">${esc(f.nome)}</a></li>`).join('')}</ul>
+    <ul>${familias.map((f) => `<li><a href="${u(`produtos/${f.slug}/`)}">${esc(f.nome)}</a></li>`).join('') || `<li><a href="${u('produtos/')}">Todos os produtos</a></li>`}</ul>
   </div>
   <div>
     <p class="rodape__titulo">A ${esc(marca.nome)}</p>
-    <ul><li><a href="${u('packs/')}">Packs</a></li><li><a href="${u('sobre/')}">Sobre</a></li><li><a href="${u('contactos/')}">Contactos</a></li><li><a href="${u('orcamento/')}">O seu orçamento</a></li></ul>
+    <ul>${temPacks ? `<li><a href="${u('packs/')}">Packs</a></li>` : ''}<li><a href="${u('sobre/')}">Sobre</a></li><li><a href="${u('contactos/')}">Contactos</a></li><li><a href="${u('orcamento/')}">O seu orçamento</a></li></ul>
   </div>
   <div>
     <p class="rodape__titulo">Contactos</p>
