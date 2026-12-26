@@ -10,6 +10,7 @@ import { desde, euros } from '../assets/js/preco.js';
 import { VERSAO as VERSAO_LEGAL, livroReclamacoes } from '../legal-comum/index.mjs';
 import { conferir } from './guarda.mjs';
 import { ordemDe, fotosBoas } from './regras.mjs';
+import { assinatura } from './assinatura-r-digital.mjs';
 
 export const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'MentaConecta';
@@ -326,5 +327,6 @@ function rodape() {
     <li><button type="button" class="botao-movimento" data-movimento aria-pressed="false">${icone('pausa')}<span>Pausar movimento</span></button></li>
   </ul>
 </div>
+${assinatura({ tom: 'escuro' })}
 </footer>`;
 }

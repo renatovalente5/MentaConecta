@@ -303,7 +303,8 @@ html.menu-aberto { overflow: hidden; }
 
 /* ——— Rodapé ——— */
 .escuro { color: #fff; }
-.rodape { position: relative; margin-top: clamp(40px, 6vw, 80px); background: var(--tinta); padding: 0 0 calc(18px + env(safe-area-inset-bottom)); }
+.rodape { position: relative; margin-top: clamp(40px, 6vw, 80px); background: var(--tinta); }
+.assinatura-rd { margin-top: 18px; color: var(--escuro-texto); font-size: .85rem; }
 .rodape__cores { display: grid; grid-template-columns: repeat(5, 1fr); height: 6px; }
 .rodape__cores i:nth-child(1) { background: var(--menta); }
 .rodape__cores i:nth-child(2) { background: var(--amarelo); }
@@ -333,7 +334,9 @@ html.menu-aberto { overflow: hidden; }
 .botao-movimento { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; }
 .botao-movimento .icone { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
 .botao-movimento:hover { color: #fff; }
-.rodape .rodape__livro { color: var(--escuro-texto); }
+.rodape .rodape__livro { display: inline-flex; align-items: center; gap: .4em; color: var(--escuro-texto); }
+.rodape__livro svg { flex: none; width: 1.15em; height: 1.15em; }
+.lr-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; } /* só para os leitores de ecrã */
 @media (max-width: 900px) { .rodape__grelha { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rodape__marca { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .rodape__legal { flex-direction: column; } }
 
@@ -428,3 +431,19 @@ html.menu-aberto { overflow: hidden; }
 .zona-largar { display: grid; place-items: center; gap: 6px; padding: 26px; border: 2px dashed var(--linha-campo); border-radius: var(--r-2); text-align: center; color: var(--tinta-2); cursor: pointer; transition: border-color .2s, background-color .2s; }
 .zona-largar:hover, .zona-largar.por-cima { border-color: var(--realce); background: color-mix(in srgb, var(--realce) 6%, transparent); }
 .zona-largar .icone { width: 30px; height: 30px; color: var(--realce); }
+
+/* ——— assinatura-r-digital 1.2.0: vem de ~/Websites/_ferramentas/assinatura-r-digital; atualiza-se com o instalar.mjs de lá ——— */
+/* A cor e o tamanho das letras são os do «©» de cada site: dão-se em .assinatura-rd, na folha dele. O fundo é um véu por cima da cor do rodapé. */
+.assinatura-rd { display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); text-transform: none; white-space: nowrap; background: rgb(0 0 0 / .05); background: color-mix(in srgb, currentColor 9%, transparent); }
+.assinatura-rd--escuro { background: rgb(0 0 0 / .22); }
+.assinatura-rd--preto { background: rgb(255 255 255 / .08); }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao { display: inline-flex; align-items: baseline; column-gap: .5em; min-height: 48px; margin: 0; padding: 0 16px; color: inherit; font: inherit; line-height: 1.4; letter-spacing: inherit; text-decoration: none; }
+.assinatura-rd.assinatura-rd .assinatura-rd__logotipo { flex: none; width: 76.4px; height: 16px; margin: 15px 0 0; overflow: visible; color: inherit; }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao:focus-visible { outline-offset: -6px; }
+/* só no iPhone, posta pelo assinatura.js: a cor da faixa segue por trás da barra do Safari */
+.assinatura-rd { isolation: isolate; }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao { position: relative; z-index: 1; } /* as letras ficam por cima da tira */
+.assinatura-rd__tira { position: fixed; right: 0; bottom: 0; left: 0; height: 8px; visibility: hidden; pointer-events: none; }
+@media print { .assinatura-rd__tira { display: none; } }
+@media (hover: hover) { .assinatura-rd .assinatura-rd__ligacao:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; } }
+/* ——— fim da assinatura-r-digital ——— */

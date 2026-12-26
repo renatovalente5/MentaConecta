@@ -7,6 +7,7 @@ import { RAIZ, BASE, dominio, marca, produtos, cores, conferencia, foraDoSite } 
 import { problemasDoArtigo, familiasDe } from './regras.mjs';
 import { PARES, COR, medir } from './contrastes.mjs';
 import { total, minimo, euros, comIva } from '../assets/js/preco.js';
+import { conferirAssinatura } from './assinatura-r-digital.mjs';
 
 const SAIDA = process.env.SAIDA || join(RAIZ, '_site');
 const erros = [];
@@ -28,6 +29,7 @@ for (const f of paginas) {
   const h = readFileSync(f, 'utf8');
   const h1 = (h.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) mal(`${rel}: ${h1} H1 (tem de ser 1)`);
+  for (const e of conferirAssinatura(h)) mal(`${rel}: ${e}`);
   const t = h.match(/<title>([^<]+)<\/title>/)?.[1];
   const d = h.match(/<meta name="description" content="([^"]+)"/)?.[1];
   if (!t) mal(`${rel}: sem <title>`); else { if (titulos.has(t)) mal(`${rel}: título repetido de ${titulos.get(t)}`); titulos.set(t, rel); }
