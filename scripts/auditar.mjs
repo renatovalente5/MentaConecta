@@ -72,7 +72,8 @@ for (const p of produtos) {
   if (sem !== euros(t)) mal(`${p.slug}: preço sem IVA «${sem}» ≠ contas «${euros(t)}»`);
   const iva = marca.iva ?? 23;
   if (iva && com !== euros(comIva(t, iva))) mal(`${p.slug}: preço com IVA «${com}» ≠ contas`);
-  if (!iva && (com !== undefined || />\+ IVA<|com IVA</.test(h))) mal(`${p.slug}: isento de IVA, e a página fala de um preço com IVA`);
+  /* (só a etiqueta que o site põe ao lado de um preço: num texto, a loja pode escrever «com IVA») */
+  if (!iva && (com !== undefined || /class="preco-num"[^>]*>[^<]*<\/b>\s*<small>(?:\+|com) IVA</.test(h))) mal(`${p.slug}: isento de IVA, e a página mostra um preço com IVA`);
   // As regras (scripts/regras.mjs, as da guarda e do painel: o preço por unidade que não sobe, a
   // composição dos têxteis…): um produto no site não tem nenhum erro — o gerador escondeu os que tinham.
   const { coresDet, ...artigo } = p;
