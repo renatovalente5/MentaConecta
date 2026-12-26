@@ -212,7 +212,7 @@ html:not(.js) .escalao:has(input:checked) { background: var(--tinta); }
 .barra-produto__preco { display: grid; grid-template-columns: auto auto; column-gap: 6px; align-items: baseline; font-size: .95rem; }
 .barra-produto__preco small { color: var(--tinta-2); font-size: .78rem; }
 @media (max-width: 900px) { .barra-produto { display: flex; } .barra-produto.visivel { transform: none; } }
-.assinatura-rd-vista .barra-produto.visivel { transform: translateY(110%); } /* no fim da página, sai de cima do rodapé */
+.assinatura-rd-rodape .barra-produto.visivel { transform: translateY(110%); clip-path: inset(-99px -99px 12px); } /* sai mal o rodapé chega ao ecrã, e larga logo a borda de baixo: o Safari tira daí a cor da zona da barra dele */
 
 /* Especificações */
 .specs { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1.5fr); gap: 24px; padding-top: 28px; border-top: 1px solid var(--linha); }
