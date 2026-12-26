@@ -263,6 +263,22 @@ export function nifValido(nif) {
   return (resto < 2 ? 0 : 11 - resto) === Number(s[8]);
 }
 
+/* O QUE O LEGAL-COMUM PEDE DE QUEM VENDE, no gerar.mjs, com o site a sério (verificarIdentificacao). Este ficheiro não importa nada
+   (o painel copia-o), por isso está cá outra vez: o test-regras.mjs prova que nada do que ele recusa passa por aqui sem se dizer. */
+/* O que falta a uma morada para ser a que a lei pede (a da rua, com o número), ou ''. */
+export function oQueFaltaNaMorada(morada, localidade = '') {
+  const m = String(morada ?? '').replace(/\b\d{4}-\d{3}\b/g, '');
+  if (/\bapartado\b|caixa postal|ao cuidado|\ba\/c\b/i.test(`${m}, ${localidade ?? ''}`)) return 'A morada é a da rua: sem apartado, caixa postal nem «ao cuidado».';
+  if (!/[a-zà-ú]{3,}/i.test(m)) return 'Falta a rua na morada.';
+  if (!/\d/.test(m)) return 'Falta o número da porta (ou do lote) na morada.';
+  return '';
+}
+/* Um texto que só guarda o lugar («por indicar», «—»): com o site a sério, é como se estivesse vazio. */
+const SO_O_LUGAR = /por indicar|a indicar|^\s*[—–-]+\s*$|^\s*n\/?a\s*$|exemplo|example|lorem/i;
+const FORMAS_JURIDICAS = ['eni', 'lda', 'unipessoal', 'sa', 'sem-actividade'];
+const SOCIEDADES = ['lda', 'unipessoal', 'sa'];
+const capitalDe = (v) => { const s = String(v ?? '').replace(/[\s€]/g, ''); return Number(/,\d{1,2}$/.test(s) ? s.replace(/\./g, '').replace(',', '.') : s.replace(',', '.')); };
+
 /* Caracteres de controlo, por escape e nunca literais no código. */
 const RE_CONTROLO_LINHA = /[\u0000-\u001F\u007F]/;
 const RE_CONTROLO_TEXTO = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
@@ -703,14 +719,24 @@ export function problemasDaMarca(d, { producao } = {}) {
   umTexto('localidade', 'legal', 'Localidade', TAMANHOS.localidade);
   if (!vazio(d.nif) && !nifValido(d.nif)) bloqueia('nif', 'legal', 'nif', 'O NIF não é um NIF português válido: confira os 9 algarismos.');
   if (!vazio(d.codigoPostal) && !(typeof d.codigoPostal === 'string' && /^\d{4}-\d{3}$/.test(d.codigoPostal.trim()))) avisa('codigoPostal', 'legal', 'codigoPostal', 'O código postal tem a forma 1000-001.');
+  const naMorada = vazio(d.morada) ? '' : oQueFaltaNaMorada(d.morada, d.localidade);
+  if (naMorada && !aSerio) lembra('morada:forma', 'legal', 'morada', naMorada);
   /* Com o site a sério, a identificação de quem vende tem de estar completa; na pré-visualização o site
-     escreve «(por indicar)». */
+     escreve «(por indicar)». O gerar.mjs pára sem ela: dito aqui, a guarda e o painel dizem o que falta e onde. */
   if (aSerio) {
-    if (vazio(d.firma)) bloqueia('firma:producao', 'legal', 'firma', 'Falta a firma (o nome da empresa, ou do empresário em nome individual): a lei pede-a no site (DL 7/2004, art. 10.º).');
+    const porDizer = (k) => vazio(d[k]) || SO_O_LUGAR.test(d[k]) || (k === 'codigoPostal' && !/^\d{4}-\d{3}$/.test(String(d[k]).trim()));
+    if (porDizer('firma')) bloqueia('firma:producao', 'legal', 'firma', 'Falta a firma (o nome da empresa, ou do empresário em nome individual): a lei pede-a no site (DL 7/2004, art. 10.º).');
     if (vazio(d.nif)) bloqueia('nif:producao', 'legal', 'nif', 'Falta o NIF: a lei pede-o no site (DL 7/2004, art. 10.º).');
-    const falta = ['morada', 'codigoPostal', 'localidade'].find((k) => vazio(d[k]));
+    const falta = ['morada', 'codigoPostal', 'localidade'].find(porDizer);
+    if (!falta && naMorada) bloqueia('morada:producao', 'legal', 'morada', naMorada);
     if (falta) bloqueia('morada:producao', 'legal', falta, 'A morada está incompleta: a lei pede a morada geográfica, com a rua, o código postal e a localidade (DL 7/2004, art. 10.º).');
     if (vazio(d.email)) bloqueia('email:producao', 'contactos', 'email', 'Falta o e-mail: a lei pede um contacto por escrito no site (DL 7/2004, art. 10.º).');
+    else if (/exemplo|example/i.test(d.email)) bloqueia('email:producao', 'contactos', 'email', 'Este e-mail é um exemplo: escreva o da empresa.');
+    const s = eObjecto(d.sociedade) ? d.sociedade : {};
+    if (!FORMAS_JURIDICAS.includes(d.formaJuridica)) bloqueia('formaJuridica:producao', 'legal', 'formaJuridica', 'Falta dizer a forma da empresa (em nome individual, Lda…). Só o Renato o pode corrigir.');
+    else if (SOCIEDADES.includes(d.formaJuridica) && (['sede', 'conservatoria', 'matricula'].some((k) => vazio(s[k]) || SO_O_LUGAR.test(s[k])) || !(capitalDe(s.capital) > 0))) {
+      bloqueia('sociedade:producao', 'legal', 'sociedade', 'Faltam os dados da sociedade (a sede, a conservatória, a matrícula e o capital). Só o Renato os pode corrigir.');
+    }
   }
 
   // --- preços e entrega -------------------------------------------------------------

@@ -30,6 +30,7 @@ import { lerDados, conferir } from './guarda.mjs';
 import { NOMES_ICONES_FAMILIA, iconeFamilia } from './icones.mjs';
 import { NOMES_DESENHOS, AREAS } from '../assets/js/desenhos.js';
 import { GRUPOS_COR } from '../assets/js/preco.js';
+import { verificarIdentificacao } from '../legal-comum/src/guardas.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 let certas = 0;
@@ -514,17 +515,59 @@ prova('o NIF (quando existe) e o código postal', () => {
   igual(daMarca((m) => { m.codigoPostal = '1000-001'; }), []);
   for (const mau of ['1000', '1000001', '1000-01']) igual(daMarca((m) => { m.codigoPostal = mau; }), ['avisa marca:codigoPostal']);
 });
-prova('com o site a sério (demo: false), a firma, o NIF, a morada e o e-mail são obrigatórios (bloqueia)', () => {
-  igual(daMarca((m) => { m.demo = false; }), [M('firma:producao'), M('nif:producao'), M('morada:producao')]);
-  igual(daMarca((m) => { m.demo = false; m.email = ''; }), [M('firma:producao'), M('nif:producao'), M('morada:producao'), M('email:producao')]);
-  const completa = (m) => { m.demo = false; m.firma = 'Menta Conecta, Lda.'; m.nif = '500000000'; m.morada = 'Rua das Flores, 1'; m.codigoPostal = '1000-001'; };
+/* A marca com tudo o que a lei pede de quem vende. */
+const completa = (m) => Object.assign(m, { demo: false, firma: 'Menta de Ensaio, Lda.', nif: '500000000', morada: 'Rua das Flores, 1', codigoPostal: '1000-001', email: 'geral@loja-de-ensaio.pt', formaJuridica: 'eni' });
+prova('com o site a sério (demo: false), a firma, o NIF, a morada, o e-mail e a forma da empresa são obrigatórios (bloqueia)', () => {
+  const FALTA = [M('firma:producao'), M('nif:producao'), M('morada:producao'), M('formaJuridica:producao')];
+  igual(daMarca((m) => { m.demo = false; m.email = 'geral@loja-de-ensaio.pt'; }), FALTA);
+  igual(daMarca((m) => { m.demo = false; m.email = ''; }), [...FALTA, M('email:producao')]);
   igual(daMarca(completa), []);
   igual(daMarca((m) => { completa(m); m.codigoPostal = ''; }), [M('morada:producao')]);
   igual(daMarca((m) => { completa(m); m.localidade = ''; }), [M('morada:producao')]);
   igual(daMarca(), []);
   igual(daMarca((m) => { m.email = ''; }), []);
-  igual(daMarca(undefined, { producao: true }), [M('firma:producao'), M('nif:producao'), M('morada:producao')]);
+  igual(daMarca((m) => { m.email = 'geral@loja-de-ensaio.pt'; }, { producao: true }), FALTA);
   igual(daMarca((m) => { m.demo = false; }, { producao: false }), []);
+});
+prova('a morada é a da rua, com o número: na pré-visualização lembra, com o site a sério bloqueia', () => {
+  for (const [morada, diz] of [['Rua das Flores', /número da porta/], ['Rua das Flores, 1000-001 Lisboa', /número da porta/], ['12', /Falta a rua/], ['Apartado 12, Lisboa', /sem apartado/], ['Ao cuidado da Ana, Rua das Flores, 3', /sem apartado/]]) {
+    const antes = daMarca((m) => { m.morada = morada; });
+    igual(antes, ['avisa marca:morada:forma']);
+    assert.ok(antes[0].lembrete === true && diz.test(antes[0].mensagem), antes[0].mensagem);
+    const depois = daMarca((m) => { completa(m); m.morada = morada; });
+    igual(depois, [M('morada:producao')]);
+    assert.ok(diz.test(depois[0].mensagem) && depois[0].campo === 'morada', depois[0].mensagem);
+  }
+  for (const boa of ['Rua das Flores, 1', 'Avenida 25 de Abril, 10, 2.º esq.', 'Zona Industrial, Lote 4']) { igual(daMarca((m) => { m.morada = boa; }), []); igual(daMarca((m) => { completa(m); m.morada = boa; }), []); }
+});
+prova('o que o gerar.mjs recusa a quem vende (legal-comum), as regras dizem-no antes', () => {
+  const recusa = (m) => !verificarIdentificacao({ nome: m.firma, formaJuridica: m.formaJuridica, nif: m.nif, morada: [m.morada, m.codigoPostal, m.localidade].filter(Boolean).join(', '), email: m.email, telefone: m.telefone, sociedade: m.sociedade }, { modo: 'avisar' }).ok;
+  const SOC = { sede: 'Rua das Flores, 1, Lisboa', conservatoria: 'Lisboa', matricula: '500000000', capital: '5.000,00 €' };
+  const LUGAR = ['', ' ', 'por indicar', 'Nome a indicar', '—', 'n/a', 'Exemplo', 'Lorem ipsum'];
+  const maus = [
+    ...['firma', 'morada', 'codigoPostal', 'localidade', 'email', 'nif', 'formaJuridica'].flatMap((k) => [undefined, null, ...LUGAR].map((v) => ({ [k]: v }))),
+    ...['123456789', '400000008', '000000000', '12345678', '500000001', 'PT500000000'].map((nif) => ({ nif })),
+    ...['Apartado 12', 'Caixa Postal 3', 'Rua das Flores', 'Ao cuidado da Ana, Rua das Flores, 3', 'A/C Rua das Flores, 3', 'Rua das Flores, 1000-001', '12', '-'].map((morada) => ({ morada })),
+    ...['1000', '1000001', '1000 001', '1000-01', 'Lisboa'].map((codigoPostal) => ({ codigoPostal })),
+    { localidade: 'Apartado 12, Lisboa' },
+    ...['geral', 'geral@loja', 'geral@loja.p', 'mailto:geral@loja.pt', 'ge ral@loja.pt', 'geral@exemplo.pt', 'geral@example.com'].map((email) => ({ email })),
+    ...['LDA', 'empresa', 'outra'].map((formaJuridica) => ({ formaJuridica })),
+    ...['lda', 'unipessoal', 'sa'].flatMap((formaJuridica) => [undefined, null, {}, 'sede', ...Object.keys(SOC).flatMap((k) => [undefined, '', ' '].concat(k === 'capital' ? [0, '0', '0,00 €', 'por indicar', -5] : ['por indicar', '—']).map((v) => ({ ...SOC, [k]: v })))].map((sociedade) => ({ formaJuridica, sociedade }))),
+  ];
+  let recusados = 0;
+  for (const mau of maus) {
+    const m = { ...marcaBase(), ...completa({}), ...mau };
+    if (!recusa(m)) continue;
+    recusados++;
+    assert.ok(R.problemasDaMarca(m).some((p) => p.classe === 'bloqueia'), `o gerador recusa e as regras calam: ${JSON.stringify(mau)}`);
+  }
+  assert.ok(recusados > 100, `só ${recusados} dos ${maus.length} são recusados pelo legal-comum: a prova não está a provar`);
+  /* E o que está certo passa nos dois: as regras não inventam nada que o gerador não peça. */
+  const bons = [{}, { nif: '500 000 000' }, { formaJuridica: 'sem-actividade' }, { telefone: '' }, ...['lda', 'unipessoal', 'sa'].flatMap((formaJuridica) => ['5.000,00 €', '5000', 5000, '5 000,00', '1', '5.000'].map((capital) => ({ formaJuridica, sociedade: { ...SOC, capital } })))];
+  for (const bom of bons) {
+    const m = { ...marcaBase(), ...completa({}), ...bom };
+    assert.equal(recusa(m), false, JSON.stringify(bom)); igual(R.problemasDaMarca(m), []);
+  }
 });
 prova('o IVA: 23, 13, 6 ou 0', () => {
   for (const bom of [23, 13, 6, 0]) igual(daMarca((m) => { m.iva = bom; }), []);
@@ -995,7 +1038,7 @@ prova(`não têm nenhum problema, e o site sai inteiro, só sem os rascunhos${NO
 });
 prova('com o site a sério (demo: false), só falta a identificação que a lei pede (se faltar)', () => {
   const extra = lista(R.problemas(HOJE, { producao: true })).filter((x) => !lista(PROBLEMAS_DE_HOJE).includes(x));
-  assert.ok(extra.every((x) => /^bloqueia marca:(firma|nif|morada|email):producao$/.test(x)), extra.join('\n'));
+  assert.ok(extra.every((x) => /^bloqueia marca:(firma|nif|morada|email|formaJuridica|sociedade):producao$/.test(x)), extra.join('\n'));
 });
 prova('os rascunhos funcionam com os dados de hoje: um artigo que um pack usa, e uma família inteira', () => {
   const d = copia(HOJE);
