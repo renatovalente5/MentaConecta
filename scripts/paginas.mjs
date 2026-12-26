@@ -645,7 +645,7 @@ export function paginaPrivacidade() {
 <p>Os botões do WhatsApp abrem a aplicação com a mensagem já escrita; o envio é feito por si, e o WhatsApp (Meta) trata a mensagem segundo as regras dele. Por e-mail, a mensagem passa pelo seu fornecedor de correio e pelo nosso.</p>
 <p>Usamos o que nos envia (nome, contactos, empresa, logótipo, o pedido) para responder, preparar o orçamento e a maquete e, se encomendar, cumprir a encomenda e as obrigações fiscais (RGPD, artigo 6.º, n.º 1, alíneas b) e c)). Não enviamos publicidade sem o seu consentimento.</p>
 <h2>Durante quanto tempo</h2>
-<p>Os pedidos que não chegam a encomenda apagam-se ao fim de 12 meses. Os dados das encomendas guardam-se pelo prazo que a lei fiscal exige (10 anos).</p>
+<p>Os pedidos que não chegam a encomenda guardam-se enquanto fizerem falta para responder. Os dados das encomendas guardam-se pelo prazo que a lei fiscal exige (10 anos).</p>
 <h2>Onde está alojado o site</h2>
 <p>No GitHub Pages (GitHub, Inc., Estados Unidos), que regista o endereço IP de quem visita por razões de segurança. A transferência está coberta pelo Quadro de Privacidade de Dados UE-EUA.</p>
 <h2>Os seus direitos</h2>
