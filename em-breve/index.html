@@ -87,7 +87,7 @@ h1 .p:nth-child(2) { animation-delay: .08s; }
 .rodape { justify-content: center; flex-wrap: wrap; gap: 6px 18px; color: var(--texto-2); font-size: .82rem; }
 .rodape a { text-underline-offset: 3px; }
 
-/* A faixa «Desenvolvido por R-Digital» (a peça de ~/Websites/_ferramentas/assinatura-r-digital, na versão 1.3.1): fecha a página, de um lado ao outro. */
+/* A faixa «Desenvolvido por R-Digital» (a peça de ~/Websites/_ferramentas/assinatura-r-digital, na versão 1.4.0): fecha a página, de um lado ao outro. */
 .rodape { padding-bottom: 0; }
 .assinatura-rd { flex: none; width: calc(100% + 2 * clamp(16px, 5vw, 56px)); margin: 16px calc(-1 * clamp(16px, 5vw, 56px)) 0; }
 /* A cor e o tamanho das letras são os do «©» de cada site: dão-se em .assinatura-rd, na folha dele. O fundo é um véu por cima da cor do rodapé. */
@@ -97,13 +97,19 @@ h1 .p:nth-child(2) { animation-delay: .08s; }
 .assinatura-rd.assinatura-rd .assinatura-rd__ligacao { display: inline-flex; align-items: baseline; column-gap: .5em; min-height: 48px; margin: 0; padding: 0 16px; color: inherit; font: inherit; line-height: 1.4; letter-spacing: inherit; text-decoration: none; }
 .assinatura-rd.assinatura-rd .assinatura-rd__logotipo { flex: none; width: 76.4px; height: 16px; margin: 15px 0 0; overflow: visible; color: inherit; }
 .assinatura-rd.assinatura-rd .assinatura-rd__ligacao:focus-visible { outline-offset: -6px; }
-/* só no iPhone, postas pelo assinatura.js: a tira dá ao Safari a cor da zona por trás da barra dele; a cauda segue por baixo do fim da página, para o ressalto */
+/* só no iPhone, postas pelo assinatura.js: a tira dá ao Safari a cor da zona por trás da barra dele; a cauda segue por baixo do fim da página, para o ressalto; a do cimo, que não se vê, guarda a cor da faixa da hora */
 .assinatura-rd { position: relative; isolation: isolate; }
 .assinatura-rd.assinatura-rd .assinatura-rd__ligacao { position: relative; z-index: 1; } /* as letras ficam por cima da tira */
 .assinatura-rd.assinatura-rd .assinatura-rd__tira { all: initial; position: fixed; inset: auto 0 0; height: 12px; }
 .assinatura-rd.assinatura-rd .assinatura-rd__cauda { all: initial; contain: layout; position: absolute; z-index: 2; inset: auto 0 0; height: 1px; pointer-events: none; } /* com contain, o que sai para baixo não faz crescer a página */
 .assinatura-rd.assinatura-rd .assinatura-rd__cauda::before { all: initial; content: ''; position: absolute; inset: 0 0 auto; height: 640px; color: inherit; background-color: currentColor; transform: translateZ(0); }
-@media print { .assinatura-rd > i { display: none !important; } }
+.assinatura-rd__cimo.assinatura-rd__cimo { all: initial; position: fixed; inset: 0 0 auto; height: 12px; pointer-events: none; -webkit-background-clip: text; background-clip: text; }
+/* um telemóvel com tudo ampliado a 200 % não tem largura para as duas coisas: o logótipo passa para a linha de baixo */
+@media (max-width: 260px) {
+  .assinatura-rd.assinatura-rd .assinatura-rd__ligacao { flex-wrap: wrap; justify-content: center; padding-block: 10px 14px; text-align: center; white-space: normal; }
+  .assinatura-rd.assinatura-rd .assinatura-rd__logotipo { margin-top: 6px; }
+}
+@media print { .assinatura-rd > i, .assinatura-rd__cimo { display: none !important; } }
 @media (hover: hover) { .assinatura-rd .assinatura-rd__ligacao:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; } }
 
 @media (max-width: 520px) {
@@ -148,25 +154,28 @@ h1 .p:nth-child(2) { animation-delay: .08s; }
   <div class="assinatura-rd assinatura-rd--escuro"><a class="assinatura-rd__ligacao" href="https://r-digital.pt/" target="_blank" rel="nofollow noopener" referrerpolicy="strict-origin"><span>Desenvolvido por</span> <svg class="assinatura-rd__logotipo" viewBox="0 0 477.7 100" width="76.4" height="16" role="img" aria-label="R-Digital"><path fill="currentColor" fill-rule="evenodd" d="M22.7 0H72.5C80.5 0 88 3.5 93.1 9.7C98 15.9 99.8 23.8 98.3 31.5C97 38.2 93.4 44.1 88.3 48.5C83 52.8 76.4 55.4 69.6 55.4H14C11.1 55.4 8.7 53 8.7 50C8.7 47 11.1 44.6 14 44.6H69.6C73.9 44.6 78.1 43 81.4 40.2C84.6 37.5 87 33.7 87.8 29.5C88.7 24.9 87.7 20.1 84.7 16.4C81.7 12.7 77.2 10.7 72.5 10.7H22.7C19.8 10.7 17.4 8.3 17.4 5.4C17.4 2.4 19.8 0 22.7 0ZM19.8 14.9H72.5C76 14.9 79.3 16.3 81.5 19.1C83.7 21.8 84.4 25.3 83.7 28.7C83.1 32 81.2 34.9 78.7 37C76.2 39.2 72.9 40.5 69.6 40.5H16.9C14 40.5 11.6 38.1 11.6 35.1C11.6 32.2 14 29.8 16.9 29.8H71.2C72.3 29.8 73.2 28.8 73.2 27.7C73.2 26.5 72.3 25.6 71.2 25.6H19.8C16.9 25.6 14.5 23.2 14.5 20.2C14.5 17.3 16.9 14.9 19.8 14.9ZM11.1 59.5H28.4C31.4 59.5 33.8 61.9 33.8 64.9C33.8 67.8 31.4 70.2 28.4 70.2H11.1C8.2 70.2 5.8 67.8 5.8 64.9C5.8 61.9 8.2 59.5 11.1 59.5ZM47.1 59.5H64.4C67.4 59.5 69.8 61.9 69.8 64.9C69.8 67.8 67.4 70.2 64.4 70.2H47.1C44.2 70.2 41.8 67.8 41.8 64.9C41.8 61.9 44.2 59.5 47.1 59.5ZM8.3 74.4H25.5C28.5 74.4 30.9 76.8 30.9 79.8C30.9 82.7 28.5 85.1 25.5 85.1H8.3C5.3 85.1 2.9 82.7 2.9 79.8C2.9 76.8 5.3 74.4 8.3 74.4ZM56.3 74.4H73.5C76.5 74.4 78.9 76.8 78.9 79.8C78.9 82.7 76.5 85.1 73.5 85.1H56.3C53.3 85.1 50.9 82.7 50.9 79.8C50.9 76.8 53.3 74.4 56.3 74.4ZM5.4 89.3H22.6C25.6 89.3 28 91.7 28 94.6C28 97.6 25.6 100 22.6 100H5.4C2.4 100 0 97.6 0 94.6C0 91.7 2.4 89.3 5.4 89.3ZM65.4 89.3H82.6C85.6 89.3 88 91.7 88 94.6C88 97.6 85.6 100 82.6 100H65.4C62.4 100 60 97.6 60 94.6C60 91.7 62.4 89.3 65.4 89.3ZM105.1 59.5H122.4C125.4 59.5 127.8 61.9 127.8 64.9C127.8 67.8 125.4 70.2 122.4 70.2H105.1C102.2 70.2 99.8 67.8 99.8 64.9C99.8 61.9 102.2 59.5 105.1 59.5ZM140.3 101.8C140.4 99.4 140.7 97 140.9 94.7L142.2 82.7C143.8 68.3 145.6 53.9 147.3 39.5L148.3 31.2C152 30.8 155.7 30.4 159.4 30.2C169.6 29.5 185.4 28.8 193.7 35.8C200.4 41.5 200.7 50.8 199.8 58.9C199.4 63.1 198.6 67.6 197.5 71.7C192.1 91.5 180.5 98.4 160.9 100.7C154.1 101.5 147.2 101.7 140.3 101.8ZM166.5 46.4L162 82C167.3 81.9 172.7 80.7 175.9 76C178.8 71.8 179.8 65 179.8 60C179.8 54.8 178.8 48.1 172.9 46.6C171.2 46.2 168.3 46.2 166.5 46.4ZM219.7 99.9C213.2 100.3 207.3 100.6 200.8 99.8L201.6 97.3L204.3 87.3C206.3 80.1 208.1 72.8 209.9 65.5C210.9 61.1 212 56.6 212.9 52.2L221.5 51.8L230.5 51.6C230.5 53.4 230.1 55.6 229.9 57.5C229 63.6 227.7 69.8 226.3 75.8C225 81.8 223.6 87.8 221.9 93.7C221.3 95.7 220.6 98 219.7 99.9ZM236.3 34.5C236.3 40.6 231.8 45.2 225.7 45.2C218.9 45.2 213.1 41 213.3 33.9C213.6 22.9 229.5 19.6 234.9 28.8C235.9 30.6 236.3 32.5 236.3 34.5ZM302.6 48.7C299.5 50 296.4 52.1 294.1 54.6C295.3 58 295.1 61.6 294.4 65.1C293.1 71.1 290.3 76.2 285.4 80C279.9 84.3 272.9 85.9 266 85.9C261.9 86 257.5 85.7 253.6 84.6C252.5 85.6 251.5 86.8 252.2 88.3C253.1 90 255.3 90.4 257 90.4C257.4 90.2 266 90 267.2 90C270.9 89.9 275 89.7 278.6 90.5C288.9 92.5 291.1 99.7 288.1 109.1C287 112.8 285.1 115.8 282.2 118.5C276.6 123.4 269.3 125.4 262.1 126.1C255.7 126.8 248.1 126.5 241.8 125.1C235.3 123.6 229.1 120.3 228.6 112.9C228.1 103.7 234 97.6 241.9 94C234.2 90.2 236.9 82.1 243.2 78.6C240.2 75 239.4 69.8 240.2 65.4C241.1 60.3 243.4 56 247.2 52.5C254.7 45.7 265.7 43.6 275.5 44.1C278.7 44.3 282.1 44.8 285.2 45.9C287.9 42.6 292.6 38.8 296.6 37.2C298.5 41 300.5 45 302.6 48.7ZM270.7 108.8C271.9 102.6 263.1 103.5 259.4 103.5C254.6 103.5 248.4 102.7 247.7 109.2C247.3 113.3 252.1 114.5 255.3 114.9C260.2 115.5 269.5 114.9 270.7 108.8ZM277.6 64.4C278 62.3 277.4 60.6 275.7 59.3C273.9 57.9 271.7 57.6 269.5 57.7C267.1 57.9 263.5 58.7 261.7 60.3C260.2 61.6 259.5 63.5 259.3 65.5C258.8 70.8 264.1 72.1 268.3 71.8C273.2 71.5 276.6 69.3 277.6 64.4ZM317.3 99.9C310.8 100.3 304.9 100.6 298.3 99.8L299.2 97L302.2 86.2C304.1 79 305.9 71.7 307.6 64.5C308.6 60.4 309.6 56.3 310.4 52.2L319 51.8L328 51.6C328 53.2 327.7 55.1 327.5 56.7C326.8 62 325.7 67.4 324.6 72.6C323.2 79 321.7 85.5 319.9 91.7C319.3 94.1 318.6 96.6 317.7 98.9L317.3 99.9ZM333.9 34.5C333.9 40.6 329.3 45.2 323.2 45.2C316.5 45.2 310.6 41 310.9 33.9C311.2 22.9 327.1 19.6 332.4 28.8C333.4 30.6 333.9 32.5 333.9 34.5ZM364.8 39.9C370.1 39.6 375.4 39.3 380.7 39.3C380.4 44.1 379.3 49.4 378.4 54.1L376.2 54.1C371.3 54.3 366.4 54.6 361.5 55C359.9 61.6 358.4 68.2 357.1 74.8L356.5 78.6C356.2 80.9 355.6 85.3 358.6 86.2C362 87.1 364.6 84.2 366.6 81.9C368.6 86 371.4 90 373.6 94C370.1 98.3 364.1 101.5 358.6 102.3C348.9 103.9 339.6 101 338.4 90C338.1 87.4 338.3 85 338.7 82.5C340.4 73.7 342.7 64.9 344.8 56.2C340.8 56.6 336.2 57 332.3 57.8C332.4 52.8 333 46.8 333.9 41.9C338.5 41.3 343.1 41 347.8 40.7C348.4 35.7 349.4 30.8 349.8 25.7L367.7 24L367.3 26.2C366.4 30.8 365.5 35.3 364.8 39.9ZM439.4 83.7L442.7 95.9C441.9 97.3 440.2 98.4 438.8 99.1C436.7 100.1 434.3 100.5 432 100.5C427.4 100.6 419.8 98.5 420.2 92.6C417.7 97.1 410 99.7 405.2 100.4C396.1 101.8 379.9 100.9 378.1 89.3C377.5 85.6 378.4 80.8 380 77.4C385 67.3 398.8 64.2 409.1 64.3C411.9 64.3 417.4 65 419.6 66.8C419.8 65.8 419.8 64.6 419.5 63.7C418.9 61 416.2 58.8 413.7 58.1C411.2 57.4 407.9 57.5 405.4 58.1C402.2 58.9 398.4 61.1 396.1 63.5L383.5 54.3C390.3 46.9 402.4 43.2 412.1 43.1C421.6 43.1 431.8 45.1 434.6 55.6C436.2 61.8 435.1 68.7 434.1 74.9C433.8 77 433.3 79.3 433.1 81.3C432.9 83.9 433 86.1 436.4 85.5C437.5 85.3 438.8 84.7 439.4 83.7ZM417.9 82.8C418 81.2 418.2 79.4 418.6 77.8C417 77.2 413.4 76.7 411.6 76.6C407.7 76.3 398.6 76.6 397.3 81.3C397.1 82.1 397 83 397.2 83.8C398.2 87.3 405 87.3 407.8 86.8C410.7 86.4 415.7 84.7 417.9 82.8ZM477.7 24.4C474.1 38.4 470.6 52.3 467.3 66.3C466.3 70.3 464.1 79.3 464.9 83.1C465.3 85.2 466.4 85.8 468.5 85.6C470.2 85.4 471.7 84.4 472.8 83C473.3 84.6 473.6 86.6 474 88.3L475.8 97.8C472.8 100.2 466.3 101.8 462.4 102.1C456.6 102.6 450.2 102.1 447.8 95.8C445.5 89.8 447.9 78.9 449.2 72.7C452.5 56.4 456.3 40.4 460.4 24.3C466.3 23.9 471.7 23.9 477.7 24.4Z"/></svg></a></div>
 </footer>
 <script>
-/* No iPhone, por trás da barra do Safari via-se a cor da página, e a faixa parecia cortada. O Safari pinta essa zona com a cor do que estiver fixo no
-   fundo do ecrã, mas não a lê enquanto a página ressalta no fim: por isso a cor entra mal o rodapé lá chega, numa tira de 12 px, e já está certa quando
-   a faixa aparece. Por baixo da faixa vai mais um bocado da mesma cor, que só se vê no ressalto. Noutros programas do iPhone, sem essa zona, a tira só
-   entra quando a faixa a tapa. O fundo da página não se muda, porque o Safari usa-o também na faixa da hora. Num rodapé em cartão não faz nada.
+/* No iPhone, por trás da barra do Safari vê-se a página até ao fundo do ecrã; por baixo do fim dela, só a cor de fundo da página: a faixa parecia cortada.
+   Ao chegar devagar, o fundo da página passa a ser o da faixa, e a cor de sempre fica por cima dele, numa imagem lisa: à vista não muda nada, e por baixo
+   da faixa a cor segue. Mas o Safari mostra o fundo em tudo o que ainda não pintou, e mudá-lo obriga-o a pintar tudo: num impulso, o ecrã ficava escuro 0,1 s.
+   Por isso, num impulso até ao fim, e com a página parada nele, a cor vem de uma tira fixa de 12 px, que o Safari estica até ao fundo do ecrã.
+   Nos outros programas do iPhone, e com ele deitado, em que os lados também mostram o fundo, há só a tira, que entra quando a faixa a tapa. Por baixo da
+   faixa vai mais um bocado da mesma cor, que só se vê no ressalto. Num rodapé em cartão não faz nada.
    Em todos os aparelhos, o <html> tem a classe assinatura-rd-rodape enquanto o rodapé está no ecrã, e assinatura-rd-vista enquanto está a faixa: com a
    primeira sai a barra de compra, com a segunda desviam-se os botões. O ponto e vírgula do princípio separa-o do que o site tiver antes. */
 ;(function () {
-  var html = document.documentElement, faixa = document.querySelector('.assinatura-rd'), rodape, cedo, tira, cauda, fechada = false, posta = false, pressa = 0, toques, dedo, onde = 0, quando = 0, impulso = 0, largou = 0, calma;
+  var html = document.documentElement, body = document.body, faixa = document.querySelector('.assinatura-rd'), rodape, safari, tira, cauda, cimo, pagina = '', escrito, fechada = false, posta = false, dentro = false,
+    suja = false, olhou = -1e3, prazo = 0, vez, desce = false, calmo = true, pressa = 0, sobe = 0, toques, andou, dedo, passos = [[0, 0]], seguidas = 0, impulso = 0, partida = 0, tocou = 0, entrada = 0, vem, calma;
   if (!faixa || !window.IntersectionObserver) return;
   rodape = faixa.closest('footer') || faixa;
   function diz(quem, classe) { new IntersectionObserver(function (es) { html.classList.toggle(classe, es[es.length - 1].isIntersecting); }).observe(quem); }
-  diz(rodape, 'assinatura-rd-rodape'); diz(faixa, 'assinatura-rd-vista');
-  if (!window.CSS || !CSS.supports('-webkit-touch-callout', 'none')) return;
-  cedo = /iPhone.+Version\/(2[6-9]|[3-9]\d)\./.test(navigator.userAgent); // o Safari com a barra por cima da página: desde o iOS 26
-  // a cor da faixa tal como se vê: o véu dela por cima do que tiver atrás
-  function cor() {
-    var soma = [0, 0, 0], falta = 1, e, c, n, k, i;
-    for (e = faixa; falta > .001; e = e && e.parentElement) {
-      c = e ? getComputedStyle(e).backgroundColor : 'rgb(255, 255, 255)';
+  diz(faixa, 'assinatura-rd-vista');
+  if (!window.CSS || !CSS.supports('-webkit-touch-callout', 'none')) return diz(rodape, 'assinatura-rd-rodape'); // no iPhone é o ver() que a põe
+  safari = /iPhone.+Version\/(2[6-9]|[3-9]\d)\./.test(navigator.userAgent); // o Safari com a barra por cima da página: desde o iOS 26
+  // a cor de um elemento tal como se vê: o véu dele por cima do que tiver atrás
+  function cor(e) {
+    var soma = [0, 0, 0], falta = 1, c, n, k, i;
+    for (; falta > .001; e = e && e.parentElement) {
+      c = e === body && pagina || (e ? getComputedStyle(e).backgroundColor : 'rgb(255, 255, 255)');
       n = (c.match(/[\d.]+(?:e-?\d+)?/g) || []).map(Number); k = /^rgb/.test(c) ? 1 : /^color\(srgb /.test(c) ? 255 : 0;
       if (!k || n.length < 3) return '';
       if (n.length < 4) n[3] = 1;
@@ -175,49 +184,136 @@ h1 .p:nth-child(2) { animation-delay: .08s; }
     }
     return 'rgb(' + soma.map(Math.round).join(', ') + ')';
   }
-  // entra na página e sai dela (display), e não só da vista: o Safari só torna a ler quando uma peça fixa entra ou sai
-  function por(c) { tira.style.backgroundColor = c; tira.style.display = c ? 'block' : 'none'; }
-  function ver() {
-    // a faixa tem de fechar a página, de lado a lado. No Safari a tira entra já com 48 px de rodapé: com menos, via-se por baixo dos cantos redondos
-    var f = faixa.getBoundingClientRect(), chao = rodape.getBoundingClientRect().top, c,
-      fecha = f.bottom + scrollY >= html.scrollHeight - 1 && f.width >= html.clientWidth - 1,
-      quer = fecha && (posta && pressa > 0 || (cedo ? chao - pressa * 120 : f.top) <= innerHeight - (cedo ? 48 : 12) + .5); // depois de entrar, fica enquanto a página descer: há notícias mal medidas, e a cor piscava
-    if (fecha === fechada && quer === posta) return;
-    c = fecha ? cor() : '';
-    cauda.style.color = c; cauda.style.display = c ? 'block' : 'none'; // a cauda está sempre posta: a meio de um impulso, o Safari já não a mostrava a tempo
-    if (quer !== posta) {
-      html.classList.toggle('assinatura-rd-rodape', quer || chao < innerHeight); // já, e não quando o observador avisar: a barra de compra tem de largar o sítio antes de o Safari ler
-      por(quer ? c : '');
+  // o que está preso a uma altura do ecrã, de lado a lado: é a meio dela que o Safari lê
+  function largo(e) { return e.offsetWidth >= innerWidth * .9; }
+  function preso(e) { return largo(e) && /fixed|sticky/.test(getComputedStyle(e).position); }
+  function presoEm(y) { for (var e = document.elementFromPoint(innerWidth / 2, y); e; e = e.parentElement) if (e !== tira && preso(e)) return e; }
+  // A faixa da hora é ele que a pinta, com a cor do que estiver preso no cimo. Mas se essa cor for meio transparente, ou se houver desfoque, entra nela a do
+  // fundo da página: enquanto essa for a da faixa, uma peça que não se vê, por cima do cabeçalho, dá-lhe a cor que lá estava. Por baixo de um menu aberto, não.
+  // Num cabeçalho sem cor nenhuma ele não a pinta (vê-se a página a passar), e a peça não entra
+  function doCimo() {
+    var e = document.elementFromPoint(innerWidth / 2, 4), z = 'auto', turva, c, s;
+    if (!presoEm(4)) e = [].find.call(document.querySelectorAll('header'), function (h) { var r = h.getBoundingClientRect(); return preso(h) && r.top < 4 && r.bottom > 4; }); // não se deixa tocar
+    for (;; e = e.parentElement) {
+      if (!e || e === body) return;
+      s = getComputedStyle(e);
+      if ((s.backdropFilter || s.webkitBackdropFilter || 'none') !== 'none') turva = true;
+      else if (!c && largo(e) && !/, 0\)$/.test(s.backgroundColor)) c = e;
+      if ((turva || c) && preso(e)) break;
     }
-    fechada = fecha; posta = quer;
+    if (!turva && /^rgb\(/.test(getComputedStyle(c).backgroundColor)) return;
+    cimo.style.backgroundColor = cor(turva ? body : c);
+    for (; e; e = e.parentElement) if ((s = getComputedStyle(e).zIndex) !== 'auto') z = s;
+    cimo.style.zIndex = z; cimo.style.display = 'block';
   }
-  function peca(nome) { var e = document.createElement('i'); e.className = 'assinatura-rd__' + nome; e.setAttribute('aria-hidden', 'true'); return faixa.appendChild(e); }
-  tira = peca('tira'); cauda = peca('cauda'); por(''); cauda.style.display = 'none';
+  // Por baixo do fim da página o Safari mostra a cor do <body> por cima da do <html>, e às imagens não liga: por isso a cor de sempre passa a imagem, no
+  // <html>, que fica atrás de tudo
+  function fundo(c) {
+    var i = getComputedStyle(html).backgroundImage, d = c && cor(body), h = html.style, b = body.style;
+    if (!c === !pagina || c && !d) return;
+    cimo.style.display = 'none';
+    if (c) { doCimo(); escrito = [h.backgroundColor, h.backgroundImage, b.backgroundColor]; }
+    pagina = d;
+    h.backgroundColor = c || escrito[0]; b.backgroundColor = c ? 'transparent' : escrito[2];
+    h.backgroundImage = c ? (i === 'none' ? '' : i + ', ') + 'linear-gradient(' + d + ', ' + d + ')' : escrito[1];
+  }
+  // A tira entra na página e sai dela (display), e não só da vista: o Safari só torna a ler o que está fixo na borda de baixo quando uma peça fixa entra ou sai
+  function por(c) {
+    tira.style.display = 'none';
+    if (!c) return;
+    tira.getBoundingClientRect(); tira.style.backgroundColor = c; tira.style.display = 'block';
+  }
+  function presa() { return !!presoEm(innerHeight - 4); }
+  // Uma barra de compra ou um aviso que saem a deslizar continuam a existir, e o Safari guardava a cor deles por trás da barra dele. Com o sítio livre, e fora
+  // do ressalto (onde não lê), a tira entra um instante com a cor do que lá está a passar e sai: ele larga a cor, e torna a ver-se a página. Se ela for a
+  // caminho do fim num impulso, espera: a tira vai entrar para ficar, e faz o mesmo
+  function larga() {
+    cancelAnimationFrame(vez); if (!posta) por(''); prazo = performance.now() + 2000;
+    vez = requestAnimationFrame(function tenta() {
+      if (!dentro || posta) return;
+      if (presa() || pressa > 4 && entrada < 1 / 0 || scrollY > html.scrollHeight - innerHeight + .5) { if (performance.now() < prazo) vez = requestAnimationFrame(tenta); return; }
+      por(cor([faixa, rodape].filter(function (e) { return e.getBoundingClientRect().top < innerHeight + 30; })[0] || body));
+      vez = requestAnimationFrame(function () { if (posta) return; por(''); suja = presa(); if (suja) vez = requestAnimationFrame(tenta); });
+    });
+  }
+  // De pé, no Safari, de onde vem a cor: 1 do fundo da página, 2 da tira, 0 de lado nenhum. Até 4 px por ms é o fundo, que só muda com o rodapé a entrar (ou
+  // um pouco antes, se ele for baixo): o que aparece por pintar enquanto o Safari pinta tudo outra vez já é o rodapé, e não a página clara
+  function sitio(falta, vista, ressalta) {
+    var ja = posta ? 2 : pagina ? 1 : 0, livre = scrollY > 0 || !scrollY && (calmo || desce); // em cima, ao puxar a página para baixo, também se vê o fundo
+    if (ressalta) return ja || 1; // aqui o Safari não lê a tira: não se troca nada
+    if (calmo) return falta > 160 ? 0 : falta > 1 && livre ? 1 : 2;
+    if (desce) return ja || (pressa > 4 ? performance.now() > entrada ? 2 : 0 : vista || falta < pressa * 150 + 130 ? 1 : 0);
+    // a subir devagar, já é o fundo; num impulso, é a tira até o fim da página sair de trás da barra
+    return !ja || falta > 160 ? 0 : livre && sobe < (posta ? .5 : 2) ? 1 : falta < 120 ? 2 : 0;
+  }
+  function ver() {
+    var f = faixa.getBoundingClientRect(), topo = rodape.getBoundingClientRect().top, alto = html.scrollHeight, dePe = safari && innerHeight > innerWidth, t = performance.now(), tapada = f.top <= innerHeight - 11.5, c,
+      fecha = f.bottom + scrollY >= alto - 1 && f.width >= html.clientWidth - 1, // a faixa tem de fechar a página, de lado a lado
+      lugar = !fecha ? 0 : dePe ? sitio(f.bottom - innerHeight, topo - pressa * 40 < innerHeight, scrollY > alto - innerHeight + .5) : tapada ? 2 : 0, quer = lugar > 1,
+      entra = dePe && quer || topo - pressa * 120 < innerHeight && (dentro || !dePe || pressa <= 4 || entrada === 1 / 0); // com a tira a caminho, é quando ela entrar
+    if (safari && !suja && (entra !== dentro || t - olhou > 250)) { olhou = t; suja = presa(); }
+    if (entra !== dentro) { // já, e não quando o observador avisar: a barra de compra tem de largar o sítio antes de o Safari ler
+      html.classList.toggle('assinatura-rd-rodape', dentro = entra);
+      if (suja && entra) larga();
+    }
+    c = fecha ? cor(faixa) : '';
+    fundo(lugar === 1 ? c : '');
+    if (fecha !== fechada || quer !== posta) { cauda.style.color = c; cauda.style.display = c ? 'block' : 'none'; } // a cauda está sempre posta: a meio de um impulso, o Safari já não a mostrava a tempo
+    fechada = fecha;
+    if (quer === posta) return;
+    posta = quer; por(quer ? c : '');
+    if (safari && !quer) { suja = presa(); if (suja && dentro) larga(); }
+  }
+  function peca(nome, onde) { var e = document.createElement('i'); e.className = 'assinatura-rd__' + nome; e.setAttribute('aria-hidden', 'true'); e.style.display = 'none'; return onde.appendChild(e); }
+  tira = peca('tira', faixa); cauda = peca('cauda', faixa); cimo = peca('cimo', body);
   new IntersectionObserver(ver, { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] }).observe(rodape);
   addEventListener('resize', ver);
-  // Enquanto encolhe a barra dele, o Safari só diz por onde vai a página de 100 em 100 ms. Num rodapé curto, com um impulso forte, a primeira notícia já
-  // vinha do ressalto, tarde demais para ele ler. Por isso conta-se com a pressa do dedo, em px por ms: se o rodapé lá chega antes da notícia seguinte,
-  // a cor entra já. Se afinal a página parar antes, sai. Logo depois de levantar o dedo vale a pressa dele: as primeiras notícias ainda vêm atrasadas
-  function corre(v) { pressa = Math.max(0, Math.min(v, 12)); ver(); clearTimeout(calma); calma = setTimeout(function () { pressa = 0; if (!toques) dedo = false; ver(); }, 200); }
+  // Num impulso forte, o Safari só diz por onde vai a página de 100 em 100 ms, ou menos vezes ainda: a primeira notícia já vinha do fim. Por isso conta-se com a
+  // pressa e faz-se a conta às horas: um impulso a tantos px por ms ainda anda 499 vezes isso, sempre a abrandar. A tira entra com o rodapé, mas nunca mais de
+  // 0,2 s nem menos de 0,11 s antes de a página chegar ao fim. Se afinal ela parar antes, volta tudo atrás; acabado de largar o dedo espera-se mais, que com o
+  // telemóvel ocupado ela pode demorar a mexer-se
+  function corre(v, largou) {
+    var t = performance.now(), x, fim;
+    function hora(d) { return d <= 0 ? t : d < x ? t + Math.log(x / (x - d)) * 499 : 1 / 0; } // a que horas já terá andado d px
+    calmo = false; pressa = Math.max(0, Math.min(v, 12)); sobe = Math.max(0, -v); x = pressa * 499; fim = hora(faixa.getBoundingClientRect().bottom - innerHeight);
+    entrada = Math.max(fim - 200, Math.min(fim - 110, hora(rodape.getBoundingClientRect().top - innerHeight)));
+    ver(); clearTimeout(vem); clearTimeout(calma);
+    if (entrada > t && entrada < t + 300) vem = setTimeout(ver, entrada - t + 5); // mais do que isto sem notícias é a página que ainda não arrancou
+    calma = setTimeout(function () { clearTimeout(vem); calmo = true; pressa = sobe = 0; ver(); }, Math.abs(v) > 1 ? largou ? 1000 : 400 : 200);
+  }
+  // Sem dedo há pouco tempo, é a própria página que anda: ao deslizar, com um link do menu, avisa a cada desenho; um salto de uma vez só não tem pressa.
+  // A pressa mede-se em 60 ms, ou na última notícia se vier de mais longe: entre duas seguidas, um atraso do telemóvel fazia-a parecer metade, ou o dobro.
+  // Depois de um impulso do dedo há uma conta mais segura, que não depende das horas: por cada 499 px andados perdeu 1 px por ms. Vale a maior das duas
   addEventListener('scroll', function () {
-    var t = performance.now(), v = (scrollY - onde) / Math.max(16, Math.min(t - quando, 100));
-    onde = scrollY; quando = t;
-    if (dedo && v) corre(t - largou < 200 ? Math.max(v, impulso) : v); else ver();
+    var t = performance.now(), u = passos[passos.length - 1], d = scrollY - u[1], w = impulso - (scrollY - partida) / 499, a, v;
+    passos = passos.filter(function (x) { return x === u || t - x[0] < 60 && (u[1] - x[1]) * d > 0; }).concat([[t, scrollY]]);
+    a = passos[0]; v = (scrollY - a[1]) / Math.max(16, Math.min(t - a[0], calmo ? 100 : 400)); // parada, não se sabe quando arrancou
+    if (d && !toques && u[1] >= 0 && u[1] <= html.scrollHeight - innerHeight) desce = d > 0; // o regresso de um ressalto não conta
+    if (!toques && t - Math.max(u[0], tocou) > 1500) dedo = false;
+    seguidas = t - u[0] < 40 ? seguidas + 1 : 0;
+    if (d && (dedo || seguidas > 1)) corre(w * impulso > 0 && w / v > 1 ? w : v); else ver();
   }, { passive: true });
-  if (cedo) ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(function (nome, i) {
+  if (safari) ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(function (nome, i) {
     addEventListener(nome, function (e) {
-      var a;
-      if (i < 1) { toques = []; dedo = true; impulso = 0; }
-      if (i < 2) { toques = (toques || []).concat([[e.timeStamp, e.touches[0].screenY]]).slice(-4); return; }
-      a = toques; toques = null; largou = performance.now();
-      if (i < 3 && a && a[1]) impulso = (a[0][1] - a[a.length - 1][1]) / Math.max(16, e.timeStamp - a[0][0]);
-      dedo = impulso > .3; // um toque num link não é impulso: o salto que se segue é da própria página
-      if (dedo) corre(impulso);
+      var y = i < 2 ? e.touches[0].clientY : 0, d, a; // o clientY, que é a posição do dedo no ecrã: o pageY e o screenY andam com a página
+      if (i < 1) { toques = []; andou = false; dedo = true; impulso = 0; }
+      if (i < 2) {
+        toques = (toques || []).concat([[e.timeStamp, y]]).slice(-6); d = toques[0][1] - y;
+        if (Math.abs(d) <= 10) return; // um dedo a tremer
+        andou = true; desce = d > 0;
+      }
+      a = (toques || []).filter(function (x) { return e.timeStamp - x[0] < 100; }); if (i > 1) toques = null; tocou = performance.now(); partida = scrollY;
+      dedo = i < 2 || i < 3 && andou; // um toque num link não é impulso: o salto que se segue é da própria página
+      impulso = dedo && a[1] ? (a[0][1] - a[a.length - 1][1]) / Math.max(16, e.timeStamp - a[0][0]) : 0;
+      if (andou) corre(impulso, i > 1);
     }, { passive: true });
   });
-  // acabou de sair o que estava fixo por cima (a barra de compra, o aviso dos cookies): a tira torna a entrar, para o Safari a ler
+  // acabou de sair o que estava fixo por cima: o Safari tem de tornar a ler
   addEventListener('transitionend', function (e) {
-    if (posta && e.target.nodeType === 1 && getComputedStyle(e.target).position === 'fixed') { por(''); tira.getBoundingClientRect(); por(cor()); }
+    var q = e.target;
+    if (q.nodeType !== 1 || getComputedStyle(q).position !== 'fixed') return;
+    if (posta) por(cor(faixa));
+    else if (safari && q.offsetWidth >= innerWidth * .9 && q.getBoundingClientRect().top > innerHeight / 2) { suja = true; larga(); }
   });
 })();
 </script>
