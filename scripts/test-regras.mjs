@@ -253,20 +253,64 @@ prova('uma cor que não está na paleta sai do artigo (sem_cor), com a cor e o �
   igual(doArtigo((a) => { a.cores = ['branco', 'azul-roial']; }, { cores: null }), []);
   igual(doArtigo((a) => { a.cores = ['branco', 'preto']; }, { cores: new Set(['branco', 'preto']) }), []);
 });
-prova('as fotografias: até 3, enviadas pelo painel; uma lista mexida à mão não esconde o artigo (sem_fotos)', () => {
+prova('as fotografias: até 30, enviadas pelo painel; uma lista mexida à mão não esconde o artigo (sem_fotos)', () => {
   const F = (h) => `media/fotos/tejo-${h}.jpg`;
   igual(doArtigo((a) => { a.fotos = [F('0a1b2c3d'), F('9f8e7d6c')]; }), []);
   igual(doArtigo((a) => { a.fotos = []; }), []);
   const ps = doArtigo((a) => { a.fotos = [F('0a1b2c3d'), 'fotos/outra.png']; });
   igual(ps, [N('fotos')]); assert.equal(ps[0].efeito, 'sem_fotos');
   igual(doArtigo((a) => { a.fotos = [F('0a1b2c3d'), F('0a1b2c3d')]; }), [N('fotos')]);
-  igual(doArtigo((a) => { a.fotos = [F('00000001'), F('00000002'), F('00000003'), F('00000004')]; }), [N('fotos')]);
+  const muitas = (n) => Array.from({ length: n }, (_, i) => F(String(i + 1).padStart(8, '0')));
+  igual(doArtigo((a) => { a.fotos = muitas(30); }), []);
+  igual(doArtigo((a) => { a.fotos = muitas(31); }), [N('fotos')]);
   igual(doArtigo((a) => { a.fotos = F('0a1b2c3d'); }), [N('fotos')]);
   assert.equal(R.fotoValida('media/fotos/tejo-0a1b2c3d.jpg'), true);
   assert.equal(R.fotoValida('media/fotos/../tejo-0a1b2c3d.jpg'), false);
   assert.equal(R.fotoValida('media/fotos/Tejo-0a1b2c3d.jpg'), false);
   assert.equal(R.caminhoDeFotoNova('tejo', '0a1b2c3d'), 'media/fotos/tejo-0a1b2c3d.jpg');
-  assert.deepEqual(R.fotosBoas([F('00000001'), 'x', F('00000001'), F('00000002'), F('00000003'), F('00000004')]), [F('00000001'), F('00000002'), F('00000003')]);
+  assert.deepEqual(R.fotosBoas([F('00000001'), 'x', F('00000001'), F('00000002')]), [F('00000001'), F('00000002')]);
+  assert.deepEqual(R.fotosBoas(muitas(31)), muitas(30));
+});
+prova('a cor de cada fotografia (fotosCor): a de uma cor que o artigo já não tem fica de fora, com um lembrete; nada disto pára nem esconde', () => {
+  const F = (h) => `media/fotos/tejo-${h}.jpg`;
+  const [A1, B1, C1] = [F('0000000a'), F('0000000b'), F('0000000c')];
+  const com = (fotosCor, cores = ['branco', 'preto']) => (a) => { a.cores = cores; a.fotos = [A1, B1, C1]; if (fotosCor !== undefined) a.fotosCor = fotosCor; };
+  const de = (muda) => { const a = {}; muda(a); return R.fotosDoSite(a).map((x) => [x.foto, x.cor]); };
+  // Sem o campo, tudo como antes: nenhuma tem cor.
+  igual(doArtigo(com()), []);
+  assert.deepEqual(de(com()), [[A1, null], [B1, null], [C1, null]]);
+  igual(doArtigo(com({ [A1]: 'preto', [C1]: 'branco' })), []);
+  assert.deepEqual(de(com({ [A1]: 'preto', [C1]: 'branco' })), [[A1, 'preto'], [B1, null], [C1, 'branco']]);
+  // Duas da mesma cor (de frente e de lado).
+  igual(doArtigo(com({ [A1]: 'preto', [B1]: 'preto' })), []);
+  // A cor saiu do artigo (ou da paleta): a fotografia dela não vai para o site, e lembra-se uma vez por cor.
+  const ps = doArtigo(com({ [A1]: 'rosa', [B1]: 'rosa' }));
+  igual(ps, [A('fotosCor:rosa')]); assert.equal(ps[0].lembrete, true); assert.equal(ps[0].campo, 'fotos'); assert.equal(ps[0].cor, 'rosa');
+  assert.deepEqual(de(com({ [A1]: 'rosa', [B1]: 'rosa' })), [[C1, null]]);
+  // O que ficou de uma fotografia que já saiu não conta; um valor vazio é «nenhuma».
+  igual(doArtigo(com({ [F('0000000d')]: 'rosa', [A1]: null, [B1]: '' })), []);
+  assert.deepEqual(de(com({ [F('0000000d')]: 'rosa', [A1]: null, [B1]: '' })), [[A1, null], [B1, null], [C1, null]]);
+  // Mexido à mão: o site não o usa, e diz-se.
+  for (const mal of ['preto', ['preto'], 3, { [A1]: 7 }]) { igual(doArtigo(com(mal)), [A('fotosCor')]); assert.deepEqual(de(com(mal)), [[A1, null], [B1, null], [C1, null]]); }
+  assert.equal(R.corDaFoto({ fotosCor: { [A1]: 'preto' } }, A1), 'preto'); assert.equal(R.corDaFoto({ fotosCor: { [A1]: 'preto' } }, B1), null); assert.equal(R.corDaFoto(null, A1), null);
+  assert.equal(R.corDaFoto({ fotosCor: {} }, 'constructor'), null);
+});
+prova('escolher a cor de uma fotografia: o campo só leva as que têm cor, pela ordem das fotografias, e desaparece quando não há nenhuma', () => {
+  const F = (h) => `media/fotos/tejo-${h}.jpg`;
+  const [A1, B1] = [F('0000000a'), F('0000000b')];
+  const a = { slug: 'tejo', fotos: [A1, B1], cores: ['preto', 'branco'] };
+  const um = R.comCorNaFoto(a, B1, 'preto');
+  assert.deepEqual(um.fotosCor, { [B1]: 'preto' }); assert.equal('fotosCor' in a, false);
+  const dois = R.comCorNaFoto(um, A1, 'branco');
+  assert.deepEqual(Object.entries(dois.fotosCor), [[A1, 'branco'], [B1, 'preto']]);
+  assert.equal('fotosCor' in R.comCorNaFoto(um, B1, null), false);
+  // Trocar a ordem ou tirar uma fotografia: a cor vai com ela.
+  assert.deepEqual(Object.entries(R.comAsFotos(dois, [B1, A1]).fotosCor), [[B1, 'preto'], [A1, 'branco']]);
+  assert.deepEqual(R.comAsFotos(dois, [B1]).fotosCor, { [B1]: 'preto' });
+  assert.equal('fotosCor' in R.comAsFotos(dois, []), false);
+  assert.deepEqual(R.comAsFotos(a, [B1, A1]), { ...a, fotos: [B1, A1] });
+  // Uma fotografia que não é do artigo não ganha cor.
+  assert.equal('fotosCor' in R.comCorNaFoto(a, F('0000000f'), 'preto'), false);
 });
 prova('uma cor mal escrita também sai; sem nenhuma boa, o artigo esconde-se', () => {
   igual(doArtigo((a) => { a.cores = ['Azul Royal']; }), [N('cor-invalida:Azul Royal'), N('sem-cores')]);

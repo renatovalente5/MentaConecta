@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
-import { RAIZ, BASE, marca, familias, kits } from './site.mjs';
+import { RAIZ, BASE, marca, familias, kits, produtos } from './site.mjs';
 const require = createRequire(import.meta.url);
 let pw;
 for (const c of [process.env.PLAYWRIGHT, join(homedir(), 'Websites/carimbo/node_modules/playwright'), 'playwright'].filter(Boolean)) { try { pw = require(c); break; } catch { /* tenta o seguinte */ } }
@@ -78,7 +78,43 @@ async function percorrer(motor, modo) {
   certo((await p.locator('[data-preco-sem]').textContent()).includes('458,40'), `${nome}: 60 un. no escalão de 50 com costas (60 × 7,64)`);
   await p.locator('#q-outra').fill('50'); await p.waitForTimeout(300);
 
+  // Uma fotografia por cor (só com um artigo que as tenha: a loja junta-as e tira-as)
+  const temCor = (x) => x.fotosDet.some((f) => f.cor);
+  const comCores = [produtos.find((x) => temCor(x) && !x.fotosDet[0].cor), produtos.find((x) => temCor(x) && x.fotosDet[0].cor)].filter(Boolean);
+  for (const comCor of comCores) {
+    const pagina = `produtos/${comCor.familia}/${comCor.slug}/`;
+    const f = comCor.fotosDet;
+    const daCor = (cor) => f.findIndex((x) => x.cor === cor);
+    const vista = () => p.$$eval('[data-vista]', (vs) => vs.filter((v) => v.offsetParent).map((v) => v.dataset.vista).join());
+    const minis = () => p.$$eval('[data-ver]', (bs) => bs.filter((b) => b.offsetParent).map((b) => b.dataset.ver).join());
+    const esperadas = (cor) => [...f.flatMap((x, k) => (!x.cor || x.cor === cor ? [`foto-${k}`] : [])), 'simular'].join();
+    const carregada = async (k) => { await p.waitForFunction((n) => { const i = document.querySelector(`[data-vista="foto-${n}"] img`); return i?.complete && i.naturalWidth > 0; }, k, { timeout: 5000 }).catch(() => {}); return p.$eval(`[data-vista="foto-${k}"] img`, (i) => i.naturalWidth > 0); };
+    await ir(pagina);
+    certo(await vista() === 'foto-0', `${nome}: ${comCor.slug} abre na fotografia principal (${await vista()})`);
+    const inicial = await p.$eval('input[name="cor"]:checked', (i) => i.value);
+    if (f[0].cor) certo(inicial === f[0].cor, `${nome}: ${comCor.slug} abre na cor da fotografia principal (${inicial})`);
+    certo(await minis() === esperadas(inicial), `${nome}: ${comCor.slug} só mostra as miniaturas da cor e as sem cor (${await minis()})`);
+    for (const { chave } of comCor.coresDet) {
+      if (chave === await p.$eval('input[name="cor"]:checked', (i) => i.value)) continue;
+      await p.locator(`.cor:has(input[value="${chave}"])`).click();
+      const k = daCor(chave);
+      certo(await vista() === (k < 0 ? 'simular' : `foto-${k}`), `${nome}: ${comCor.slug} em ${chave} mostra ${k < 0 ? 'o desenho' : 'a fotografia dela'} (${await vista()})`);
+      certo(await minis() === esperadas(chave), `${nome}: ${comCor.slug} em ${chave}, as miniaturas (${await minis()})`);
+      certo(await p.$eval('[data-ver][aria-pressed="true"]', (b) => b.dataset.ver) === await vista(), `${nome}: ${comCor.slug} em ${chave}, a miniatura marcada é a que se vê`);
+      if (k >= 0) certo(await carregada(k), `${nome}: ${comCor.slug} em ${chave}, a fotografia carrega`);
+    }
+    // Chegar por uma ligação com a cor
+    for (const { chave } of comCor.coresDet) {
+      if (chave === inicial) continue;
+      const k = daCor(chave);
+      await ir(`${pagina}?cor=${chave}`);
+      const certa = k >= 0 ? `foto-${k}` : f[0].cor ? 'simular' : 'foto-0';
+      certo(await vista() === certa, `${nome}: ${comCor.slug}?cor=${chave} chega a ${certa} (${await vista()})`);
+    }
+  }
+
   // Orçamento
+  if (comCores.length) { await ir('produtos/t-shirts/classica/?cor=preto'); await p.locator('input[name="op0"][value="1"]').check({ force: true }); await p.locator('#q-outra').fill('50'); await p.waitForTimeout(300); }
   await p.locator('[data-juntar]').click();
   await p.waitForSelector('.gaveta .linha-orc', { timeout: 5000 });
   certo(await p.locator('.gaveta .linha-orc').count() === 1, `${nome}: a gaveta mostra a linha`);

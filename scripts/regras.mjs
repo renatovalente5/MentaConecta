@@ -77,7 +77,7 @@ export const NOMES_FICHEIROS = Object.freeze({ marca: 'Dados da marca', familias
 /* Os campos de um artigo, PELA ORDEM DO FORMULÁRIO (e de um artigo novo, no ficheiro). Uma chave nova
    entra por esta ordem (ordenarComo()); as que já estão no ficheiro ficam onde estão. */
 export const CAMPOS_ARTIGO = Object.freeze([
-  'slug', 'familia', 'nome', 'titulo', 'tipo', 'grupoTipo', 'desenho', 'fotos', 'corAlvo', 'unidade', 'tinta',
+  'slug', 'familia', 'nome', 'titulo', 'tipo', 'grupoTipo', 'desenho', 'fotos', 'fotosCor', 'corAlvo', 'unidade', 'tinta',
   'frase', 'descricao', 'cores', 'quantidades', 'opcoes', 'areas', 'especificacoes', 'publicado', 'ordem',
 ]);
 /* Os campos dos outros documentos, pela ordem dos ficheiros de hoje. */
@@ -104,7 +104,7 @@ export const POR_OMISSAO = Object.freeze({ publicado: true, ordem: 500, unidade:
 
 export const NOMES_CAMPOS = Object.freeze({
   slug: 'Endereço', familia: 'Família', nome: 'Nome do modelo', titulo: 'Nome completo', tipo: 'Tipo',
-  grupoTipo: 'Tipo no filtro', desenho: 'Desenho', fotos: 'Fotografias', corAlvo: 'Onde vai a cor', unidade: 'Unidade', tinta: 'Tinta',
+  grupoTipo: 'Tipo no filtro', desenho: 'Desenho', fotos: 'Fotografias', fotosCor: 'Cor das fotografias', corAlvo: 'Onde vai a cor', unidade: 'Unidade', tinta: 'Tinta',
   frase: 'Frase curta', descricao: 'Descrição', cores: 'Cores', quantidades: 'Quantidades e preços',
   opcoes: 'Opções', areas: 'Áreas de impressão', especificacoes: 'Especificações', publicado: 'Publicado no site',
   ordem: 'Posição na lista',
@@ -169,7 +169,7 @@ export const LIMITES = Object.freeze({
   precoPack: [0.01, 100000],
   minimo: [1, 100000],       /* packs */
   desenhosFamilia: [1, 3],
-  fotos: [0, 3],             /* fotografias de um artigo (a primeira é a principal) */
+  fotos: [0, 30],            /* fotografias de um artigo (a primeira é a principal): cabe uma de cada cor */
   coresCapa: [2, 3],
 });
 /* Tamanhos máximos dos textos, em caracteres (e das listas, em linhas). */
@@ -224,7 +224,7 @@ export const slugDoFicheiro = (nome) => String(nome).replace(/\.json$/, '');
 const RE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const slugValido = (s) => typeof s === 'string' && s.length <= 80 && RE_SLUG.test(s);
 
-/* AS FOTOGRAFIAS DE UM ARTIGO (11 nov 2026, pedidas pelo Yuri): até 3, e a primeira é a principal (a
+/* AS FOTOGRAFIAS DE UM ARTIGO (11 nov 2026, pedidas pelo Yuri): até 30, e a primeira é a principal (a
    da lista da família e a que a ficha abre). Cada uma é um JPEG em media/fotos/<endereço do
    artigo>-<8 hex>.jpg, com um nome novo em cada envio (escreve-o o painel: src/admin/fotos.js), e as
    versões para a web fá-las a publicação (scripts/fotos.py). O desenho continua: é a «Simulação»,
@@ -235,6 +235,23 @@ export const fotoValida = (c) => typeof c === 'string' && c.length <= 105 && RE_
 export const caminhoDeFotoNova = (prefixo, hex) => `media/fotos/${prefixo}-${hex}.jpg`;
 /* As que servem de uma lista: válidas, sem repetidas, até ao máximo (é o que o site mostra). */
 export const fotosBoas = (lista) => (Array.isArray(lista) ? [...new Set(lista.filter(fotoValida))].slice(0, LIMITES.fotos[1]) : []);
+
+/* A COR DE CADA FOTOGRAFIA (29 dez 2026, pedida pela Sophia: escolhe-se a cor e aparece a fotografia
+   dessa cor). Vai num campo à parte, `fotosCor: { '<fotografia>': '<cor>' }`, só com as que têm cor: a
+   lista das fotografias fica como era. Uma sem cor (a das cores todas juntas) aparece sempre; uma de
+   uma cor que o artigo já não tem não vai para o site (não há como a escolher). */
+/** A cor de uma fotografia, ou null. (Pode já não estar no artigo.) */
+export const corDaFoto = (a, foto) => (eObjecto(a) && eObjecto(a.fotosCor) && tem(a.fotosCor, foto) && temTexto(a.fotosCor[foto]) ? a.fotosCor[foto] : null);
+/** O que o site mostra: → [{ foto, cor | null }], pela ordem da lista. */
+export const fotosDoSite = (a) => fotosBoas(a?.fotos).map((foto) => ({ foto, cor: corDaFoto(a, foto) })).filter((x) => !x.cor || (Array.isArray(a.cores) && a.cores.includes(x.cor)));
+/** O artigo com outra lista de fotografias: a cor de cada uma vai com ela, e a das que saíram sai também. → um artigo novo */
+export function comAsFotos(a, fotos) {
+  const { fotosCor, ...resto } = a;
+  const cores = fotos.filter((f) => corDaFoto(a, f)).map((f) => [f, corDaFoto(a, f)]);
+  return { ...resto, fotos, ...(cores.length ? { fotosCor: Object.fromEntries(cores) } : {}) };
+}
+/** O artigo com a cor de uma fotografia mudada (null: nenhuma). → um artigo novo */
+export const comCorNaFoto = (a, foto, cor) => comAsFotos({ ...a, fotosCor: { ...(eObjecto(a.fotosCor) ? a.fotosCor : {}), [foto]: cor } }, Array.isArray(a.fotos) ? a.fotos : []);
 
 /* O SLUG DE UM ARTIGO NOVO (ou de um pack, ou de uma cor): gerado UMA vez, ao criar, a partir do nome,
    e nunca mais muda — é o endereço da página que a loja partilha. Minúsculas, sem acentos, o resto
@@ -477,6 +494,14 @@ export function problemasDoArtigo(a, ctx = {}) {
     const max = LIMITES.fotos[1];
     if (!Array.isArray(fs)) neutraliza('fotos', 'sem_fotos', 'fotos', '«Fotografias» tem de ser uma lista. O site mostra o desenho até ser corrigida.');
     else if (fs.length > max || fs.some((c) => !fotoValida(c)) || new Set(fs).size !== fs.length) neutraliza('fotos', 'sem_fotos', 'fotos', `As fotografias são no máximo ${max}, sem repetidas, e juntam-se no painel. O site mostra só as que servem.`);
+  }
+  /* A cor de cada uma: nunca pára nem esconde nada (o site trata a fotografia como sem cor, ou deixa-a de fora). */
+  if (!ausente(a.fotosCor)) {
+    const fc = a.fotosCor;
+    if (!eObjecto(fc) || Object.values(fc).some((c) => !ausente(c) && typeof c !== 'string')) avisa('fotosCor', 'fotos', 'A cor das fotografias não está como deve ser: escolha-a outra vez, por baixo de cada uma.');
+    else for (const c of new Set(fotosBoas(a.fotos).map((f) => corDaFoto(a, f)).filter((x) => x && !(Array.isArray(a.cores) && a.cores.includes(x))))) {
+      avisa(`fotosCor:${curto(c)}`, 'fotos', `A cor «${curto(nomeDaCor(c))}» já não está neste artigo: as fotografias dela não aparecem no site. Junte a cor ao artigo, ou escolha outra para elas.`, { cor: c, lembrete: true });
+    }
   }
   if (!vazio(a.tinta) && !TINTAS.includes(a.tinta)) esconde('tinta', 'tinta', `A tinta é azul, preta, ou fica vazia. ${FICA} ser corrigida.`);
   if (!ausente(a.unidade) && typeof a.unidade !== 'string') esconde('unidade', 'unidade', `A unidade tem de ser texto (ex.: cartões). ${FICA} ser corrigida.`);

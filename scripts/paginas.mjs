@@ -20,15 +20,29 @@ export function precoPar(centimos, { sufixo = '', classe = '' } = {}) {
 }
 
 // A cor de montra de cada produto: numa grelha toda branca não se vê a cor; cada
-// modelo mostra-se na sua cor mais perto de uma sequência de tons da marca.
+// modelo mostra-se na sua cor mais perto de uma sequência de tons da marca. Se a
+// fotografia principal é de uma cor, é essa: a página abre com a cor que se vê.
 const ALVOS = ['#209478', '#D81C5C', '#1B1D24', '#FFEC08', '#F48020', '#E43C30', '#9C2060', '#44A088', '#F89C1C'];
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const dist = (a, b) => { const [x, y] = [rgb(a), rgb(b)]; return (x[0] - y[0]) ** 2 + (x[1] - y[1]) ** 2 + (x[2] - y[2]) ** 2; };
 const corPrincipal = (p) => {
+  const daFoto = p.coresDet.find((c) => c.chave === p.fotosDet[0]?.cor);
+  if (daFoto) return daFoto;
   const i = produtosDe(p.familia).indexOf(p) + familias.findIndex((f) => f.slug === p.familia) * 2;
   const alvo = ALVOS[i % ALVOS.length];
   return p.coresDet.reduce((m, c) => (dist(c.hex, alvo) < dist(m.hex, alvo) ? c : m), p.coresDet[0]);
 };
+/* O nome de cada fotografia de um artigo: → [{ alt, botao }]. As de uma cor dizem-na; as outras (as cores
+   todas juntas, um pormenor) contam-se entre si, porque são as que estão sempre à vista. */
+function nomesDasFotos(p) {
+  const iguais = (fd) => p.fotosDet.filter((x) => x.cor === fd.cor);
+  return p.fotosDet.map((fd) => {
+    const l = iguais(fd); const n = l.indexOf(fd) + 1;
+    const cor = fd.cor && p.coresDet.find((c) => c.chave === fd.cor);
+    if (cor) return { alt: `${rotuloDesenho(p, cor)}${l.length > 1 ? `, fotografia ${n} de ${l.length}` : ''}`, botao: `Fotografia em ${cor.nome.toLowerCase()}${l.length > 1 ? `, ${n} de ${l.length}` : ''}` };
+    return { alt: l.length > 1 ? `${p.titulo}, fotografia ${n} de ${l.length}` : p.titulo, botao: `Fotografia ${n}` };
+  });
+}
 const rotuloDesenho = (p, c) => `${p.titulo} em ${c.nome.toLowerCase()}`;
 const desenhoProduto = (p, c = corPrincipal(p), extra = {}) => {
   const dentro = p.corAlvo === 'dentro';
@@ -322,6 +336,9 @@ export function paginaProduto(p) {
   const areaTec = AREAS[p.desenho]?.tecnica || 'cor';
   const dentro = p.corAlvo === 'dentro';
   const fotos = p.fotosDet;
+  const nomes = nomesDasFotos(p);
+  /* As de uma cor levam-na (data-cor): o produto.js mostra a da cor escolhida, e esconde as miniaturas das outras. */
+  const daCor = (fd) => (fd.cor ? ` data-cor="${fd.cor}"` : '');
   const combina = produtos.filter((x) => x.familia !== p.familia).filter((x, k, arr) => arr.findIndex((y) => y.familia === x.familia) === k).slice(0, 3);
   const corpo = `
 <div class="produto-topo contentor">
@@ -333,14 +350,14 @@ export function paginaProduto(p) {
 </div>
 <section class="produto contentor" data-produto="${p.slug}" data-familia="${f.slug}">
   <div class="produto__visual"${fotos.length ? ' data-vistas' : ''}>
-    ${fotos.map((fd, k) => `<figure class="produto__foto" data-vista="foto-${k}"${k ? ' hidden' : ''}>${imagemDaFoto(fd, { tamanhos: '(max-width: 900px) 92vw, 560px', primeira: k === 0, alt: fotos.length > 1 ? `${p.titulo}, fotografia ${k + 1} de ${fotos.length}` : p.titulo })}</figure>`).join('')}
+    ${fotos.map((fd, k) => `<figure class="produto__foto" data-vista="foto-${k}"${daCor(fd)}${k ? ' hidden' : ''}>${imagemDaFoto(fd, { tamanhos: '(max-width: 900px) 92vw, 560px', primeira: k === 0, alt: nomes[k].alt })}</figure>`).join('')}
     <div class="produto__palco" style="--cor:var(--cor-vt, ${c.hex})"${dentro ? ' data-alvo="dentro"' : ''} data-palco-produto${fotos.length ? ' data-vista="simular" hidden' : ''}>
       <div class="produto__fundo" aria-hidden="true"></div>
       ${instancia(p.desenho, { cor: null, rotulo: rotuloDesenho(p, c), classe: dentro ? 'desenho--dentro' : '' })}
       <button class="botao botao--branco botao--pequeno produto__logo" type="button" data-logo-carregar>${icone('carregar')}<span data-logo-texto>Ver com o meu logótipo</span></button>
     </div>
     ${fotos.length ? `<div class="vistas" role="group" aria-label="Fotografias e simulação">
-      ${fotos.map((fd, k) => `<button class="vistas__botao" type="button" data-ver="foto-${k}" aria-pressed="${k === 0}" aria-label="Fotografia ${k + 1}">${imagemDaFoto(fd, { tamanhos: '72px' })}</button>`).join('')}
+      ${fotos.map((fd, k) => `<button class="vistas__botao" type="button" data-ver="foto-${k}"${daCor(fd)} aria-pressed="${k === 0}" aria-label="${esc(nomes[k].botao)}"${fd.cor && fd.cor !== c.chave ? ' hidden' : ''}>${imagemDaFoto(fd, { tamanhos: '72px' })}</button>`).join('')}
       <button class="vistas__botao vistas__botao--simular" type="button" data-ver="simular" aria-pressed="false">${icone('pincel')}<span>Simular</span></button>
     </div>` : ''}
     <p class="nota-desenho">${fotos.length ? 'Em «Simular» vê a cor e o seu logótipo; o tom exato confirma-se na maquete.' : 'O desenho mostra o modelo e a cor; o tom exato confirma-se na maquete.'}</p>

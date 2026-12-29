@@ -31,15 +31,32 @@ function porCor(chave, { anunciar = true } = {}) {
   ficha.style.setProperty('--cor', c.hex); ficha.style.setProperty('--texto-cor', textoSobre(c.hex));
   ficha.querySelector('[data-ficha-nome]').textContent = c.nome;
   ficha.querySelector('[data-ficha-hex]').textContent = c.hex;
+  miniaturas(c.chave);
   svg.setAttribute("aria-label", `${P.titulo} em ${c.nome.toLowerCase()}`);
   const u = new URL(location.href); u.searchParams.set('cor', c.chave); history.replaceState(history.state, '', u);
   if (anunciar) actualizarVizinhos();
 }
-form.addEventListener('change', (e) => { if (e.target.name === 'cor') { porCor(e.target.value); ver('simular'); } });
+form.addEventListener('change', (e) => { if (e.target.name === 'cor') { porCor(e.target.value); ver(daCor(estado.cor) ?? 'simular'); } });
 
 /* ——— As fotografias e a «Simular» (só num artigo com fotografias) ———
-   A fotografia não muda de cor: escolher uma cor mostra a «Simular» (o logótipo carrega-se lá). */
+   Uma fotografia pode ser de uma cor (data-cor, escolhida no painel): escolher essa cor mostra-a, e as das
+   outras cores saem das miniaturas. Uma cor sem fotografia mostra a «Simular», com o desenho nessa cor. */
 const vistas = document.querySelector('[data-vistas]');
+const daCor = (cor) => vistas?.querySelector(`[data-vista][data-cor="${cor}"]`)?.dataset.vista;
+function miniaturas(cor) { vistas?.querySelectorAll('[data-ver][data-cor]').forEach((b) => { b.hidden = b.dataset.cor !== cor; }); }
+/* Chegar à página já com uma cor (do filtro da família, ou de uma ligação partilhada). Na cor com que ela
+   abre fica a fotografia principal; noutra, a dessa cor. Uma principal de outra cor nunca fica à vista. */
+const deInicio = form.querySelector('input[name="cor"][checked]')?.value;
+function chegar(cor) {
+  porCor(cor, { anunciar: false });
+  const principal = vistas?.querySelector('[data-vista="foto-0"]');
+  if (principal) ver(estado.cor === deInicio ? 'foto-0' : daCor(estado.cor) ?? (principal.dataset.cor ? 'simular' : 'foto-0'));
+}
+/* A fotografia de uma cor só se carrega quando faz falta: começa ao passar por cima dela, ou ao tocar-lhe. */
+$('[data-cores]').addEventListener('pointerover', (e) => {
+  const cor = e.target.closest?.('.cor')?.querySelector('input')?.value;
+  vistas?.querySelector(`[data-vista="${daCor(cor)}"] img`)?.setAttribute('loading', 'eager');
+});
 function ver(qual) {
   if (!vistas || !vistas.querySelector(`[data-vista="${qual}"]`)) return;
   vistas.querySelectorAll('[data-vista]').forEach((v) => { v.hidden = v.dataset.vista !== qual; });
@@ -163,10 +180,10 @@ function actualizarVizinhos() {
   if (chegou && P.cores.some((c) => c.chave === chegou)) inicial = chegou;
   else if (q && P.cores.some((c) => c.chave === q)) inicial = q;
   else if (q) inicial = P.cores.find((c) => c.grupo === q)?.chave || null;
-  porCor(inicial || estado.cor, { anunciar: false });
+  chegar(inicial || estado.cor);
   delete html.dataset.corVt;
   actualizarVizinhos();
   moverIndicador(); empurrao();
   mostrado = { sem: total(P, estado.q, estado.escolhas), com: comIva(total(P, estado.q, estado.escolhas), IVA) };
 }
-addEventListener('pagereveal', () => { const c = html.dataset.corVt; if (c && P.cores.some((x) => x.chave === c)) porCor(c); delete html.dataset.corVt; });
+addEventListener('pagereveal', () => { const c = html.dataset.corVt; if (c && P.cores.some((x) => x.chave === c)) { chegar(c); actualizarVizinhos(); } delete html.dataset.corVt; });

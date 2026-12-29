@@ -9,7 +9,7 @@ import { sprite } from '../assets/js/desenhos.js';
 import { desde, euros } from '../assets/js/preco.js';
 import { VERSAO as VERSAO_LEGAL, livroReclamacoes, notaChamada } from '../legal-comum/index.mjs';
 import { conferir } from './guarda.mjs';
-import { ordemDe, fotosBoas } from './regras.mjs';
+import { ordemDe, fotosDoSite } from './regras.mjs';
 import { assinatura } from './assinatura-r-digital.mjs';
 
 export const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -51,7 +51,8 @@ export const familias = conferencia.site.familias;
 /* AS FOTOGRAFIAS (11 nov 2026): as versões para a web vêm do scripts/fotos.py (WebP em 480, 960 e
    1600 px, no .cache/fotos/ com o manifesto); sem elas (aqui, sem o Python), o site usa o JPEG
    original, que o painel já reduziu. Uma fotografia que o artigo diz e não está no repositório fica de
-   fora, com um aviso: o artigo volta ao desenho se não sobrar nenhuma. */
+   fora, com um aviso: o artigo volta ao desenho se não sobrar nenhuma. Cada uma leva a cor dela (`cor`),
+   ou null (a das cores todas juntas). */
 export const CACHE_FOTOS = join(RAIZ, '.cache/fotos');
 const MANIFESTO_FOTOS = existsSync(join(CACHE_FOTOS, 'manifesto.json')) ? JSON.parse(readFileSync(join(CACHE_FOTOS, 'manifesto.json'), 'utf8')) : {};
 /* O tamanho de um JPEG, do cabeçalho (o marcador SOF), sem o abrir. */
@@ -77,11 +78,11 @@ function detalheDaFoto(c, slug) {
   return { original: c, largura: t.largura, altura: t.altura, ficheiros: [{ w: t.largura, de: join(RAIZ, c), para: `assets/fotos/${base}.jpg` }] };
 }
 function fotosDoArtigo(p) {
-  return fotosBoas(p.fotos).filter((c) => {
-    if (existsSync(join(RAIZ, c))) return true;
-    console.log(`  aviso: ${p.slug}: a fotografia ${c} não está no repositório (fica de fora)`);
+  return fotosDoSite(p).filter(({ foto }) => {
+    if (existsSync(join(RAIZ, foto))) return true;
+    console.log(`  aviso: ${p.slug}: a fotografia ${foto} não está no repositório (fica de fora)`);
     return false;
-  }).map((c) => detalheDaFoto(c, p.slug)).filter(Boolean);
+  }).map(({ foto, cor }) => { const d = detalheDaFoto(foto, p.slug); return d && { ...d, cor }; }).filter(Boolean);
 }
 export const produtos = conferencia.site.artigos
   .map((p) => ({ ...p, ordem: ordemDe(p), coresDet: p.cores.map((k) => ({ chave: k, ...CORES[k] })), fotosDet: fotosDoArtigo(p) }));
