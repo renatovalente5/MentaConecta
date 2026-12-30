@@ -27,19 +27,19 @@
  "quantidades": [
   {
    "q": 50,
-   "preco": 57.1
+   "preco": 59.1
   },
   {
    "q": 100,
-   "preco": 63
+   "preco": 67.15
   },
   {
    "q": 200,
-   "preco": 82
+   "preco": 96
   },
   {
    "q": 500,
-   "preco": 165
+   "preco": 187
   }
  ],
  "opcoes": [
