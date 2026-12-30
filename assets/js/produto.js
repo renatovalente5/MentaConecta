@@ -16,7 +16,9 @@ const unidade = P.unidade;
 const unidadeHtml = String(unidade).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 const $ = (s) => form.querySelector(s);
-const estado = { cor: $('input[name="cor"]:checked').value, q: minimo(P), escolhas: P.opcoes.map(() => 0), livre: false };
+/* Sob consulta: sem tabela nem preços, e a quantidade começa por escrever (0). */
+const SOB = P.sobConsulta === true;
+const estado = { cor: $('input[name="cor"]:checked').value, q: SOB ? 0 : minimo(P), escolhas: P.opcoes.map(() => 0), livre: false };
 
 /* ——— Cor ——— */
 function porCor(chave, { anunciar = true } = {}) {
@@ -65,10 +67,11 @@ vistas?.addEventListener('click', (e) => { const b = e.target.closest('[data-ver
 
 /* ——— Quantidade ——— */
 const escaloes = $('[data-escaloes]');
-const indicador = escaloes.querySelector('.escaloes__indicador');
+const indicador = escaloes?.querySelector('.escaloes__indicador');
 const outra = $('#q-outra');
 const nota = $('[data-qtd-nota]');
 function moverIndicador() {
+  if (SOB) return;
   const l = escaloes.querySelector('input[name="q"]:checked')?.closest('.escalao');
   escaloes.classList.toggle('sem-escalao', !l);
   if (!l) return;
@@ -77,10 +80,11 @@ function moverIndicador() {
 function porQuantidade(q, { livre }) {
   estado.q = q; estado.livre = livre;
   if (!livre) { outra.value = ''; }
-  else escaloes.querySelectorAll('input[name="q"]').forEach((r) => { r.checked = Number(r.value) === q; });
+  else escaloes?.querySelectorAll('input[name="q"]').forEach((r) => { r.checked = Number(r.value) === q; });
   moverIndicador(); empurrao(); preco();
 }
 function empurrao() {
+  if (SOB) return;
   const q = estado.q, min = minimo(P, estado.escolhas), max = maximo(P, estado.escolhas);
   if (q < min) { nota.innerHTML = `O mínimo são <b>${min} ${unidadeHtml}</b>. Para menos, pergunte-nos no WhatsApp.`; return; }
   if (q > max) { nota.innerHTML = `Acima de ${max} ${unidadeHtml} fazemos um preço especial: junte ao orçamento e diga-nos.`; return; }
@@ -89,26 +93,27 @@ function empurrao() {
   const agora = unitario(P, q, estado.escolhas), depois = unitario(P, s.q, estado.escolhas);
   nota.innerHTML = `Com <b>${s.q} ${unidadeHtml}</b> fica a <b>${euros(depois)}/un.</b> (−${Math.round((1 - depois / agora) * 100)} %).`;
 }
-escaloes.addEventListener('change', (e) => { if (e.target.name === 'q') porQuantidade(Number(e.target.value), { livre: false }); });
-outra.addEventListener('input', () => { const q = Math.round(Number(outra.value)); if (q > 0) porQuantidade(q, { livre: true }); });
+escaloes?.addEventListener('change', (e) => { if (e.target.name === 'q') porQuantidade(Number(e.target.value), { livre: false }); });
+outra.addEventListener('input', () => { const q = Math.round(Number(outra.value)); if (q > 0 || SOB) porQuantidade(Math.max(q, 0) || 0, { livre: true }); });
 form.querySelectorAll('[data-passador] [data-passo]').forEach((b) => b.addEventListener('click', () => {
   const q = Math.max(1, (Number(outra.value) || estado.q) + Number(b.dataset.passo) * (estado.q >= 100 ? 10 : 1));
   outra.value = String(q); porQuantidade(q, { livre: true });
 }));
-new ResizeObserver(moverIndicador).observe(escaloes);
+if (escaloes) new ResizeObserver(moverIndicador).observe(escaloes);
 
 /* ——— Personalização ———
    A tabela mostra sempre os preços do que está escolhido: uma opção pode ter a sua (outros preços, e até outras
    quantidades). A quantidade escolhida fica, se lá houver; senão, a mais próxima para baixo. */
 const oMinimo = $('[data-minimo]'), incluida = $('[data-incluida]');
 function porTabela() {
+  svg.style.setProperty('--usa-claro', tecnica(P, estado.escolhas, P.tecnica) === 'gravacao' ? '1' : '0');
+  if (SOB) return;
   const t = tabela(P, estado.escolhas);
   if (!estado.livre && !t.some((l) => l.q === estado.q)) estado.q = (escalao(P, estado.q, estado.escolhas) ?? t[0]).q;
   escaloes.querySelectorAll('.escalao').forEach((l) => l.remove());
   indicador.insertAdjacentHTML('beforebegin', t.map((l) => linhaDoEscalao(P, l.q, estado.escolhas, unidadeHtml, l.q === estado.q)).join(''));
   oMinimo.textContent = `mínimo ${t[0].q} ${unidade}`;
   outra.placeholder = String(t[0].q);
-  svg.style.setProperty('--usa-claro', tecnica(P, estado.escolhas, P.tecnica) === 'gravacao' ? '1' : '0');
   if (P.opcoes.length) incluida.textContent = `${opcoesEscolhidas(P, estado.escolhas)[0].nome} incluída`;
 }
 form.addEventListener('change', (e) => {
@@ -136,6 +141,7 @@ function contarAte(el, de, ate, dur = 520) {
   raf = requestAnimationFrame(passo);
 }
 function preco() {
+  if (SOB) { rotulo.textContent = estado.q ? `${estado.q} ${unidade}` : 'Preço'; return; }
   const t = total(P, estado.q, estado.escolhas);
   cancelAnimationFrame(raf);
   if (t == null) {
@@ -155,6 +161,7 @@ function preco() {
 
 /* ——— Juntar ao orçamento ——— */
 function juntarAoOrcamento() {
+  if (!estado.q) { aviso('Escreva a quantidade.'); outra.scrollIntoView({ block: 'center', behavior: reduz.matches ? 'instant' : 'smooth' }); outra.focus({ preventScroll: true }); return; }
   if (estado.q < minimo(P, estado.escolhas)) { aviso(`O mínimo são ${minimo(P, estado.escolhas)} ${unidade}.`); outra.focus(); return; }
   const c = P.cores.find((x) => x.chave === estado.cor);
   juntar({ tipo: 'produto', slug: P.slug, cor: estado.cor, hex: c.hex, q: estado.q, escolhas: [...estado.escolhas] });
@@ -207,7 +214,7 @@ function actualizarVizinhos() {
 addEventListener('pageshow', () => {
   const escolhas = P.opcoes.map((_, i) => Number(form.querySelector(`input[name="op${i}"]:checked`)?.value ?? 0));
   const aMao = Math.round(Number(outra.value));
-  const q = aMao > 0 ? aMao : Number(escaloes.querySelector('input[name="q"]:checked')?.value ?? estado.q);
+  const q = aMao > 0 ? aMao : Number(escaloes?.querySelector('input[name="q"]:checked')?.value ?? estado.q);
   if (q === estado.q && escolhas.join() === estado.escolhas.join()) return;
   Object.assign(estado, { q, escolhas, livre: aMao > 0 });
   porTabela(); moverIndicador(); empurrao(); preco();

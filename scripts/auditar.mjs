@@ -66,12 +66,18 @@ for (const p of produtos) {
   const f = join(SAIDA, `produtos/${p.familia}/${p.slug}/index.html`);
   if (!existsSync(f)) { mal(`falta a página de ${p.slug}`); continue; }
   const h = readFileSync(f, 'utf8');
+  /* Sob consulta: nenhum preço na página (nem nos dados dela), e di-lo. */
+  if (p.sobConsulta === true) {
+    const ficha = h.slice(h.indexOf('data-configurador'), h.indexOf('id="dados-produto"'));
+    if (!/<b>Sob consulta<\/b>/.test(ficha) || /data-preco-sem|class="opcao__mais"|data-escaloes/.test(ficha) || !/"sobConsulta":true,"quantidades":\[\]/.test(h)) mal(`${p.slug}: é sob consulta, e a página não o diz ou mostra um preço`);
+    if (/"(?:acrescimo|fator)":/.test(h)) mal(`${p.slug}: é sob consulta, e os preços das opções estão na página`);
+  }
   const t = total(p, minimo(p));
   const sem = h.match(/data-preco-sem>([^<]+)</)?.[1]?.trim();
   const com = h.match(/data-preco-com>([^<]+)</)?.[1]?.trim();
-  if (sem !== euros(t)) mal(`${p.slug}: preço sem IVA «${sem}» ≠ contas «${euros(t)}»`);
+  if (p.sobConsulta !== true && sem !== euros(t)) mal(`${p.slug}: preço sem IVA «${sem}» ≠ contas «${euros(t)}»`);
   const iva = marca.iva ?? 23;
-  if (iva && com !== euros(comIva(t, iva))) mal(`${p.slug}: preço com IVA «${com}» ≠ contas`);
+  if (iva && p.sobConsulta !== true && com !== euros(comIva(t, iva))) mal(`${p.slug}: preço com IVA «${com}» ≠ contas`);
   /* (só a etiqueta que o site põe ao lado de um preço: num texto, a loja pode escrever «com IVA») */
   if (!iva && (com !== undefined || /class="preco-num"[^>]*>[^<]*<\/b>\s*<small>(?:\+|com) IVA</.test(h))) mal(`${p.slug}: isento de IVA, e a página mostra um preço com IVA`);
   // As regras (scripts/regras.mjs, as da guarda e do painel: o preço por unidade que não sobe, a

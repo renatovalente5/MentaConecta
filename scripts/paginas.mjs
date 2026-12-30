@@ -95,7 +95,7 @@ function amostraFamilia(f, i = 0) {
     <span class="amostra__corpo">
       <b class="amostra__titulo">${iconeFamilia(f.icone)}${esc(f.nome)}</b>
       <span class="amostra__frase">${esc(f.frase)}</span>
-      <span class="amostra__preco">desde <b class="preco-num">${euros(desdeFamilia(f.slug))}</b>${maisIva}/un.</span>
+      <span class="amostra__preco">${desdeFamilia(f.slug) == null ? '<b>Preço sob consulta</b>' : `desde <b class="preco-num">${euros(desdeFamilia(f.slug))}</b>${maisIva}/un.`}</span>
       <span class="amostra__n">${contar(ps.length, 'modelo', 'modelos')} ${icone('seta', { classe: 'seta' })}</span>
     </span>
   </a>
@@ -119,7 +119,7 @@ function cartaoProduto(p, i = 0) {
   const atributos = Object.entries(p.atributos || {});
   const tinta = p.tinta ? `<span class="chip chip--tinta chip--${p.tinta}">${icone('caneta')}Tinta ${esc(p.tinta)}</span>` : '';
   const areas = p.areas ? Object.entries(p.areas).slice(0, 2).map(([n, v]) => `<span class="chip">${esc(n)} ${esc(v.replace(/^até /, ''))}</span>`).join('') : '';
-  return `<li class="cartao" style="--i:${i};--cor-base:${c.hex};${vars}" data-grupos="${grupos(p).join(' ')}" data-preco="${d}" data-ordem="${p.ordem}" data-tipo="${esc(p.grupoTipo || '')}" data-tinta="${esc(p.tinta || '')}" data-hex="${c.hex}" data-chave="${c.chave}"${porGrupoAttr}${dentro ? ' data-alvo="dentro"' : ''}>
+  return `<li class="cartao" style="--i:${i};--cor-base:${c.hex};${vars}" data-grupos="${grupos(p).join(' ')}" data-preco="${d ?? ''}" data-ordem="${p.ordem}" data-tipo="${esc(p.grupoTipo || '')}" data-tinta="${esc(p.tinta || '')}" data-hex="${c.hex}" data-chave="${c.chave}"${porGrupoAttr}${dentro ? ' data-alvo="dentro"' : ''}>
   <a class="cartao__ligacao" href="${u(`produtos/${p.familia}/${p.slug}/`)}">
     ${p.fotosDet.length
     ? `<span class="cartao__foto">${imagemDaFoto(p.fotosDet[0], { tamanhos: '(max-width: 560px) 46vw, (max-width: 1100px) 30vw, 280px' })}</span>`
@@ -130,7 +130,7 @@ function cartaoProduto(p, i = 0) {
       <span class="cartao__frase">${esc(p.frase)}</span>
       ${tinta || areas ? `<span class="cartao__chips">${tinta}${areas}</span>` : ''}
       <span class="cartao__cores"><span class="pontos" aria-hidden="true">${p.coresDet.slice(0, 6).map((x) => `<i style="--p:${x.hex}" data-hex="${x.hex}" data-chave="${x.chave}"></i>`).join('')}</span>${p.coresDet.length} ${p.coresDet.length === 1 ? 'cor' : 'cores'}</span>
-      <span class="cartao__preco">desde ${precoPar(d, { sufixo: '' })}<small class="cartao__q">por unidade, em ${p.quantidades.at(-1).q} ${esc(p.unidade || 'un.')}</small></span>
+      <span class="cartao__preco">${d == null ? '<b class="cartao__consulta">Preço sob consulta</b>' : `desde ${precoPar(d, { sufixo: '' })}<small class="cartao__q">por unidade, em ${p.quantidades.at(-1).q} ${esc(p.unidade || 'un.')}</small>`}</span>
     </span>
   </a>
 </li>`;
@@ -274,7 +274,7 @@ export function paginaFamilia(f) {
       <p class="etiqueta">${esc(f.nome)}</p>
       ${titulo({ antes: f.h1.antes, destaque: f.h1.destaque, nivel: 1 })}
       <p class="lead">${esc(f.frase)}</p>
-      <p class="familia-topo__preco">desde ${precoPar(d)} <small>por unidade</small></p>
+      <p class="familia-topo__preco">${d == null ? 'Preço sob consulta' : `desde ${precoPar(d)} <small>por unidade</small>`}</p>
       ${f.vantagens.length ? `<ul class="incluidos">${f.vantagens.slice(0, 3).map((v) => `<li>${icone('visto')}${esc(v)}</li>`).join('')}</ul>` : ''}
     </div>
     <div class="familia-topo__desenhos" aria-hidden="true">
@@ -319,7 +319,7 @@ export function paginaFamilia(f) {
 ${f.duvidas?.length ? duvidas(f.duvidas, { id: 'duvidas-familia', tituloAntes: 'Dúvidas sobre', destaque: f.nome.toLowerCase() + '.' }) : ''}`;
   const ld = [m.ld, f.duvidas?.length ? faqLd(f.duvidas) : null,
     marca.demo ? null : { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`produtos/${f.slug}/${p.slug}/`), name: p.titulo })) }];
-  return pagina({ caminho: `produtos/${f.slug}/`, titulo: `${f.h1.antes} ${f.h1.destaque}`, descricao: `${comPonto(f.frase)} Desde ${euros(d)}${maisIva} por unidade. Maquete grátis e acompanhamento por WhatsApp.`, corpo, classe: 'p-familia', jsonld: ld, desenhos: [...ps.map((p) => p.desenho), ...f.desenhos], scripts: ['familia.js'], og: ogDaFamilia(f.slug) });
+  return pagina({ caminho: `produtos/${f.slug}/`, titulo: `${f.h1.antes} ${f.h1.destaque}`, descricao: `${comPonto(f.frase)}${d == null ? '' : ` Desde ${euros(d)}${maisIva} por unidade.`} Maquete grátis e acompanhamento por WhatsApp.`, corpo, classe: 'p-familia', jsonld: ld, desenhos: [...ps.map((p) => p.desenho), ...f.desenhos], scripts: ['familia.js'], og: ogDaFamilia(f.slug) });
 }
 
 /* ———————————————————————————————— PRODUTO ———————————————————————————————— */
@@ -330,6 +330,8 @@ export function paginaProduto(p) {
   const ant = ps[i - 1], seg = ps[i + 1];
   const m = migalhas([['Início', ''], ['Produtos', 'produtos/'], [f.nome, `produtos/${f.slug}/`], [p.nome, `produtos/${f.slug}/${p.slug}/`]]);
   const c = corPrincipal(p);
+  /* Sob consulta: sem tabela nem valores; o cliente escreve a quantidade, e o preço vai com a maquete. */
+  const sob = p.sobConsulta === true;
   const q0 = minimo(p);
   const t0 = total(p, q0);
   const unidade = p.unidade || 'un.';
@@ -376,38 +378,40 @@ export function paginaProduto(p) {
     </fieldset>
 
     <fieldset class="escolha escolha--qtd">
-      <legend><span>Quantidade</span> <small class="escolha__nota" data-minimo>mínimo ${q0} ${esc(unidade)}</small></legend>
-      <div class="escaloes" data-escaloes>
+      <legend><span>Quantidade</span>${sob ? '' : ` <small class="escolha__nota" data-minimo>mínimo ${q0} ${esc(unidade)}</small>`}</legend>
+      ${sob ? '' : `<div class="escaloes" data-escaloes>
         ${tabela(p).map((l, k) => linhaDoEscalao(p, l.q, [], esc(unidade), k === 0)).join('')}
         <span class="escaloes__indicador" aria-hidden="true"></span>
-      </div>
-      <div class="outra-qtd">
-        <label class="outra-qtd__rotulo" for="q-outra">Outra quantidade</label>
+      </div>`}
+      <div class="outra-qtd${sob ? ' outra-qtd--so' : ''}">
+        <label class="${sob ? 'so-leitor' : 'outra-qtd__rotulo'}" for="q-outra">${sob ? `Quantidade (${esc(unidade)})` : 'Outra quantidade'}</label>
         <div class="passador" data-passador>
           <button type="button" data-passo="-1" aria-label="Menos">${icone('menos')}</button>
-          <input id="q-outra" name="q-outra" type="number" inputmode="numeric" min="1" step="1" placeholder="${q0}">
+          <input id="q-outra" name="q-outra" type="number" inputmode="numeric" min="1" step="1"${sob ? '' : ` placeholder="${q0}"`}>
           <button type="button" data-passo="1" aria-label="Mais">${icone('mais')}</button>
         </div>
-        <p class="outra-qtd__nota" data-qtd-nota aria-live="polite"></p>
+        ${sob ? `<span class="outra-qtd__un" aria-hidden="true">${esc(unidade)}</span>` : ''}<p class="outra-qtd__nota" data-qtd-nota aria-live="polite"></p>
       </div>
     </fieldset>
 
     ${(p.opcoes || []).map((g, gi) => `<fieldset class="escolha escolha--opcoes">
       <legend><span>${esc(g.grupo)}</span></legend>
-      <div class="opcoes">${g.opcoes.map((o, k) => `<label class="opcao"><input type="radio" name="op${gi}" value="${k}"${k === 0 ? ' checked' : ''} data-tecnica="${o.tecnica || ''}"><span class="opcao__nome">${esc(o.nome)}</span><span class="opcao__mais">${maisDaOpcao(p, gi, k)}</span></label>`).join('')}</div>
+      <div class="opcoes">${g.opcoes.map((o, k) => `<label class="opcao"><input type="radio" name="op${gi}" value="${k}"${k === 0 ? ' checked' : ''} data-tecnica="${o.tecnica || ''}"><span class="opcao__nome">${esc(o.nome)}</span>${sob ? '' : `<span class="opcao__mais">${maisDaOpcao(p, gi, k)}</span>`}</label>`).join('')}</div>
     </fieldset>`).join('')}
 
     <div class="ficha-preco" data-ficha style="--cor:${c.hex};--texto-cor:${textoSobre(c.hex)}">
       <div class="ficha-preco__cor"><span data-ficha-nome>${esc(c.nome)}</span></div>
       <div class="ficha-preco__corpo">
-        <p class="ficha-preco__rotulo"><span data-preco-rotulo>${q0} ${esc(unidade)}</span>${marca.demo ? ' · <em>preço de exemplo</em>' : ''}</p>
+        ${sob ? `<p class="ficha-preco__rotulo"><span data-preco-rotulo>Preço</span></p>
+        <div class="ficha-preco__valores"><span><b>Sob consulta</b></span></div>
+        <p class="ficha-preco__un">Diga-nos a quantidade e enviamos-lhe o preço por escrito, com a maquete.</p>` : `<p class="ficha-preco__rotulo"><span data-preco-rotulo>${q0} ${esc(unidade)}</span>${marca.demo ? ' · <em>preço de exemplo</em>' : ''}</p>
         <div class="ficha-preco__valores" aria-hidden="true">
           <span><b class="preco-num" data-preco-sem>${euros(t0)}</b><small>${IVA ? '+ IVA' : 'isento de IVA'}</small></span>
           ${IVA ? `<span><b class="preco-num" data-preco-com>${euros(comI(t0))}</b><small>com IVA</small></span>` : ''}
         </div>
         <p class="so-leitor" data-preco-leitor aria-live="polite" aria-atomic="true"></p>
-        <p class="ficha-preco__un" data-preco-un>${euros(unitario(p, q0))}${maisIva} por unidade${IVA ? ` · ${euros(comI(unitario(p, q0)))} com IVA` : ''}</p>
-        <ul class="ficha-preco__inclui"><li>${icone('visto')}<span data-incluida>${esc((p.opcoes?.[0]?.opcoes?.[0]?.nome) || 'Personalização')} incluída</span></li><li>${icone('visto')}Maquete grátis</li><li>${icone('visto')}${esc(marca.portes.split(';')[0])}</li></ul>
+        <p class="ficha-preco__un" data-preco-un>${euros(unitario(p, q0))}${maisIva} por unidade${IVA ? ` · ${euros(comI(unitario(p, q0)))} com IVA` : ''}</p>`}
+        <ul class="ficha-preco__inclui">${sob ? '' : `<li>${icone('visto')}<span data-incluida>${esc((p.opcoes?.[0]?.opcoes?.[0]?.nome) || 'Personalização')} incluída</span></li>`}<li>${icone('visto')}Maquete grátis</li><li>${icone('visto')}${esc(marca.portes.split(';')[0])}</li></ul>
       </div>
     </div>
 
@@ -415,7 +419,7 @@ export function paginaProduto(p) {
       <button class="botao botao--principal botao--bloco" type="submit" data-juntar>${icone('orcamento')} Juntar ao orçamento</button>
       <a class="ligacao configurador__duvida" href="${whatsapp(marca.mensagens.duvida.replace('{produto}', () => p.titulo))}" target="_blank" rel="noopener">Dúvidas? Pergunte no WhatsApp</a>
     </div>
-    <p class="nota-legal">Preço indicativo para esta configuração. O preço final chega por escrito com a maquete, antes de pagar, e só muda se mudar o logótipo, a técnica ou a quantidade. Peças com o seu logótipo são feitas por medida: depois de aprovar a maquete e o orçamento, não há livre resolução. <a href="${u('termos/#livre-resolucao')}">Saber mais</a></p>
+    <p class="nota-legal">${sob ? 'O preço' : 'Preço indicativo para esta configuração. O preço final'} chega por escrito com a maquete, antes de pagar, e só muda se mudar o logótipo, a técnica ou a quantidade. Peças com o seu logótipo são feitas por medida: depois de aprovar a maquete e o orçamento, não há livre resolução. <a href="${u('termos/#livre-resolucao')}">Saber mais</a></p>
   </form>
 </section>
 
@@ -435,18 +439,18 @@ ${combina.length ? `<section class="seccao seccao--combina" aria-labelledby="com
 ` : ''}${f.duvidas?.length ? duvidas(f.duvidas, { id: 'duvidas-produto', tituloAntes: 'Dúvidas sobre', destaque: f.nome.toLowerCase() + '.' }) : ''}
 
 <div class="barra-produto" data-barra aria-hidden="true">
-  <span class="barra-produto__preco"><b class="preco-num" data-barra-sem>${euros(t0)}</b><small>${IVA ? '+ IVA' : 'isento de IVA'}</small>${IVA ? `<b class="preco-num" data-barra-com>${euros(comI(t0))}</b><small>com IVA</small>` : ''}</span>
+  <span class="barra-produto__preco">${sob ? '<b>Preço sob consulta</b>' : `<b class="preco-num" data-barra-sem>${euros(t0)}</b><small>${IVA ? '+ IVA' : 'isento de IVA'}</small>${IVA ? `<b class="preco-num" data-barra-com>${euros(comI(t0))}</b><small>com IVA</small>` : ''}`}</span>
   <button class="botao botao--principal botao--pequeno" type="button" data-barra-juntar tabindex="-1">Juntar ao orçamento</button>
 </div>
-<script type="application/json" id="dados-produto">${JSON.stringify({ iva: IVA, slug: p.slug, familia: p.familia, nome: p.nome, titulo: p.titulo, tipo: p.tipo, desenho: p.desenho, alvo: p.corAlvo || '', unidade, tecnica: areaTec, quantidades: p.quantidades, opcoes: p.opcoes || [], cores: p.coresDet, ordem: ps.map((x) => ({ slug: x.slug, nome: x.nome })) }).replace(/</g, '\\u003c')}</script>`;
+<script type="application/json" id="dados-produto">${JSON.stringify({ iva: IVA, slug: p.slug, familia: p.familia, nome: p.nome, titulo: p.titulo, tipo: p.tipo, desenho: p.desenho, alvo: p.corAlvo || '', unidade, tecnica: areaTec, ...(sob ? { sobConsulta: true } : {}), quantidades: p.quantidades, opcoes: p.opcoes || [], cores: p.coresDet, ordem: ps.map((x) => ({ slug: x.slug, nome: x.nome })) }).replace(/</g, '\\u003c')}</script>`;
   const ld = [m.ld];
-  if (!marca.demo) {
+  if (!marca.demo && !sob) {
     /* (com as tabelas das opções que têm a sua) */
     const escolhas = [[], ...(p.opcoes || []).flatMap((g, gi) => g.opcoes.flatMap((o, k) => (o.quantidades?.length ? [p.opcoes.map((_, x) => (x === gi ? k : 0))] : [])))];
     const precos = escolhas.flatMap((e) => tabela(p, e).map((l) => comI(unitario(p, l.q, e)) / 100));
     ld.push({ '@context': 'https://schema.org', '@type': 'Product', name: p.titulo, description: p.descricao, brand: { '@type': 'Brand', name: marca.nome }, image: p.fotosDet.length ? p.fotosDet.map((fd) => abs([...fd.ficheiros].sort((a, b) => b.w - a.w)[0].para)) : abs(`assets/${ogDaFamilia(p.familia)}`), url: abs(`produtos/${f.slug}/${p.slug}/`), offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: Math.min(...precos).toFixed(2), highPrice: Math.max(...precos).toFixed(2), offerCount: precos.length } });
   }
-  return pagina({ caminho: `produtos/${f.slug}/${p.slug}/`, titulo: `${p.titulo} personalizad${f.artigo === 'o' ? 'o' : 'a'}`, descricao: `${comPonto(p.descricao)} Desde ${euros(desde(p))}${maisIva} por unidade, com ${(p.opcoes?.[0]?.opcoes?.[0]?.nome || 'personalização').toLowerCase()} e maquete grátis.`, corpo, classe: 'p-produto', jsonld: ld, desenhos: [p.desenho, ...combina.map((x) => x.desenho)], scripts: ['produto.js'], og: ogDaFamilia(f.slug) });
+  return pagina({ caminho: `produtos/${f.slug}/${p.slug}/`, titulo: `${p.titulo} personalizad${f.artigo === 'o' ? 'o' : 'a'}`, descricao: sob ? `${comPonto(p.descricao)} Preço sob consulta, com maquete grátis.` : `${comPonto(p.descricao)} Desde ${euros(desde(p))}${maisIva} por unidade, com ${(p.opcoes?.[0]?.opcoes?.[0]?.nome || 'personalização').toLowerCase()} e maquete grátis.`, corpo, classe: 'p-produto', jsonld: ld, desenhos: [p.desenho, ...combina.map((x) => x.desenho)], scripts: ['produto.js'], og: ogDaFamilia(f.slug) });
 }
 
 /* ———————————————————————————————— PACKS ———————————————————————————————— */

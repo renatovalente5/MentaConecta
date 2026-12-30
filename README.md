@@ -19,6 +19,8 @@ https://renatovalente5.github.io/MentaConecta/ (`noindex` enquanto `demo: true`)
   byte a byte. Cada problema pára a publicação (`bloqueia`), esconde só aquele artigo ou pack
   (`neutraliza`) ou só avisa (`avisa`; os lembretes não impedem gravar). A guarda e o gerador
   usam-nas: um artigo com um erro sai do site e os outros publicam-se.
+- **Sob consulta:** `"sobConsulta": true` num artigo põe-no no site sem preços: diz «Preço sob consulta», e o cliente
+  escreve a quantidade e pede o orçamento. Os preços que ele tenha ficam no ficheiro, e não saem para o site.
 - **Rascunhos:** `"publicado": false` num artigo tira-o do site inteiro (páginas, grelhas,
   catálogo, packs que o usam, sitemap). Uma família sem artigos publicados desaparece.
 - **Horário:** só `horario` em `dados/marca.json` (dias 1 = segunda … 7 = domingo; uma linha sem

@@ -151,7 +151,7 @@ prova('corre fora do Node (num contexto só com o JavaScript e o TextEncoder) e 
 const USADAS = ['problemas', 'problemasDoArtigo', 'problemasDaMarca', 'problemasDasFamilias', 'problemasDasCores', 'problemasDosPacks', 'problemasDasDuvidas',
   'mudancasBloqueadas', 'neutralizar', 'paraOSite', 'descreverEfeitos', 'ordenarComo', 'serializar', 'terminacaoDe', 'gerarSlug', 'slugValido', 'slugDoFicheiro',
   'ficheiroDoArtigo', 'noSite', 'ordemDe', 'nomeDoArtigo', 'familiasDe', 'coresEmUso', 'textoDoHorario', 'nifValido', 'emailValido', 'numeroPortugues',
-  'eTelemovel', 'whatsappValido', 'corValida', 'horaValida', 'redeValida', 'mesmoValor', 'alegacaoDe', 'tituloDoArtigo', 'tituloDaFamilia'];
+  'eTelemovel', 'whatsappValido', 'corValida', 'horaValida', 'redeValida', 'mesmoValor', 'alegacaoDe', 'tituloDoArtigo', 'tituloDaFamilia', 'eSobConsulta', 'semOsPrecos'];
 const CONSTANTES = ['FICHEIROS', 'PASTAS', 'CAMPOS_ARTIGO', 'CAMPOS_FAMILIA', 'CAMPOS_PACK', 'CAMPOS_COR', 'CAMPOS_MARCA', 'POR_OMISSAO', 'LIMITES', 'TAMANHOS',
   'NOMES_DESENHOS', 'TECNICAS', 'ICONES_FAMILIA', 'CHAVES_GRUPOS_COR', 'NOMES_GRUPOS_COR', 'TINTAS', 'TAXAS_IVA', 'BLOQUEADOS_MARCA', 'RE_ALEGACOES', 'NOMES_CAMPOS'];
 prova(`exporta o que o painel usa (${USADAS.length} funções, ${CONSTANTES.length} constantes)`, () => {
@@ -328,6 +328,30 @@ prova('as quantidades: sem tabela, esconde', () => {
   igual(doArtigo((a) => { a.quantidades = []; }), [N('quantidades')]);
   igual(doArtigo((a) => { delete a.quantidades; }), [N('quantidades')]);
   igual(doArtigo((a) => { a.quantidades = [5]; }), [N('quantidades.0')]);
+});
+prova('sob consulta: vai para o site sem preços, e os que tiver nem se conferem', () => {
+  const sob = (mudar = () => {}) => (a) => { a.sobConsulta = true; mudar(a); };
+  igual(doArtigo(sob()), []);
+  igual(doArtigo(sob((a) => { a.quantidades = []; })), []);
+  igual(doArtigo(sob((a) => { delete a.quantidades; })), []);
+  igual(doArtigo(sob((a) => { a.quantidades = [{ q: 10 }, { q: 5, preco: -1 }]; a.opcoes[0].opcoes[1] = { nome: 'Costas', acrescimo: -1, fator: 9, quantidades: [] }; })), []);
+  /* O resto confere-se na mesma: o nome de uma opção, a técnica, as cores. */
+  igual(doArtigo(sob((a) => { a.opcoes[0].opcoes[1] = { nome: '', acrescimo: 1 }; })), [N('opcoes.0.opcoes.1.nome')]);
+  igual(doArtigo(sob((a) => { a.opcoes[0].opcoes[1].tecnica = 'pincel'; })), [N('opcoes.0.opcoes.1.tecnica')]);
+  /* Desligado, voltam a ser precisos; e só `true` o liga. */
+  igual(doArtigo((a) => { a.sobConsulta = false; a.quantidades = []; }), [N('quantidades')]);
+  igual(doArtigo((a) => { a.sobConsulta = 'sim'; }), [A('sobConsulta')]);
+  igual(doArtigo((a) => { a.sobConsulta = 'sim'; a.quantidades = []; }), [N('quantidades'), A('sobConsulta')]);
+});
+prova('sob consulta: nenhum preço dele sai para o site, e as contas não inventam nenhum', () => {
+  const a = { ...artigoBase(), sobConsulta: true };
+  a.opcoes[0].opcoes.push({ nome: 'Tudo', fator: 1.5, tecnica: 'cor' }, { nome: 'À parte', quantidades: [{ q: 5, preco: 9 }] });
+  const antes = JSON.stringify(a);
+  const p = R.semOsPrecos(a);
+  assert.deepEqual([p.quantidades, p.opcoes], [[], [{ grupo: 'Impressão', opcoes: [{ nome: 'Frente' }, { nome: 'Frente e costas' }, { nome: 'Tudo', tecnica: 'cor' }, { nome: 'À parte' }] }]]);
+  assert.equal(JSON.stringify(a), antes, 'o do ficheiro fica como estava');
+  assert.deepEqual([P.minimo(p), P.maximo(p), P.total(p, 30), P.unitario(p, 30, [1]), P.desde(p), P.escalao(p, 30), P.seguinte(p, 30), P.maisDaOpcao(p, 0, 1)], [1, Infinity, null, null, null, null, null, '']);
+  assert.deepEqual([R.eSobConsulta(a), R.eSobConsulta({}), R.eSobConsulta({ sobConsulta: 'sim' }), R.eSobConsulta(null)], [true, false, false, false]);
 });
 prova('de 1 a 8 linhas (mais avisa)', () => {
   igual(doArtigo((a) => { a.quantidades = [{ q: 10, preco: 50 }]; }), []);
@@ -1118,7 +1142,8 @@ console.log(`    (hoje: ${PROBLEMAS_DE_HOJE.length} problemas; no site ${CONFERE
 prova(`nada que pare a publicação${NO_CI ? ' (no CI, já o disse a guarda, no passo anterior)' : ''}`, () => { if (!NO_CI) igual(PROBLEMAS_DE_HOJE.filter((p) => p.classe === 'bloqueia'), []); });
 prova(`não têm nenhum problema, e o site sai inteiro, só sem os rascunhos${NO_CI ? ' (no CI, quem decide é a guarda)' : ''}`, () => {
   if (NO_CI) return;
-  igual(PROBLEMAS_DE_HOJE, []);
+  /* (um lembrete não é um problema: a loja pode ter uma família ainda sem artigos) */
+  igual(PROBLEMAS_DE_HOJE.filter((p) => !p.lembrete), []);
   const rascunhos = Object.keys(HOJE.artigos).filter((n) => !R.noSite(JSON.parse(HOJE.artigos[n])));
   assert.deepEqual(CONFERENCIA.site.fora.artigos.map((a) => a.slug), rascunhos);
   assert.equal(CONFERENCIA.neutro.mudou, false);

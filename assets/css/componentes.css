@@ -206,6 +206,7 @@ html.menu-aberto { overflow: hidden; }
 .pontos i:hover { transform: translateY(-3px) scale(1.15); }
 .cartao__preco { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--linha); font-size: .92rem; color: var(--tinta-2); }
 .cartao__preco .preco-par { font-size: 1.02rem; color: var(--tinta); gap: 0 10px; }
+.cartao__consulta { font-size: 1.02rem; color: var(--tinta); }
 .cartao__q { display: block; color: var(--tinta-3); font-size: .8rem; margin-top: 2px; }
 
 /* ——— Kits (cartões) ——— */
@@ -374,6 +375,7 @@ html.menu-aberto { overflow: hidden; }
 .linha-orc__tirar .icone { width: 16px; height: 16px; }
 .linha-orc__tirar:hover { color: var(--realce); }
 .orc-total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 650; }
+.orc-total small { display: block; font-weight: 400; font-size: .8rem; color: var(--tinta-2); }
 .orc-total .preco-par { font-size: 1.15rem; justify-content: flex-end; }
 .orc-nota { font-size: .8rem; color: var(--tinta-3); line-height: 1.45; }
 .orc-campos { display: grid; gap: 10px; margin: 14px 0 4px; }

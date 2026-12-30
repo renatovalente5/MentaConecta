@@ -179,6 +179,10 @@ html:not(.js) .escalao:has(input:checked) { background: var(--tinta); }
 .outra-qtd__rotulo { font-weight: 600; font-size: .95rem; }
 .outra-qtd__nota { flex-basis: 100%; margin: 0; font-size: .88rem; color: var(--tinta-2); min-height: 1.3em; }
 .outra-qtd__nota b { color: var(--realce); }
+/* Sob consulta: só há esta quantidade. */
+.outra-qtd--so { margin-top: 0; }
+.outra-qtd--so .outra-qtd__nota { display: none; }
+.outra-qtd__un { font-size: .95rem; color: var(--tinta-2); }
 .opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
 .opcao { position: relative; display: inline-flex; flex-direction: column; gap: 2px; padding: 10px 16px; border-radius: 16px; border: 1.5px solid var(--linha-campo); background: var(--branco); cursor: pointer; transition: border-color .2s, background-color .2s, color .2s; }
 .opcao input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }

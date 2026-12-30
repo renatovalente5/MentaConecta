@@ -68,7 +68,7 @@ escrever('404.html', P.pagina404());
 const catalogo = {
   marca: { nome: marca.nome, whatsapp: marca.whatsapp, email: marca.email, iva: marca.iva ?? 23, demo: !!marca.demo, teste: marca.mensagens.teste, endereco: abs('') },
   familias: familias.map((f) => ({ slug: f.slug, nome: f.nome })),
-  produtos: produtos.map((p) => ({ slug: p.slug, familia: p.familia, nome: p.nome, titulo: p.titulo, tipo: p.tipo, desenho: p.desenho, alvo: p.corAlvo || '', unidade: p.unidade || 'un.', quantidades: p.quantidades, opcoes: p.opcoes || [], cores: p.coresDet.map(({ chave, nome, hex, grupo }) => ({ chave, nome, hex, grupo })), tecnica: undefined })),
+  produtos: produtos.map((p) => ({ slug: p.slug, familia: p.familia, nome: p.nome, titulo: p.titulo, tipo: p.tipo, desenho: p.desenho, alvo: p.corAlvo || '', unidade: p.unidade || 'un.', ...(p.sobConsulta === true ? { sobConsulta: true } : {}), quantidades: p.quantidades, opcoes: p.opcoes || [], cores: p.coresDet.map(({ chave, nome, hex, grupo }) => ({ chave, nome, hex, grupo })), tecnica: undefined })),
   kits: kits.map((k) => ({ slug: k.slug, nome: k.nome, preco: Math.round(k.preco * 100), minimo: k.minimo, pecas: k.pecas })),
   cores,
 };

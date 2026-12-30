@@ -134,6 +134,58 @@ async function percorrer(motor, modo) {
   certo((await p2.locator('.linha-orc__nome').first().textContent()).includes('T-shirt Clássica'), `${nome}: a ligação partilhada mostra o orçamento`);
   await p2.context().close();
 
+  // Sob consulta (só com um artigo que o seja: é a loja que o liga). Noutro contexto, com o orçamento vazio.
+  const semPreco = produtos.find((x) => x.sobConsulta);
+  if (semPreco) {
+    const c3 = await b.newContext(modo === 'pc' ? { viewport: { width: 1440, height: 900 } } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    const s = await c3.newPage();
+    s.on('pageerror', (e) => erros.push(`${s.url()}: ${e}`));
+    s.on('console', (m) => { if (m.type() === 'error') erros.push(`${s.url()}: ${m.text()}`); });
+    const endereco = `produtos/${semPreco.familia}/${semPreco.slug}/`;
+    const mensagemDe = async () => { const h = await s.locator('[data-enviar="whatsapp"]').evaluate((a) => { a.addEventListener('click', (e) => e.preventDefault(), { once: true }); a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); return a.href; }); return decodeURIComponent(new URL(h).searchParams.get('text') || ''); };
+    await s.goto(`${RAIZ_URL}produtos/${semPreco.familia}/`, { waitUntil: 'load' });
+    const cartao = await s.locator(`.cartao:has(a[href$="/${endereco}"])`).first().innerText();
+    certo(/Preço sob consulta/.test(cartao) && !/€/.test(cartao), `${nome}: ${semPreco.slug}, na lista, sob consulta e sem preço`);
+    const ordenar = s.locator('[name="ordem"]');
+    if (await ordenar.count() && produtos.some((x) => x.familia === semPreco.familia && !x.sobConsulta)) {
+      for (const o of ['preco', '-preco']) {
+        await ordenar.first().evaluate((e, v) => { if (e.type === 'radio') document.querySelector(`[name="ordem"][value="${v}"]`).click(); else { e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); } }, o);
+        await s.waitForTimeout(150);
+        const precos = await s.$$eval('.cartao', (l) => l.map((x) => x.dataset.preco));
+        const nums = precos.filter(Boolean).map(Number);
+        certo(precos.at(-1) === '' && precos.findIndex((x) => !x) === nums.length && nums.every((x, k) => !k || (o === 'preco' ? x >= nums[k - 1] : x <= nums[k - 1])), `${nome}: por preço (${o}), os sob consulta ficam no fim (${precos.join(',')})`);
+      }
+    }
+    await s.goto(RAIZ_URL + endereco, { waitUntil: 'load' }); await s.waitForTimeout(250);
+    certo(/Sob consulta/.test(await s.locator('.ficha-preco').innerText()) && await s.locator('[data-configurador] :is(.preco-num, .escalao, .opcao__mais), [data-barra] .preco-num').count() === 0, `${nome}: ${semPreco.slug}, a página diz «Sob consulta» e não tem nenhum preço`);
+    certo(!/"(?:acrescimo|fator|preco)":/.test(await s.locator('#dados-produto').textContent()), `${nome}: nem nos dados da página`);
+    await s.locator('[data-juntar]').click(); await s.waitForTimeout(700);
+    certo(await s.locator('.gaveta .linha-orc').count() === 0 && await s.evaluate(() => document.activeElement?.id === 'q-outra'), `${nome}: sem quantidade, pede-a`);
+    await s.locator('#q-outra').fill('37');
+    certo((await s.locator('[data-preco-rotulo]').textContent()).startsWith('37 '), `${nome}: a quantidade fica ao pé do preço`);
+    await s.locator('#q-outra').fill('');
+    certo((await s.locator('[data-preco-rotulo]').textContent()).trim() === 'Preço', `${nome}: apagada, volta a faltar`);
+    await s.locator('#q-outra').fill('37');
+    if (await s.locator('input[name="op0"][value="1"]').count()) await s.locator('input[name="op0"][value="1"]').check({ force: true });
+    await s.locator('[data-juntar]').click();
+    await s.waitForSelector('.gaveta .linha-orc', { timeout: 5000 });
+    const so = await s.locator('.gaveta').innerText();
+    const m1 = await mensagemDe();
+    certo(/Sob consulta/.test(so) && !/€/.test(so) && !/mínimo/.test(so), `${nome}: no orçamento, sob consulta e sem total em euros`);
+    certo(m1.includes(`— 37 `) && m1.includes('— preço sob consulta') && !m1.includes('Total indicativo'), `${nome}: a mensagem diz a quantidade e que é sob consulta`);
+    /* Com outro que tem preço: o total é só o dele, e di-lo. */
+    const comPreco = produtos.find((x) => !x.sobConsulta);
+    if (comPreco) {
+      await s.goto(`${RAIZ_URL}produtos/${comPreco.familia}/${comPreco.slug}/`, { waitUntil: 'load' }); await s.waitForTimeout(250);
+      await s.locator('[data-juntar]').click(); await s.waitForSelector('.gaveta .linha-orc >> nth=1', { timeout: 5000 });
+      certo(/sem os artigos sob consulta/.test(await s.locator('.gaveta .orc-total').innerText()) && /€/.test(await s.locator('.gaveta .orc-total').innerText()), `${nome}: com outro artigo, o total diz que não os conta`);
+      certo(/Total indicativo \(sem os artigos sob consulta\): .+€/.test(await mensagemDe()), `${nome}: e a mensagem também`);
+    }
+    await s.goto(`${RAIZ_URL}orcamento/`, { waitUntil: 'load' }); await s.waitForSelector('.linha-orc');
+    certo(await s.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${nome}: a página do orçamento sem transbordo`);
+    await c3.close();
+  }
+
   // Kits (só com o pack que a prova conhece: a loja apaga e junta packs)
   if (kits.some((k) => k.slug === 'evento')) {
   await ir('packs/');

@@ -17,7 +17,9 @@ function aplicar({ morada = true } = {}) {
   const cor = corEscolhida(), tipo = valor('tipo'), tinta = valor('tinta'), ordem = valor('ordem');
   if (cor) html.dataset.cor = cor; else delete html.dataset.cor;
   for (const c of cartoes) c.hidden = (tipo && c.dataset.tipo !== tipo) || (tinta && c.dataset.tinta !== tinta);
-  const ordenados = [...cartoes].sort((a, b) => (ordem === 'preco' ? a.dataset.preco - b.dataset.preco : ordem === '-preco' ? b.dataset.preco - a.dataset.preco : a.dataset.ordem - b.dataset.ordem));
+  /* Por preço, os que são sob consulta (sem número) ficam no fim, pela ordem da loja. */
+  const porPreco = (a, b) => (a.dataset.preco && b.dataset.preco ? (ordem === 'preco' ? 1 : -1) * (a.dataset.preco - b.dataset.preco) : !a.dataset.preco - !b.dataset.preco);
+  const ordenados = [...cartoes].sort((a, b) => (ordem && porPreco(a, b)) || a.dataset.ordem - b.dataset.ordem);
   ordenados.forEach((c) => grelha.append(c));
   const n = cartoes.filter(visivel).length;
   conta.textContent = `${n} ${n === 1 ? 'modelo' : 'modelos'}`;

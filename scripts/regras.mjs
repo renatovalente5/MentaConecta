@@ -78,7 +78,7 @@ export const NOMES_FICHEIROS = Object.freeze({ marca: 'Dados da marca', familias
    entra por esta ordem (ordenarComo()); as que já estão no ficheiro ficam onde estão. */
 export const CAMPOS_ARTIGO = Object.freeze([
   'slug', 'familia', 'nome', 'titulo', 'tipo', 'grupoTipo', 'desenho', 'fotos', 'fotosCor', 'corAlvo', 'unidade', 'tinta',
-  'frase', 'descricao', 'cores', 'quantidades', 'opcoes', 'areas', 'especificacoes', 'publicado', 'ordem',
+  'frase', 'descricao', 'cores', 'sobConsulta', 'quantidades', 'opcoes', 'areas', 'especificacoes', 'publicado', 'ordem',
 ]);
 /* Os campos dos outros documentos, pela ordem dos ficheiros de hoje. */
 export const CAMPOS_FAMILIA = Object.freeze([
@@ -105,7 +105,7 @@ export const POR_OMISSAO = Object.freeze({ publicado: true, ordem: 500, unidade:
 export const NOMES_CAMPOS = Object.freeze({
   slug: 'Endereço', familia: 'Família', nome: 'Nome do modelo', titulo: 'Nome completo', tipo: 'Tipo',
   grupoTipo: 'Tipo no filtro', desenho: 'Desenho', fotos: 'Fotografias', fotosCor: 'Cor das fotografias', corAlvo: 'Onde vai a cor', unidade: 'Unidade', tinta: 'Tinta',
-  frase: 'Frase curta', descricao: 'Descrição', cores: 'Cores', quantidades: 'Quantidades e preços',
+  frase: 'Frase curta', descricao: 'Descrição', cores: 'Cores', sobConsulta: 'Preço sob consulta', quantidades: 'Quantidades e preços',
   opcoes: 'Opções', areas: 'Áreas de impressão', especificacoes: 'Especificações', publicado: 'Publicado no site',
   ordem: 'Posição na lista',
 });
@@ -454,6 +454,15 @@ function textosDoArtigo(a) {
   return out;
 }
 
+/* SOB CONSULTA (`sobConsulta: true`): o site não mostra nenhum preço do artigo, e o cliente diz a quantidade. Os
+   preços que ele tiver ficam no ficheiro, para quando voltar a tê-los: nem se conferem nem vão para o site. */
+export const eSobConsulta = (a) => eObjecto(a) && a.sobConsulta === true;
+export function semOsPrecos(a) {
+  const daOpcao = (o) => { if (!eObjecto(o)) return o; const { acrescimo, fator, quantidades, ...x } = o; return x; };
+  const doGrupo = (g) => (eObjecto(g) && Array.isArray(g.opcoes) ? { ...g, opcoes: g.opcoes.map(daOpcao) } : g);
+  return { ...a, quantidades: [], ...(Array.isArray(a.opcoes) ? { opcoes: a.opcoes.map(doGrupo) } : {}) };
+}
+
 /* Os problemas de UM artigo. O painel usa-o campo a campo.
    ctx = { nome (o do ficheiro, sem .json), familias?: [{ slug, grupo }] | null (familiasDe()),
            cores?: a paleta (o objecto de dados/cores.json) ou Set de chaves | null }
@@ -552,10 +561,11 @@ export function problemasDoArtigo(a, ctx = {}) {
       antes = { q: l.q, un };
     });
   };
-  aTabela(a.quantidades, 'quantidades');
+  const sob = eSobConsulta(a);
+  if (!sob) aTabela(a.quantidades, 'quantidades');
 
   // --- as opções (de cada grupo, a primeira vem incluída no preço; as outras somam, multiplicam ou têm a tabela delas) ---
-  const ops = a.opcoes;
+  const ops = sob ? semOsPrecos(a).opcoes : a.opcoes;
   if (!ausente(ops)) {
     if (!Array.isArray(ops)) esconde('opcoes', 'opcoes', `As opções não estão gravadas como uma lista. ${FICA} serem escritas outra vez.`);
     else {
@@ -649,7 +659,8 @@ export function problemasDoArtigo(a, ctx = {}) {
   // --- avisa: o que o site mostra na mesma ---------------------------------
   if (!vazio(a.corAlvo) && !CORES_ALVO.includes(a.corAlvo)) avisa('corAlvo', 'corAlvo', '«Onde vai a cor» só pode ser «dentro» (a cor por dentro e na asa) ou ficar vazio.');
   if (!ausente(a.grupoTipo) && typeof a.grupoTipo !== 'string') avisa('grupoTipo:tipo', 'grupoTipo', `«${NOMES_CAMPOS.grupoTipo}» tem de ser texto.`);
-  for (const b of BOOLEANOS_ARTIGO) if (!ausente(a[b]) && typeof a[b] !== 'boolean') avisa(b, b, `«${NOMES_CAMPOS[b]}» tem de ser sim ou não.`);
+  /* (`sobConsulta` só se escreve quando o é: não está entre os que o painel põe sempre) */
+  for (const b of [...BOOLEANOS_ARTIGO, 'sobConsulta']) if (!ausente(a[b]) && typeof a[b] !== 'boolean') avisa(b, b, `«${NOMES_CAMPOS[b]}» tem de ser sim ou não.`);
   if (!ausente(a.ordem) && a.ordem !== '' && !inteiroEntre(a.ordem, LIMITES.ordem)) avisa('ordem', 'ordem', `A posição é um número inteiro de 0 a ${LIMITES.ordem[1]} (mais baixo aparece primeiro).`);
   const texto = (campo, max, { linha = true } = {}) => {
     const x = a[campo];

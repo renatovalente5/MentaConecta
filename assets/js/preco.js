@@ -12,6 +12,8 @@
 // O preço por unidade é só para mostrar, arredondado: o total nunca se faz com ele (198 € por 400 são
 // 0,50 €/un., e o total continua a ser 198 €, e não 200 €).
 // Uma quantidade fora dos escalões usa o escalão mais alto que não a ultrapassa.
+// Um artigo sob consulta (`sobConsulta`) chega sem tabela nenhuma: não tem mínimo nem máximo, e o total, o preço
+// por unidade e o «desde» são null.
 
 const EUR = new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export const euros = (centimos) => EUR.format(centimos / 100);
@@ -26,8 +28,8 @@ export function opcoesEscolhidas(produto, escolhas = []) {
 // A tabela que vale: a da opção escolhida que tenha a sua; senão, a do artigo.
 export const tabela = (produto, escolhas) => opcoesEscolhidas(produto, escolhas).find((o) => o.quantidades?.length)?.quantidades || produto.quantidades;
 export const temTabelas = (grupo) => grupo.opcoes.some((o) => o.quantidades?.length);
-export const minimo = (produto, escolhas) => tabela(produto, escolhas)[0].q;
-export const maximo = (produto, escolhas) => tabela(produto, escolhas).at(-1).q;
+export const minimo = (produto, escolhas) => tabela(produto, escolhas)[0]?.q ?? 1;
+export const maximo = (produto, escolhas) => tabela(produto, escolhas).at(-1)?.q ?? Infinity;
 
 // O escalão que vale para q (o mais alto que não passa de q); null abaixo do mínimo.
 export function escalao(produto, q, escolhas) {
@@ -67,6 +69,7 @@ export function linhaDoEscalao(produto, q, escolhas, unidade, escolhida) {
 }
 // O que uma opção faz ao preço, por baixo do nome dela. Num grupo com tabelas, o melhor preço de cada uma.
 export function maisDaOpcao(produto, gi, k) {
+  if (produto.sobConsulta) return '';
   const g = produto.opcoes[gi], o = g.opcoes[k];
   if (temTabelas(g)) { const e = produto.opcoes.map((_, i) => (i === gi ? k : 0)); return `desde ${euros(unitario(produto, maximo(produto, e), e))}/un.`; }
   if (o.acrescimo) return `+ ${euros(Math.round(o.acrescimo * 100))}/un.`;

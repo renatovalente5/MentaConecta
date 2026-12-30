@@ -76,11 +76,13 @@ export function detalhar(estado, cat) {
       const c = p.cores.find((x) => x.chave === it.cor) || p.cores[0];
       const ops = opcoesEscolhidas(p, it.escolhas).filter((o, i) => p.opcoes[i].opcoes.length > 1).map((o) => o.nome);
       const t = total(p, it.q, it.escolhas);
-      linhas.push({ it, p, c, nome: p.titulo, detalhe: [c.nome, ...ops].join(' · '), total: t, comIva: t == null ? null : comIva(t, iva), min: minimo(p, it.escolhas), max: maximo(p, it.escolhas), q: it.q, rotuloQ: p.unidade, tecnica: tecnica(p, it.escolhas, p.tecnica) });
+      linhas.push({ it, p, c, nome: p.titulo, detalhe: [c.nome, ...ops].join(' · '), total: t, comIva: t == null ? null : comIva(t, iva), min: minimo(p, it.escolhas), max: maximo(p, it.escolhas), sob: p.sobConsulta === true, q: it.q, rotuloQ: p.unidade, tecnica: tecnica(p, it.escolhas, p.tecnica) });
     }
   }
   const soma = linhas.reduce((s, l) => s + (l.total || 0), 0);
-  return { linhas, soma, somaIva: linhas.reduce((s, l) => s + (l.comIva || 0), 0), iva };
+  /* Os que são sob consulta não têm preço para somar: o total di-lo (`sob`: 'todos', 'alguns' ou null). */
+  const nSob = linhas.filter((l) => l.sob).length;
+  return { linhas, soma, somaIva: linhas.reduce((s, l) => s + (l.comIva || 0), 0), iva, sob: !nSob ? null : nSob === linhas.length ? 'todos' : 'alguns' };
 }
 
 const precoPar = (c, ci, iva) => (iva ? `<span class="preco-par"><span><b class="preco-num">${euros(c)}</b> <small>+ IVA</small></span><span><b class="preco-num">${euros(ci)}</b> <small>com IVA</small></span></span>` : `<span class="preco-par"><b class="preco-num">${euros(c)}</b> <small>isento de IVA</small></span>`);
@@ -115,11 +117,11 @@ export function descodificar(texto) {
 }
 export const ligacaoOrcamento = (estado) => new URL(`orcamento/#o=${codificar(estado)}`, raizSite).toString();
 export function mensagem(estado, cat, { curta = false } = {}) {
-  const { linhas, soma, somaIva, iva } = detalhar(estado, cat);
+  const { linhas, soma, somaIva, iva, sob } = detalhar(estado, cat);
   const l = [];
   l.push(`${cat.marca.demo ? cat.marca.teste : ''}Olá! Gostava de um orçamento:`);
-  linhas.forEach((x, i) => l.push(curta ? `${i + 1}. ${x.nome} — ${x.q} ${x.rotuloQ}` : `${i + 1}. ${x.nome} — ${x.detalhe} — ${x.q} ${x.rotuloQ}${x.total != null ? ` — ${euros(x.total)}${iva ? ' + IVA' : ''}` : ''}`));
-  l.push(`Total indicativo: ${euros(soma)}${iva ? ` + IVA (${euros(somaIva)} com IVA)` : ''}`);
+  linhas.forEach((x, i) => l.push(curta ? `${i + 1}. ${x.nome} — ${x.q} ${x.rotuloQ}` : `${i + 1}. ${x.nome} — ${x.detalhe} — ${x.q} ${x.rotuloQ}${x.total != null ? ` — ${euros(x.total)}${iva ? ' + IVA' : ''}` : x.sob ? ' — preço sob consulta' : ''}`));
+  if (sob !== 'todos') l.push(`Total indicativo${sob ? ' (sem os artigos sob consulta)' : ''}: ${euros(soma)}${iva ? ` + IVA (${euros(somaIva)} com IVA)` : ''}`);
   if (estado.tamanhos?.trim()) l.push(`Tamanhos: ${estado.tamanhos.trim()}`);
   if (estado.quando?.trim()) l.push(`Para quando: ${estado.quando.trim()}`);
   l.push(`Ver o orçamento: ${ligacaoOrcamento(estado)}`);
@@ -150,7 +152,7 @@ export async function desenharLista(caixa, estado, { editavel = true, aoMudar } 
     <div><p class="linha-orc__nome">${esc(l.nome)}</p><p class="linha-orc__detalhe">${esc(l.detalhe)}</p></div>
     <div class="linha-orc__fundo">
       ${editavel ? `<div class="passador"><button type="button" data-passo="-1" aria-label="Menos">${IC.menos}</button><input type="number" inputmode="numeric" min="${l.min}" value="${l.q}" aria-label="Quantidade de ${esc(l.nome)} (${esc(l.rotuloQ)})"><button type="button" data-passo="1" aria-label="Mais">${IC.mais}</button></div>` : `<span>${l.q} ${esc(l.rotuloQ)}</span>`}
-      <span class="linha-orc__preco">${l.total == null ? `<small>abaixo do mínimo (${l.min})</small>` : precoPar(l.total, l.comIva, det.iva)}</span>
+      <span class="linha-orc__preco">${l.sob ? '<b>Sob consulta</b>' : l.total == null ? `<small>abaixo do mínimo (${l.min})</small>` : precoPar(l.total, l.comIva, det.iva)}</span>
       ${editavel ? `<button type="button" class="linha-orc__tirar" data-tirar>${IC.lixo}Tirar</button>` : ''}
     </div>
   </div>`));
@@ -173,14 +175,14 @@ export function rodapeLista(det, estado, cat, { partilhado = false } = {}) {
   const tel = matchMedia('(max-width: 640px)').matches;
   const zap = `<a class="botao botao--whatsapp${tel ? ' botao--bloco' : ''}" data-enviar="whatsapp" href="#" target="_blank" rel="noopener">${IC.whatsapp} Pedir pelo WhatsApp</a>`;
   const mail = `<a class="botao botao--claro${tel ? '' : ''}" data-enviar="email" href="#">${IC.email} Pedir por e-mail</a>`;
-  return `<div class="orc-total"><span>Total indicativo</span>${precoPar(det.soma, det.somaIva, det.iva)}</div>
+  return `<div class="orc-total"><span>${det.sob === 'todos' ? 'Preço' : 'Total indicativo'}${det.sob === 'alguns' ? '<small>sem os artigos sob consulta</small>' : ''}</span>${det.sob === 'todos' ? '<b>Sob consulta</b>' : precoPar(det.soma, det.somaIva, det.iva)}</div>
   ${cat.marca.demo ? '<p class="orc-nota"><b>Pré-visualização:</b> preços de exemplo; a mensagem diz que é um teste.</p>' : ''}
   ${partilhado ? '' : `<div class="orc-campos">
     <label class="campo">Tamanhos <small>(se for têxtil; pode ficar «a combinar»)</small><textarea data-campo="tamanhos" placeholder="Ex.: 4 M, 6 L, 2 XL">${esc(estado.tamanhos)}</textarea></label>
     <label class="campo">Para quando? <small>(opcional)</small><input data-campo="quando" value="${esc(estado.quando)}" placeholder="Ex.: até 15 de dezembro"></label>
   </div>`}
   <div class="orc-botoes">${tel ? zap + mail : zap + mail}<button class="botao botao--ghost botao--bloco" type="button" data-copiar>${IC.ligacao} Copiar ligação do orçamento</button></div>
-  <p class="orc-nota">A mensagem leva só o texto: anexe o logótipo na conversa. Preço indicativo; o final chega por escrito com a maquete. Peças com o seu logótipo não têm livre resolução depois de aprovada a maquete.</p>
+  <p class="orc-nota">A mensagem leva só o texto: anexe o logótipo na conversa. ${det.sob === 'todos' ? 'O preço' : 'Preço indicativo; o final'} chega por escrito com a maquete. Peças com o seu logótipo não têm livre resolução depois de aprovada a maquete.</p>
   ${partilhado ? '' : '<p class="orc-nota">O orçamento fica só neste aparelho. <button type="button" class="ligacao" data-esvaziar style="border:0;background:none;padding:0;font:inherit">Esvaziar</button></p>'}`;
 }
 

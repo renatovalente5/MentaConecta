@@ -9,7 +9,7 @@ import { sprite } from '../assets/js/desenhos.js';
 import { desde, euros } from '../assets/js/preco.js';
 import { VERSAO as VERSAO_LEGAL, livroReclamacoes, notaChamada } from '../legal-comum/index.mjs';
 import { conferir } from './guarda.mjs';
-import { ordemDe, fotosDoSite } from './regras.mjs';
+import { ordemDe, fotosDoSite, eSobConsulta, semOsPrecos } from './regras.mjs';
 import { assinatura } from './assinatura-r-digital.mjs';
 
 export const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -84,7 +84,9 @@ function fotosDoArtigo(p) {
     return false;
   }).map(({ foto, cor }) => { const d = detalheDaFoto(foto, p.slug); return d && { ...d, cor }; }).filter(Boolean);
 }
+/* Um artigo sob consulta entra sem os preços que tenha no ficheiro: não chegam à página nem ao catálogo. */
 export const produtos = conferencia.site.artigos
+  .map((p) => (eSobConsulta(p) ? semOsPrecos(p) : p))
   .map((p) => ({ ...p, ordem: ordemDe(p), coresDet: p.cores.map((k) => ({ chave: k, ...CORES[k] })), fotosDet: fotosDoArtigo(p) }));
 /* A <img> de uma fotografia: as versões em srcset, a mais próxima de 960 px no src. `tamanhos` é o
    atributo sizes; `primeira` carrega já (a principal da ficha), as outras quando se aproximam. */
@@ -129,7 +131,8 @@ export const produtosDe = (slug) => produtos.filter((p) => p.familia === slug);
    criada no painel ainda não tem a dela, e partilha a do site até alguém correr o imagens.mjs. */
 export const ogDaFamilia = (slug) => (existsSync(join(RAIZ, `assets/og/${slug}.png`)) ? `og/${slug}.png` : 'og/menta.png');
 export const familia = (slug) => familias.find((f) => f.slug === slug);
-export const desdeFamilia = (slug) => Math.min(...produtosDe(slug).map(desde));
+/* O melhor preço da família, ou null se todos os artigos dela são sob consulta. */
+export const desdeFamilia = (slug) => { const l = produtosDe(slug).map(desde).filter((d) => d != null); return l.length ? Math.min(...l) : null; };
 
 /* ——— Títulos ———
    As palavras vêm partidas do gerador (cada uma num <span> com o seu índice), e o
@@ -256,7 +259,7 @@ function painelProdutos() {
   <p class="painel-produtos__titulo etiqueta">Produtos</p>
   <ul class="painel-produtos__grelha">
     ${familias.map((f, i) => `<li style="--i:${i}"><a class="tile-familia" href="${u(`produtos/${f.slug}/`)}" style="--cor:${f.coresCapa[0]}">
-      ${iconeFamilia(f.icone)}<span><b>${esc(f.nome)}</b><small>desde ${euros(desdeFamilia(f.slug))}/un.</small></span></a></li>`).join('')}
+      ${iconeFamilia(f.icone)}<span><b>${esc(f.nome)}</b><small>${desdeFamilia(f.slug) == null ? 'preço sob consulta' : `desde ${euros(desdeFamilia(f.slug))}/un.`}</small></span></a></li>`).join('')}
   </ul>
   <div class="painel-produtos__pe">
     <a class="ligacao" href="${u('produtos/')}">Ver todos os produtos</a>
