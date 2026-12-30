@@ -50,13 +50,24 @@
    "opcoes": [
     {
      "nome": "Gravação a laser",
-     "tecnica": "gravacao",
-     "acrescimo": 0
+     "tecnica": "gravacao"
     },
     {
-     "nome": "Impressão UV a cores",
-     "tecnica": "cor",
-     "acrescimo": 0.4
+     "nome": "Impressão colorida",
+     "quantidades": [
+      {
+       "q": 100,
+       "preco": 68
+      },
+      {
+       "q": 200,
+       "preco": 109
+      },
+      {
+       "q": 400,
+       "preco": 208
+      }
+     ]
     }
    ]
   }
