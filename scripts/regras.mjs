@@ -530,35 +530,38 @@ export function problemasDoArtigo(a, ctx = {}) {
   }
 
   // --- as quantidades e os preços (o preço de cada linha é o total, sem IVA) ---
-  const qs = a.quantidades;
-  if (!Array.isArray(qs) || qs.length < LIMITES.escaloes[0]) esconde('quantidades', 'quantidades', `Falta a tabela das quantidades e dos preços. ${FICA} ter pelo menos uma linha.`);
-  else {
-    if (qs.length > LIMITES.escaloes[1]) avisa('quantidades:muitas', 'quantidades', `A tabela das quantidades tem ${qs.length} linhas; o máximo é ${LIMITES.escaloes[1]}.`);
+  /* A tabela do artigo e a de cada opção que tenha a sua (`da`: « de «Impressão UV»»; vazio, a do artigo). */
+  const aTabela = (qs, onde, da = '') => {
+    if (!Array.isArray(qs) || qs.length < LIMITES.escaloes[0]) { esconde(onde, onde, `Falta a tabela das quantidades e dos preços${da}. ${FICA} ter pelo menos uma linha.`); return; }
+    if (qs.length > LIMITES.escaloes[1]) avisa(`${onde}:muitas`, onde, `A tabela das quantidades${da} tem ${qs.length} linhas; o máximo é ${LIMITES.escaloes[1]}.`);
     let qAntes = 0;
     let antes = null;
     qs.forEach((l, i) => {
-      const onde = `Na linha ${i + 1} das quantidades`;
-      if (!eObjecto(l)) { esconde(`quantidades.${i}`, `quantidades.${i}`, `A linha ${i + 1} das quantidades não está como deve ser. ${FICA} ser escrita outra vez.`); return; }
+      const c = `${onde}.${i}`;
+      const naLinha = `Na linha ${i + 1} das quantidades${da}`;
+      if (!eObjecto(l)) { esconde(c, c, `A linha ${i + 1} das quantidades${da} não está como deve ser. ${FICA} ser escrita outra vez.`); return; }
       const qBoa = inteiroEntre(l.q, LIMITES.q) && l.q > qAntes;
-      if (!qBoa) esconde(`quantidades.${i}.q`, `quantidades.${i}.q`, `${onde}, a quantidade tem de ser um número inteiro${i ? ', maior do que o da linha de cima' : ''} (ex.: ${i ? 25 : 10}). ${FICA} ser corrigida.`);
+      if (!qBoa) esconde(`${c}.q`, `${c}.q`, `${naLinha}, a quantidade tem de ser um número inteiro${i ? ', maior do que o da linha de cima' : ''} (ex.: ${i ? 25 : 10}). ${FICA} ser corrigida.`);
       else qAntes = l.q;
       const p = l.preco;
       const precoBom = numero(p) && p >= LIMITES.preco[0] && p <= LIMITES.preco[1] && duasCasas(p);
-      if (!precoBom) esconde(`quantidades.${i}.preco`, `quantidades.${i}.preco`, `${onde}, o preço é o total dessa quantidade, sem IVA: só o número, sem € (ex.: 152 ou 152,50). ${FICA} ser corrigido.`);
+      if (!precoBom) esconde(`${c}.preco`, `${c}.preco`, `${naLinha}, o preço é o total dessa quantidade, sem IVA: só o número, sem € (ex.: 152 ou 152,50). ${FICA} ser corrigido.`);
       if (!qBoa || !precoBom) return;
       const un = Math.round(p * 100 / l.q);
-      if (antes && un > antes.un) esconde(`quantidades.${i}:sobe`, `quantidades.${i}.preco`, `Com ${l.q} unidades, o preço por unidade (${eurosDe(un)}) fica mais alto do que com ${antes.q} (${eurosDe(antes.un)}): com mais quantidade, não pode subir. ${FICA} ser corrigido.`);
+      if (antes && un > antes.un) esconde(`${c}:sobe`, `${c}.preco`, `Com ${l.q} unidades, o preço por unidade${da} (${eurosDe(un)}) fica mais alto do que com ${antes.q} (${eurosDe(antes.un)}): com mais quantidade, não pode subir. ${FICA} ser corrigido.`);
       antes = { q: l.q, un };
     });
-  }
+  };
+  aTabela(a.quantidades, 'quantidades');
 
-  // --- as opções (de cada grupo, a primeira vem incluída no preço) ---------
+  // --- as opções (de cada grupo, a primeira vem incluída no preço; as outras somam, multiplicam ou têm a tabela delas) ---
   const ops = a.opcoes;
   if (!ausente(ops)) {
     if (!Array.isArray(ops)) esconde('opcoes', 'opcoes', `As opções não estão gravadas como uma lista. ${FICA} serem escritas outra vez.`);
     else {
       if (ops.length > LIMITES.grupos[1]) avisa('opcoes:muitas', 'opcoes', `O artigo tem ${ops.length} grupos de opções; o máximo é ${LIMITES.grupos[1]}.`);
       const nomesG = new Set();
+      const comTabelas = new Set();   /* os grupos em que alguma opção tem a tabela dela */
       ops.forEach((g, i) => {
         if (!eObjecto(g) || !Array.isArray(g.opcoes)) { esconde(`opcoes.${i}`, `opcoes.${i}`, `O grupo de opções ${i + 1} não está como deve ser. ${FICA} ser escrito outra vez.`); return; }
         const nomeG = temTexto(g.grupo) ? g.grupo.trim() : '';
@@ -592,10 +595,19 @@ export function problemasDoArtigo(a, ctx = {}) {
           const comAcrescimo = acBom && numero(ac) && ac > 0;
           const comFator = faBom && numero(fa) && fa !== 1;
           if (comAcrescimo && comFator) esconde(`${c}:acrescimo-e-fator`, c, `${rotulo}, «${nomeO}» tem acréscimo e fator ao mesmo tempo, e o site só mostra um deles. Deixe só um. ${FICA} ser corrigido.`);
+          /* A tabela dela (`quantidades`): os preços já com esta opção, em vez da do artigo. */
+          const comTabela = !ausente(o.quantidades);
+          if (comTabela) {
+            aTabela(o.quantidades, `${c}.quantidades`, ` de «${nomeO}»`);
+            if (comAcrescimo || comFator) esconde(`${c}:tabela-e-acrescimo`, c, `${rotulo}, «${nomeO}» tem uma tabela de preços e ainda um acréscimo. Deixe só um. ${FICA} ser corrigido.`);
+            comTabelas.add(i);
+          }
           if (!ausente(o.tecnica) && !TECNICAS.includes(o.tecnica)) esconde(`${c}.tecnica`, `${c}.tecnica`, `${rotulo}, a técnica de «${nomeO}» não é nenhuma das da lista (impressão a cores, gravação a laser, bordado). ${FICA} escolher uma.`);
           if (j === 0 && (comAcrescimo || comFator)) avisa(`${c}:incluida`, c, `${rotulo}, a primeira opção («${nomeO}») é a que vem incluída no preço: não pode ter acréscimo. Ponha primeiro a opção sem acréscimo.`);
+          if (j === 0 && comTabela) avisa(`${c}:incluida`, c, `${rotulo}, a primeira opção («${nomeO}») usa a tabela do artigo: não pode ter outra. Ponha primeiro a opção sem tabela.`);
         });
       });
+      if (comTabelas.size > 1) { const [, i] = comTabelas; esconde('opcoes:tabelas', `opcoes.${i}`, `Só um grupo de opções pode ter tabelas de preços, e há ${comTabelas.size}: o site não sabia qual usar. ${FICA} ficar só um.`); }
     }
   }
 

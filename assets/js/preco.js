@@ -7,6 +7,7 @@
 // escalão (`{ q, preco }`). Ordem das contas:
 //   unitário do escalão (arredondado ao cêntimo)
 //   → opções: `acrescimo` em euros por unidade, `fator` multiplica
+//     (uma opção pode ter a sua tabela, `quantidades`: vale em vez da do artigo, sem somar nada)
 //   → unitário arredondado → total = unitário × q → IVA da linha, arredondado uma vez.
 // Uma quantidade fora dos escalões usa o escalão mais alto que não a ultrapassa.
 
@@ -15,25 +16,27 @@ export const euros = (centimos) => EUR.format(centimos / 100);
 export const IVA_NORMAL = 23;
 export const comIva = (centimos, iva = IVA_NORMAL) => Math.round(centimos * (100 + iva) / 100);
 
-export const escaloes = (produto) => produto.quantidades.map((l) => l.q);
-export const minimo = (produto) => produto.quantidades[0].q;
-export const maximo = (produto) => produto.quantidades[produto.quantidades.length - 1].q;
-
-// O escalão que vale para q (o mais alto que não passa de q); null abaixo do mínimo.
-export function escalao(produto, q) {
-  let e = null;
-  for (const l of produto.quantidades) if (l.q <= q) e = l;
-  return e;
-}
-
 // As opções escolhidas: um índice por grupo (0 = a primeira, a que vem incluída).
 export function opcoesEscolhidas(produto, escolhas = []) {
   return (produto.opcoes || []).map((g, i) => g.opcoes[escolhas[i] ?? 0] || g.opcoes[0]);
 }
 
+// A tabela que vale: a da opção escolhida que tenha a sua; senão, a do artigo.
+export const tabela = (produto, escolhas) => opcoesEscolhidas(produto, escolhas).find((o) => o.quantidades?.length)?.quantidades || produto.quantidades;
+export const temTabelas = (grupo) => grupo.opcoes.some((o) => o.quantidades?.length);
+export const minimo = (produto, escolhas) => tabela(produto, escolhas)[0].q;
+export const maximo = (produto, escolhas) => tabela(produto, escolhas).at(-1).q;
+
+// O escalão que vale para q (o mais alto que não passa de q); null abaixo do mínimo.
+export function escalao(produto, q, escolhas) {
+  let e = null;
+  for (const l of tabela(produto, escolhas)) if (l.q <= q) e = l;
+  return e;
+}
+
 // O preço por unidade, sem IVA, em cêntimos; null se q estiver abaixo do mínimo.
 export function unitario(produto, q, escolhas = []) {
-  const e = escalao(produto, q);
+  const e = escalao(produto, q, escolhas);
   if (!e) return null;
   let u = Math.round(e.preco * 100 / e.q);
   for (const o of opcoesEscolhidas(produto, escolhas)) {
@@ -51,8 +54,21 @@ export function total(produto, q, escolhas = []) {
 export const desde = (produto) => unitario(produto, maximo(produto));
 
 // O próximo escalão a partir de q, para o empurrão «Com 50 un. fica a …».
-export function seguinte(produto, q) {
-  return produto.quantidades.find((l) => l.q > q) || null;
+export function seguinte(produto, q, escolhas) {
+  return tabela(produto, escolhas).find((l) => l.q > q) || null;
+}
+
+// Uma linha da tabela da página do produto, com o preço das opções escolhidas (a unidade já vem escapada).
+export function linhaDoEscalao(produto, q, escolhas, unidade, escolhida) {
+  const u = unitario(produto, q, escolhas);
+  return `<label class="escalao"><input type="radio" name="q" value="${q}"${escolhida ? ' checked' : ''}><span class="escalao__q"><b>${q}</b> ${unidade}</span><span class="escalao__un">${euros(u)}/un.</span><span class="escalao__total">${euros(u * q)}</span></label>`;
+}
+// O que uma opção faz ao preço, por baixo do nome dela. Num grupo com tabelas, o melhor preço de cada uma.
+export function maisDaOpcao(produto, gi, k) {
+  const g = produto.opcoes[gi], o = g.opcoes[k];
+  if (temTabelas(g)) { const e = produto.opcoes.map((_, i) => (i === gi ? k : 0)); return `desde ${euros(unitario(produto, maximo(produto, e), e))}/un.`; }
+  if (o.acrescimo) return `+ ${euros(Math.round(o.acrescimo * 100))}/un.`;
+  return o.fator && o.fator !== 1 ? `+ ${Math.round((o.fator - 1) * 100)} %` : 'incluído';
 }
 
 // A técnica que manda no aspecto do logótipo: a da opção escolhida, se a disser.

@@ -2,7 +2,7 @@
 import { pagina, titulo, esc, u, abs, marca, familias, produtos, kits, cores, produtosDe, familia, desdeFamilia, whatsapp, telefoneHtml, porDefinir, ou, ler, legal, logotipo, ogDaFamilia, imagemDaFoto, contar, comPonto, temPacks } from './site.mjs';
 import { icone, iconeFamilia } from './icones.mjs';
 import { instancia, AREAS } from '../assets/js/desenhos.js';
-import { euros, comIva, desde, unitario, total, minimo, GRUPOS_COR, textoSobre } from '../assets/js/preco.js';
+import { euros, comIva, desde, unitario, total, minimo, tabela, linhaDoEscalao, maisDaOpcao, GRUPOS_COR, textoSobre } from '../assets/js/preco.js';
 import { ralHtml, livroReclamacoes } from '../legal-comum/index.mjs';
 import { textoDoHorario, gerarSlug } from './regras.mjs';
 
@@ -376,9 +376,9 @@ export function paginaProduto(p) {
     </fieldset>
 
     <fieldset class="escolha escolha--qtd">
-      <legend><span>Quantidade</span> <small class="escolha__nota">mínimo ${q0} ${esc(unidade)}</small></legend>
+      <legend><span>Quantidade</span> <small class="escolha__nota" data-minimo>mínimo ${q0} ${esc(unidade)}</small></legend>
       <div class="escaloes" data-escaloes>
-        ${p.quantidades.map((l, k) => { const un = unitario(p, l.q); return `<label class="escalao"><input type="radio" name="q" value="${l.q}"${k === 0 ? ' checked' : ''}><span class="escalao__q"><b>${l.q}</b> ${esc(unidade)}</span><span class="escalao__un">${euros(un)}/un.</span><span class="escalao__total">${euros(un * l.q)}</span></label>`; }).join('')}
+        ${tabela(p).map((l, k) => linhaDoEscalao(p, l.q, [], esc(unidade), k === 0)).join('')}
         <span class="escaloes__indicador" aria-hidden="true"></span>
       </div>
       <div class="outra-qtd">
@@ -394,7 +394,7 @@ export function paginaProduto(p) {
 
     ${(p.opcoes || []).map((g, gi) => `<fieldset class="escolha escolha--opcoes">
       <legend><span>${esc(g.grupo)}</span></legend>
-      <div class="opcoes">${g.opcoes.map((o, k) => `<label class="opcao"><input type="radio" name="op${gi}" value="${k}"${k === 0 ? ' checked' : ''} data-tecnica="${o.tecnica || ''}"><span class="opcao__nome">${esc(o.nome)}</span><span class="opcao__mais">${o.acrescimo ? `+ ${euros(Math.round(o.acrescimo * 100))}/un.` : o.fator && o.fator !== 1 ? `+ ${Math.round((o.fator - 1) * 100)} %` : 'incluído'}</span></label>`).join('')}</div>
+      <div class="opcoes">${g.opcoes.map((o, k) => `<label class="opcao"><input type="radio" name="op${gi}" value="${k}"${k === 0 ? ' checked' : ''} data-tecnica="${o.tecnica || ''}"><span class="opcao__nome">${esc(o.nome)}</span><span class="opcao__mais">${maisDaOpcao(p, gi, k)}</span></label>`).join('')}</div>
     </fieldset>`).join('')}
 
     <div class="ficha-preco" data-ficha style="--cor:${c.hex};--texto-cor:${textoSobre(c.hex)}">
@@ -407,7 +407,7 @@ export function paginaProduto(p) {
         </div>
         <p class="so-leitor" data-preco-leitor aria-live="polite" aria-atomic="true"></p>
         <p class="ficha-preco__un" data-preco-un>${euros(unitario(p, q0))}${maisIva} por unidade${IVA ? ` · ${euros(comI(unitario(p, q0)))} com IVA` : ''}</p>
-        <ul class="ficha-preco__inclui"><li>${icone('visto')}${esc((p.opcoes?.[0]?.opcoes?.[0]?.nome) || 'Personalização')} incluída</li><li>${icone('visto')}Maquete grátis</li><li>${icone('visto')}${esc(marca.portes.split(';')[0])}</li></ul>
+        <ul class="ficha-preco__inclui"><li>${icone('visto')}<span data-incluida>${esc((p.opcoes?.[0]?.opcoes?.[0]?.nome) || 'Personalização')} incluída</span></li><li>${icone('visto')}Maquete grátis</li><li>${icone('visto')}${esc(marca.portes.split(';')[0])}</li></ul>
       </div>
     </div>
 
@@ -441,8 +441,10 @@ ${combina.length ? `<section class="seccao seccao--combina" aria-labelledby="com
 <script type="application/json" id="dados-produto">${JSON.stringify({ iva: IVA, slug: p.slug, familia: p.familia, nome: p.nome, titulo: p.titulo, tipo: p.tipo, desenho: p.desenho, alvo: p.corAlvo || '', unidade, tecnica: areaTec, quantidades: p.quantidades, opcoes: p.opcoes || [], cores: p.coresDet, ordem: ps.map((x) => ({ slug: x.slug, nome: x.nome })) }).replace(/</g, '\\u003c')}</script>`;
   const ld = [m.ld];
   if (!marca.demo) {
-    const precos = p.quantidades.map((l) => comI(unitario(p, l.q)) / 100);
-    ld.push({ '@context': 'https://schema.org', '@type': 'Product', name: p.titulo, description: p.descricao, brand: { '@type': 'Brand', name: marca.nome }, image: p.fotosDet.length ? p.fotosDet.map((fd) => abs([...fd.ficheiros].sort((a, b) => b.w - a.w)[0].para)) : abs(`assets/${ogDaFamilia(p.familia)}`), url: abs(`produtos/${f.slug}/${p.slug}/`), offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: Math.min(...precos).toFixed(2), highPrice: Math.max(...precos).toFixed(2), offerCount: p.quantidades.length } });
+    /* (com as tabelas das opções que têm a sua) */
+    const escolhas = [[], ...(p.opcoes || []).flatMap((g, gi) => g.opcoes.flatMap((o, k) => (o.quantidades?.length ? [p.opcoes.map((_, x) => (x === gi ? k : 0))] : [])))];
+    const precos = escolhas.flatMap((e) => tabela(p, e).map((l) => comI(unitario(p, l.q, e)) / 100));
+    ld.push({ '@context': 'https://schema.org', '@type': 'Product', name: p.titulo, description: p.descricao, brand: { '@type': 'Brand', name: marca.nome }, image: p.fotosDet.length ? p.fotosDet.map((fd) => abs([...fd.ficheiros].sort((a, b) => b.w - a.w)[0].para)) : abs(`assets/${ogDaFamilia(p.familia)}`), url: abs(`produtos/${f.slug}/${p.slug}/`), offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: Math.min(...precos).toFixed(2), highPrice: Math.max(...precos).toFixed(2), offerCount: precos.length } });
   }
   return pagina({ caminho: `produtos/${f.slug}/${p.slug}/`, titulo: `${p.titulo} personalizad${f.artigo === 'o' ? 'o' : 'a'}`, descricao: `${comPonto(p.descricao)} Desde ${euros(desde(p))}${maisIva} por unidade, com ${(p.opcoes?.[0]?.opcoes?.[0]?.nome || 'personalização').toLowerCase()} e maquete grátis.`, corpo, classe: 'p-produto', jsonld: ld, desenhos: [p.desenho, ...combina.map((x) => x.desenho)], scripts: ['produto.js'], og: ogDaFamilia(f.slug) });
 }

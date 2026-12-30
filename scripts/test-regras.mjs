@@ -29,7 +29,7 @@ import * as R from './regras.mjs';
 import { lerDados, conferir } from './guarda.mjs';
 import { NOMES_ICONES_FAMILIA, iconeFamilia } from './icones.mjs';
 import { NOMES_DESENHOS, AREAS } from '../assets/js/desenhos.js';
-import { GRUPOS_COR } from '../assets/js/preco.js';
+import * as P from '../assets/js/preco.js';
 import { verificarIdentificacao } from '../legal-comum/src/guardas.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -175,9 +175,9 @@ prova('as áreas dos desenhos: uma para cada desenho, e a técnica de cada uma �
   assert.deepEqual(Object.entries(AREAS).filter(([, a]) => !R.TECNICAS.includes(a.tecnica)).map(([n]) => n), []);
   assert.deepEqual([...R.TECNICAS], ['cor', 'gravacao', 'bordado']);
 });
-prova('CHAVES_GRUPOS_COR e NOMES_GRUPOS_COR = GRUPOS_COR de assets/js/preco.js', () => {
-  assert.deepEqual([...R.CHAVES_GRUPOS_COR], GRUPOS_COR.map((g) => g.chave));
-  assert.deepEqual({ ...R.NOMES_GRUPOS_COR }, Object.fromEntries(GRUPOS_COR.map((g) => [g.chave, g.nome])));
+prova('CHAVES_GRUPOS_COR e NOMES_GRUPOS_COR = P.GRUPOS_COR de assets/js/preco.js', () => {
+  assert.deepEqual([...R.CHAVES_GRUPOS_COR], P.GRUPOS_COR.map((g) => g.chave));
+  assert.deepEqual({ ...R.NOMES_GRUPOS_COR }, Object.fromEntries(P.GRUPOS_COR.map((g) => [g.chave, g.nome])));
 });
 prova('ICONES_FAMILIA = os ícones das famílias de scripts/icones.mjs, e cada um desenha-se', () => {
   assert.deepEqual([...R.ICONES_FAMILIA], [...NOMES_ICONES_FAMILIA]);
@@ -393,6 +393,35 @@ prova('o fator: de 1 a 5 (1,2 = mais 20 %), duas casas', () => {
 prova('acréscimo e fator ao mesmo tempo: esconde (o site só mostra um)', () => {
   igual(doArtigo((a) => { a.opcoes[0].opcoes[1] = { nome: 'Grande', acrescimo: 1, fator: 1.2 }; }), [N('opcoes.0.opcoes.1:acrescimo-e-fator')]);
   igual(doArtigo((a) => { a.opcoes[0].opcoes[1] = { nome: 'Grande', acrescimo: 1, fator: 1 }; }), []);
+});
+prova('uma opção com a tabela dela: confere-se como a do artigo, e sem somar mais nada', () => {
+  const UV = 'opcoes.0.opcoes.1';
+  const com = (t, resto = {}) => (a) => { a.opcoes[0].opcoes[1] = { nome: 'Costas', quantidades: t, ...resto }; };
+  igual(doArtigo(com([{ q: 20, preco: 200 }, { q: 50, preco: 400 }])), []);
+  igual(doArtigo(com([{ q: 20, preco: 200 }], { acrescimo: 0, tecnica: 'cor' })), []);
+  igual(doArtigo(com([])), [N(`${UV}.quantidades`)]);
+  igual(doArtigo(com('20')), [N(`${UV}.quantidades`)]);
+  igual(doArtigo(com([{ q: 20, preco: 200 }, { q: 10, preco: 90 }])), [N(`${UV}.quantidades.1.q`)]);
+  igual(doArtigo(com([{ q: 20 }])), [N(`${UV}.quantidades.0.preco`)]);
+  igual(doArtigo(com([{ q: 10, preco: 60 }, { q: 25, preco: 160 }])), [N(`${UV}.quantidades.1:sobe`)]);
+  igual(doArtigo(com([{ q: 20, preco: 200 }], { acrescimo: 1 })), [N(`${UV}:tabela-e-acrescimo`)]);
+  igual(doArtigo(com([{ q: 20, preco: 200 }], { fator: 1.2 })), [N(`${UV}:tabela-e-acrescimo`)]);
+  assert.match(doArtigo(com([])).find((p) => p.classe === 'neutraliza').mensagem, /preços de «Costas»/);
+});
+prova('a primeira opção usa a tabela do artigo, e só um grupo tem tabelas', () => {
+  const t = () => [{ q: 10, preco: 80 }];
+  igual(doArtigo((a) => { a.opcoes[0].opcoes[0].quantidades = t(); }), [A('opcoes.0.opcoes.0:incluida')]);
+  igual(doArtigo((a) => { a.opcoes[0].opcoes[1] = { nome: 'Costas', quantidades: t() }; a.opcoes.push({ grupo: 'Prazo', opcoes: [{ nome: 'Normal' }, { nome: 'Expresso', fator: 1.3 }] }); }), []);
+  igual(doArtigo((a) => { a.opcoes[0].opcoes[1] = { nome: 'Costas', quantidades: t() }; a.opcoes.push({ grupo: 'Prazo', opcoes: [{ nome: 'Normal' }, { nome: 'Expresso', quantidades: t() }] }); }), [N('opcoes:tabelas')]);
+});
+prova('as contas: a opção escolhida com tabela manda no mínimo, nas quantidades e no preço; as outras somam por cima', () => {
+  const p = { quantidades: [{ q: 50, preco: 89 }, { q: 100, preco: 94 }], opcoes: [
+    { grupo: 'Personalização', opcoes: [{ nome: 'Laser', acrescimo: 0 }, { nome: 'UV', quantidades: [{ q: 100, preco: 150 }, { q: 300, preco: 330 }] }] },
+    { grupo: 'Embalagem', opcoes: [{ nome: 'A granel' }, { nome: 'Uma a uma', acrescimo: 0.1 }] }] };
+  assert.deepEqual([P.minimo(p), P.maximo(p), P.unitario(p, 100), P.total(p, 100), P.desde(p)], [50, 100, 94, 9400, 94]);
+  assert.deepEqual([P.minimo(p, [1]), P.maximo(p, [1]), P.unitario(p, 50, [1]), P.unitario(p, 100, [1]), P.total(p, 300, [1]), P.unitario(p, 300, [1, 1])], [100, 300, null, 150, 33000, 120]);
+  assert.deepEqual([P.escalao(p, 250, [1]).q, P.seguinte(p, 100, [1]).q, P.seguinte(p, 300, [1])], [100, 300, null]);
+  assert.deepEqual([P.maisDaOpcao(p, 0, 0), P.maisDaOpcao(p, 0, 1), P.maisDaOpcao(p, 1, 0), P.maisDaOpcao(p, 1, 1)].map((x) => x.replace(/\s/g, ' ')), ['desde 0,94 €/un.', 'desde 1,10 €/un.', 'incluído', '+ 0,10 €/un.']);
 });
 prova('a técnica de uma opção é uma da lista', () => {
   igual(doArtigo((a) => { a.opcoes[0].opcoes[1].tecnica = 'laser'; }), [N('opcoes.0.opcoes.1.tecnica')]);

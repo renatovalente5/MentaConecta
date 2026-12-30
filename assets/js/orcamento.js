@@ -76,7 +76,7 @@ export function detalhar(estado, cat) {
       const c = p.cores.find((x) => x.chave === it.cor) || p.cores[0];
       const ops = opcoesEscolhidas(p, it.escolhas).filter((o, i) => p.opcoes[i].opcoes.length > 1).map((o) => o.nome);
       const t = total(p, it.q, it.escolhas);
-      linhas.push({ it, p, c, nome: p.titulo, detalhe: [c.nome, ...ops].join(' · '), total: t, comIva: t == null ? null : comIva(t, iva), min: minimo(p), max: maximo(p), q: it.q, rotuloQ: p.unidade, tecnica: tecnica(p, it.escolhas, p.tecnica) });
+      linhas.push({ it, p, c, nome: p.titulo, detalhe: [c.nome, ...ops].join(' · '), total: t, comIva: t == null ? null : comIva(t, iva), min: minimo(p, it.escolhas), max: maximo(p, it.escolhas), q: it.q, rotuloQ: p.unidade, tecnica: tecnica(p, it.escolhas, p.tecnica) });
     }
   }
   const soma = linhas.reduce((s, l) => s + (l.total || 0), 0);
