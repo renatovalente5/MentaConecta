@@ -1,0 +1,61 @@
+{
+ "slug": "caneta-waler",
+ "familia": "canetas",
+ "nome": "WALER",
+ "titulo": "Caneta WALER",
+ "tipo": "Caneta",
+ "desenho": "caneta-touch",
+ "fotos": [
+  "media/fotos/caneta-waler-1d8ca572.jpg",
+  "media/fotos/caneta-waler-0efffc32.jpg",
+  "media/fotos/caneta-waler-62733c69.jpg",
+  "media/fotos/caneta-waler-9ecf39d5.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneta-waler-1d8ca572.jpg": "branco",
+  "media/fotos/caneta-waler-62733c69.jpg": "verde",
+  "media/fotos/caneta-waler-9ecf39d5.jpg": "natural"
+ },
+ "tinta": "azul",
+ "frase": "Caneta em alumínio em cor sólida mate com detalhes cobre. Inclui carga jumbo de tinta azul.",
+ "descricao": "Caneta em alumínio em cor sólida mate com detalhes cobre. Inclui carga jumbo de tinta azul, oferecendo escrita fluida e maior duração.",
+ "cores": [
+  "verde",
+  "branco",
+  "natural"
+ ],
+ "quantidades": [
+  {
+   "q": 100,
+   "preco": 89.5
+  },
+  {
+   "q": 200,
+   "preco": 135
+  },
+  {
+   "q": 400,
+   "preco": 188
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão UV a cores",
+     "tecnica": "cor",
+     "acrescimo": 0.4
+    }
+   ]
+  }
+ ],
+ "especificacoes": {},
+ "publicado": false,
+ "ordem": 4
+}
