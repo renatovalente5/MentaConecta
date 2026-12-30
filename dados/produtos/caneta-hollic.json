@@ -1,0 +1,61 @@
+{
+ "slug": "caneta-hollic",
+ "familia": "canetas",
+ "nome": "Hollic",
+ "titulo": "Caneta Hollic",
+ "tipo": "Caneta",
+ "desenho": "caneta-touch",
+ "fotos": [
+  "media/fotos/caneta-hollic-582b7f15.jpg",
+  "media/fotos/caneta-hollic-efb09fed.jpg",
+  "media/fotos/caneta-hollic-0f8ef92a.jpg",
+  "media/fotos/caneta-hollic-80bd0000.jpg",
+  "media/fotos/caneta-hollic-65ddfef4.jpg",
+  "media/fotos/caneta-hollic-6b296f02.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneta-hollic-efb09fed.jpg": "verde",
+  "media/fotos/caneta-hollic-0f8ef92a.jpg": "branco",
+  "media/fotos/caneta-hollic-80bd0000.jpg": "preto",
+  "media/fotos/caneta-hollic-65ddfef4.jpg": "amarelo",
+  "media/fotos/caneta-hollic-6b296f02.jpg": "azul-royal"
+ },
+ "tinta": "azul",
+ "frase": "Esferográfica de plástico, pega antideslizante. Escrita azul, sistema push. Esferográfica com corpo colorido.",
+ "descricao": "Esferográfica de plástico, pega antideslizante. Escrita azul, sistema push. Esferográfica com corpo colorido, e detalhes pretos.",
+ "cores": [
+  "preto",
+  "azul-royal",
+  "branco",
+  "verde",
+  "amarelo"
+ ],
+ "quantidades": [
+  {
+   "q": 100,
+   "preco": 82
+  },
+  {
+   "q": 200,
+   "preco": 115
+  },
+  {
+   "q": 400,
+   "preco": 123
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Impressão colorida",
+     "tecnica": "cor"
+    }
+   ]
+  }
+ ],
+ "especificacoes": {},
+ "publicado": false,
+ "ordem": 1
+}
