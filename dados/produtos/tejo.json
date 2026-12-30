@@ -5,8 +5,8 @@
  "tipo": "Caneta",
  "desenho": "caneta-touch",
  "fotos": [
-  "media/fotos/tejo-ca1af90c.jpg",
   "media/fotos/tejo-35159bb2.jpg",
+  "media/fotos/tejo-ca1af90c.jpg",
   "media/fotos/tejo-6bb2b2b2.jpg",
   "media/fotos/tejo-2ab2103e.jpg"
  ],
@@ -55,7 +55,7 @@
     {
      "nome": "Impressão UV a cores",
      "tecnica": "cor",
-     "acrescimo": 27
+     "acrescimo": 0.4
     }
    ]
   }
