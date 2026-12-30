@@ -423,6 +423,19 @@ prova('as contas: a opção escolhida com tabela manda no mínimo, nas quantidad
   assert.deepEqual([P.escalao(p, 250, [1]).q, P.seguinte(p, 100, [1]).q, P.seguinte(p, 300, [1])], [100, 300, null]);
   assert.deepEqual([P.maisDaOpcao(p, 0, 0), P.maisDaOpcao(p, 0, 1), P.maisDaOpcao(p, 1, 0), P.maisDaOpcao(p, 1, 1)].map((x) => x.replace(/\s/g, ' ')), ['desde 0,94 €/un.', 'desde 1,10 €/un.', 'incluído', '+ 0,10 €/un.']);
 });
+prova('as contas: o total é o que a loja escreveu na tabela, e só o preço por unidade se arredonda', () => {
+  const p = { quantidades: [{ q: 200, preco: 135 }, { q: 400, preco: 198 }], opcoes: [{ grupo: 'P', opcoes: [{ nome: 'Laser' }, { nome: 'UV', acrescimo: 0.4 }, { nome: 'Grande', fator: 1.3 }] }] };
+  assert.deepEqual([P.total(p, 200), P.unitario(p, 200), P.total(p, 400), P.unitario(p, 400), P.total(p, 500)], [13500, 68, 19800, 50, 24750]);
+  assert.deepEqual([P.total(p, 400, [1]), P.unitario(p, 400, [1]), P.total(p, 400, [2]), P.unitario(p, 400, [2])], [35800, 90, 25740, 64]);
+  assert.match(P.linhaDoEscalao(p, 400, [], 'un.', true).replace(/\s/g, ' '), /0,50 €\/un\..*198,00 €/);
+  /* Nas tabelas de hoje: cada linha, tal e qual. */
+  const deHoje = Object.values(lerDados(RAIZ).dados.artigos).map((a) => (typeof a === 'string' ? JSON.parse(a) : a));
+  assert.ok(deHoje.length > 0);
+  for (const a of deHoje) {
+    for (const l of a.quantidades ?? []) assert.equal(P.total({ ...a, opcoes: [] }, l.q), Math.round(l.preco * 100), `${a.slug} ${l.q}`);
+    for (const o of (a.opcoes ?? []).flatMap((g) => g.opcoes)) for (const l of o.quantidades ?? []) assert.equal(P.total({ quantidades: o.quantidades }, l.q), Math.round(l.preco * 100), `${a.slug} ${o.nome} ${l.q}`);
+  }
+});
 prova('a técnica de uma opção é uma da lista', () => {
   igual(doArtigo((a) => { a.opcoes[0].opcoes[1].tecnica = 'laser'; }), [N('opcoes.0.opcoes.1.tecnica')]);
   for (const t of R.TECNICAS) igual(doArtigo((a) => { a.opcoes[0].opcoes[1].tecnica = t; }), []);
