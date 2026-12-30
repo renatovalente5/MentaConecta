@@ -500,5 +500,26 @@
    "#1B1D24",
    "#209478"
   ]
+ },
+ {
+  "slug": "canecas",
+  "nome": "Canecas",
+  "grupo": "Canecas",
+  "icone": "caneca",
+  "artigo": "a",
+  "desenhos": [
+   "caneca"
+  ],
+  "coresCapa": [
+   "#1E4FB8",
+   "#FFFFFF"
+  ],
+  "frase": "Dê mais visibilidade à sua marca com canecas personalizadas! Vários modelos e opções de personalização",
+  "vantagens": [],
+  "duvidas": [],
+  "h1": {
+   "antes": "Canecas",
+   "destaque": "personalizadas"
+  }
  }
 ]
