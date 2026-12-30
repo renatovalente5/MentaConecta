@@ -1,0 +1,55 @@
+{
+ "slug": "caneta-swan",
+ "familia": "canetas",
+ "nome": "Swan",
+ "titulo": "Caneta Swan",
+ "tipo": "Caneta",
+ "desenho": "caneta-touch",
+ "fotos": [
+  "media/fotos/caneta-swan-fcc5ac54.jpg",
+  "media/fotos/caneta-swan-bdc65123.jpg",
+  "media/fotos/caneta-swan-19222a44.jpg",
+  "media/fotos/caneta-swan-f8df80e3.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneta-swan-bdc65123.jpg": "vermelho",
+  "media/fotos/caneta-swan-19222a44.jpg": "preto",
+  "media/fotos/caneta-swan-f8df80e3.jpg": "azul-royal"
+ },
+ "tinta": "preta",
+ "frase": "Esferográfica de plástico, cisne. Escrita preta, sistema twist.",
+ "descricao": "Esferográfica de plástico, cisne. Escrita preta, sistema twist. Com um \"design\" diferente e moderno, conta com um detalhe colorido por dentro do clip. Ótima para dar o twist necessário à sua marca.",
+ "cores": [
+  "preto",
+  "vermelho",
+  "azul-royal"
+ ],
+ "quantidades": [
+  {
+   "q": 100,
+   "preco": 82
+  },
+  {
+   "q": 200,
+   "preco": 115
+  },
+  {
+   "q": 400,
+   "preco": 123
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Impressão colorida",
+     "tecnica": "cor"
+    }
+   ]
+  }
+ ],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 1
+}
