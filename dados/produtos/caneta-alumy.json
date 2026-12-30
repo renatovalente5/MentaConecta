@@ -1,0 +1,77 @@
+{
+ "slug": "caneta-alumy",
+ "familia": "canetas",
+ "nome": "Alumy",
+ "titulo": "Caneta Alumy",
+ "tipo": "Caneta",
+ "desenho": "caneta-touch",
+ "fotos": [
+  "media/fotos/caneta-alumy-89238a1e.jpg",
+  "media/fotos/caneta-alumy-719975b1.jpg",
+  "media/fotos/caneta-alumy-f64e6ef9.jpg",
+  "media/fotos/caneta-alumy-946344dd.jpg",
+  "media/fotos/caneta-alumy-6985ac01.jpg",
+  "media/fotos/caneta-alumy-0eebc77d.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneta-alumy-719975b1.jpg": "vermelho",
+  "media/fotos/caneta-alumy-f64e6ef9.jpg": "preto",
+  "media/fotos/caneta-alumy-946344dd.jpg": "azul-royal",
+  "media/fotos/caneta-alumy-6985ac01.jpg": "prateado",
+  "media/fotos/caneta-alumy-0eebc77d.jpg": "cinza-chumbo"
+ },
+ "tinta": "azul",
+ "frase": "Esferográfica de alumínio e touch.",
+ "descricao": "Esferográfica de alumínio e touch. Escrita azul e sistema pulsar. Clip e detalhes prateados. Esferográfica com dois anéis. Incluí touch. Um modelo clássico que nunca passa de moda.",
+ "cores": [
+  "castanho",
+  "preto",
+  "vermelho",
+  "azul-royal",
+  "cinza-chumbo",
+  "prateado"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 57.1
+  },
+  {
+   "q": 100,
+   "preco": 63
+  },
+  {
+   "q": 200,
+   "preco": 82
+  },
+  {
+   "q": 500,
+   "preco": 147
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão UV a cores",
+     "tecnica": "cor",
+     "acrescimo": 0.4
+    }
+   ]
+  }
+ ],
+ "especificacoes": {
+  "Material": "Alumínio anodizado",
+  "Tinta": "Preto",
+  "Área de gravação": "40 × 6 mm",
+  "Mínimo": "50 unidades"
+ },
+ "publicado": false,
+ "ordem": 1
+}
