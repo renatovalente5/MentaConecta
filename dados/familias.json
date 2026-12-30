@@ -12,7 +12,7 @@
    "caneta-clique"
   ],
   "coresCapa": [
-   "#D81C5C",
+   "#137A60",
    "#FFEC08",
    "#1B1D24"
   ],
@@ -29,7 +29,7 @@
   "duvidas": [
    {
     "p": "A gravação está incluída no preço?",
-    "r": "Sim. O preço de cada quantidade já inclui a gravação a laser de uma face. Oferecemos os portes em encomendas superiores a 150 €."
+    "r": "Sim. O preço de cada quantidade já inclui a gravação a laser de uma face. Oferecemos os portes em encomendas superiores a 200 €."
    },
    {
     "p": "Que tinta têm as canetas?",
@@ -37,7 +37,7 @@
    },
    {
     "p": "A gravação a laser sai a cores?",
-    "r": "Não: o laser tira a camada de cor e deixa à vista o metal, por isso o logótipo fica num tom claro e não sai com o tempo. Para cores, escolha a impressão UV."
+    "r": "Não: o laser tira a camada de cor e deixa à vista o metal, por isso o logótipo fica num tom claro e não sai com o tempo. Para cores, escolha a impressão colorida"
    }
   ],
   "h1": {
