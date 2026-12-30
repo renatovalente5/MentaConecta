@@ -66,20 +66,16 @@
      "nome": "Impressão colorida",
      "quantidades": [
       {
-       "q": 50,
-       "preco": 100
-      },
-      {
        "q": 100,
-       "preco": 82
+       "preco": 109
       },
       {
        "q": 200,
-       "preco": 130
+       "preco": 157
       },
       {
        "q": 400,
-       "preco": 192
+       "preco": 240
       }
      ]
     }
