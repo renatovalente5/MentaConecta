@@ -6,8 +6,16 @@
  "tipo": "Caneta",
  "desenho": "caneta-touch",
  "fotos": [
-  "media/fotos/caneta-sring-f297e0d7.jpg"
+  "media/fotos/caneta-sring-f297e0d7.jpg",
+  "media/fotos/caneta-sring-f13a0bc1.jpg",
+  "media/fotos/caneta-sring-1a06d7a5.jpg",
+  "media/fotos/caneta-sring-83943dfc.jpg"
  ],
+ "fotosCor": {
+  "media/fotos/caneta-sring-f13a0bc1.jpg": "preto",
+  "media/fotos/caneta-sring-1a06d7a5.jpg": "azul-celeste",
+  "media/fotos/caneta-sring-83943dfc.jpg": "cinza-mescla"
+ },
  "tinta": "preta",
  "frase": "Esferográfica de metal, 7 anéis. Escrita preta, sistema pulsar.",
  "descricao": "Esferográfica de metal, 7 anéis. Escrita preta, sistema pulsar. Clip e detalhes prateados. Um modelo clássico que nunca passa de moda.",
