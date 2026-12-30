@@ -1040,7 +1040,7 @@ prova('mudancasBloqueadas: a marca (o nome, a pré-visualização, o endereço e
   assert.deepEqual(R.mudancasBloqueadas(m, { ...m, formaJuridica: 'lda' }, 'marca'), []);
   assert.deepEqual(R.mudancasBloqueadas(m, m), []);
 });
-prova('mudancasBloqueadas: as famílias (nenhuma sai e o grupo não muda; a ordem muda e entram novas)', () => {
+prova('mudancasBloqueadas: as famílias (nenhuma sai e uma de têxtil não muda de grupo; as outras mudam, a ordem também, e entram novas)', () => {
   const f = familiasBase();
   assert.deepEqual(R.mudancasBloqueadas(f, f.map((x) => ({ ...x, nome: `${x.nome}!`, icone: 'caneca' })), 'familias'), []);
   assert.deepEqual(R.mudancasBloqueadas(f, [f[0]], 'familias'), [{ caminho: 'canetas', motivo: 'saiu' }]);
@@ -1048,8 +1048,10 @@ prova('mudancasBloqueadas: as famílias (nenhuma sai e o grupo não muda; a orde
   const nova = { slug: 'canecas', nome: 'Canecas', grupo: 'Cozinha', icone: 'caneca', desenhos: ['caneca'], coresCapa: ['#FFFFFF', '#1B1D24'], frase: 'x', vantagens: [], h1: { antes: 'Canecas', destaque: 'personalizadas' } };
   assert.deepEqual(R.mudancasBloqueadas(f, [f[0], nova, f[1]], 'familias'), []);
   assert.deepEqual(R.mudancasBloqueadas(f, [...f, { ...nova, cupao: 1 }], 'familias'), [{ caminho: '2.cupao', motivo: 'chave_nova' }]);
+  assert.deepEqual(f.map((x) => x.grupo === R.GRUPO_TEXTIL), [true, false]);
+  for (const grupo of ['Acessórios', 'Um grupo novo', R.GRUPO_TEXTIL]) assert.deepEqual(R.mudancasBloqueadas(f, [{ ...f[1], grupo }, f[0]], 'familias'), []);
   assert.deepEqual(R.mudancasBloqueadas(f, [{ ...f[0], grupo: 'Acessórios' }, f[1]], 'familias'), [{ caminho: '0.grupo', motivo: 'mudou' }]);
-  assert.deepEqual(R.mudancasBloqueadas(f, [f[1], { ...f[0], grupo: 'Acessórios' }], 'familias'), [{ caminho: '1.grupo', motivo: 'mudou' }]);
+  assert.deepEqual(R.mudancasBloqueadas(f, [f[1], { ...f[0], grupo: 'Textil' }], 'familias'), [{ caminho: '1.grupo', motivo: 'mudou' }]);
   assert.deepEqual(R.mudancasBloqueadas(f, [{ ...f[0], novo: 1 }, f[1]], 'familias'), [{ caminho: '0.novo', motivo: 'chave_nova' }]);
   assert.deepEqual(R.mudancasBloqueadas([...f, 'x'], [...f], 'familias'), [{ caminho: 'familias', motivo: 'forma' }]);
   assert.deepEqual(R.mudancasBloqueadas([...f, 'x'], [f[1], 'x', f[0]], 'familias'), []);

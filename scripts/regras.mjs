@@ -1268,9 +1268,9 @@ export function paraOSite(dados = {}, neutro = null) {
  *   'artigo':   as chaves que não são CAMPOS_ARTIGO não mudam; o slug (o endereço) também não, depois
  *               de escrito;
  *   'marca':    BLOQUEADOS_MARCA não mudam, e não aparecem chaves novas que não sejam CAMPOS_MARCA;
- *   'familias': nenhuma família sai (pelo slug) e o grupo de cada uma não muda (é ele que diz se a
- *               família é têxtil); a ordem muda (é a do menu) e entram famílias novas, com qualquer
- *               grupo; as chaves que não são CAMPOS_FAMILIA não mudam (nem aparecem numa nova);
+ *   'familias': nenhuma família sai (pelo slug), e uma de têxtil não muda de grupo (é ele que obriga a
+ *               dizer o tecido dos artigos); as outras mudam, também para um grupo novo; a ordem muda (é a
+ *               do menu) e entram famílias novas; as chaves que não são CAMPOS_FAMILIA não mudam;
  *   'kits':     em cada pack, as chaves que não são CAMPOS_PACK não mudam (os packs entram e saem);
  *   'cores':    em cada cor, as chaves que não são CAMPOS_COR não mudam (as cores entram e saem: uma
  *               cor em uso não sai, mas isso é um problema das regras, problemasDasCores);
@@ -1304,7 +1304,7 @@ export function mudancasBloqueadas(antes, depois, qual = 'marca') {
     d.forEach((f, i) => {
       if (!temSlug(f)) return;
       const f0 = deAntes.get(f.slug);
-      if (f0 && !mesmoValor(f0.grupo, f.grupo)) out.push({ caminho: `${i}.grupo`, motivo: 'mudou' });
+      if (f0?.grupo === GRUPO_TEXTIL && f.grupo !== GRUPO_TEXTIL) out.push({ caminho: `${i}.grupo`, motivo: 'mudou' });
       foraDosCampos(obj(f0), f, CAMPOS_FAMILIA, `${i}.`);
     });
     return out;
