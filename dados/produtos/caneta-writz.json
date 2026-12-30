@@ -1,0 +1,65 @@
+{
+ "slug": "caneta-writz",
+ "familia": "canetas",
+ "nome": "Writz",
+ "titulo": "Caneta Writz",
+ "tipo": "Caneta",
+ "desenho": "caneta-touch",
+ "fotos": [
+  "media/fotos/caneta-writz-a24c6510.jpg",
+  "media/fotos/caneta-writz-aedfdb2e.jpg",
+  "media/fotos/caneta-writz-59627c14.jpg",
+  "media/fotos/caneta-writz-d4a8f6e3.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneta-writz-aedfdb2e.jpg": "azul-royal",
+  "media/fotos/caneta-writz-59627c14.jpg": "branco",
+  "media/fotos/caneta-writz-d4a8f6e3.jpg": "rosa-velho"
+ },
+ "tinta": "azul",
+ "frase": "Uma esferográfica feminina, com cores modernas e atrativas. Os detalhes rosa gold atribuem-lhe destaque e elegância.",
+ "descricao": "Esferográfica em metal, com detalhes rosa gold. Uma esferográfica feminina, com cores modernas e atrativas. Os detalhes rosa gold atribuem-lhe destaque e elegância. Na gravação a laser, o seu design ficará a combinar com os detalhes. Com sistema pulsar. Esta esferográfica é de escrita azul.",
+ "cores": [
+  "rosa-velho",
+  "branco",
+  "azul-royal"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 99.5
+  },
+  {
+   "q": 100,
+   "preco": 110
+  },
+  {
+   "q": 200,
+   "preco": 180
+  },
+  {
+   "q": 400,
+   "preco": 250
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão UV a cores",
+     "tecnica": "cor",
+     "acrescimo": 0.4
+    }
+   ]
+  }
+ ],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 6
+}
