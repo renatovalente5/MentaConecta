@@ -1,0 +1,81 @@
+{
+ "slug": "caneta-aluru",
+ "familia": "canetas",
+ "nome": "Aluru",
+ "titulo": "Caneta Aluru",
+ "tipo": "Caneta",
+ "desenho": "caneta-touch",
+ "fotos": [
+  "media/fotos/caneta-aluru-b248eca8.jpg",
+  "media/fotos/caneta-aluru-9ed70045.jpg",
+  "media/fotos/caneta-aluru-709a867a.jpg",
+  "media/fotos/caneta-aluru-cd47771b.jpg",
+  "media/fotos/caneta-aluru-bde10210.jpg",
+  "media/fotos/caneta-aluru-a44480c2.jpg",
+  "media/fotos/caneta-aluru-91d26e78.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneta-aluru-b248eca8.jpg": "verde",
+  "media/fotos/caneta-aluru-9ed70045.jpg": "preto",
+  "media/fotos/caneta-aluru-709a867a.jpg": "branco",
+  "media/fotos/caneta-aluru-cd47771b.jpg": "vermelho",
+  "media/fotos/caneta-aluru-bde10210.jpg": "turquesa",
+  "media/fotos/caneta-aluru-a44480c2.jpg": "azul-royal",
+  "media/fotos/caneta-aluru-91d26e78.jpg": "grafite"
+ },
+ "tinta": "azul",
+ "frase": "Esferográfica em alumínio e corpo com toque de borracha.",
+ "descricao": "Esferográfica em alumínio e corpo com toque de borracha. Escrita azul e sistema pulsar. Esferográfica com detalhes pretos.",
+ "cores": [
+  "branco",
+  "preto",
+  "grafite",
+  "verde",
+  "azul-royal",
+  "turquesa",
+  "vermelho"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 59.1
+  },
+  {
+   "q": 100,
+   "preco": 65.3
+  },
+  {
+   "q": 200,
+   "preco": 84.1
+  },
+  {
+   "q": 500,
+   "preco": 158
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão UV a cores",
+     "tecnica": "cor",
+     "acrescimo": 0.4
+    }
+   ]
+  }
+ ],
+ "especificacoes": {
+  "Material": "Alumínio anodizado",
+  "Tinta": "Preto",
+  "Área de gravação": "40 × 6 mm",
+  "Mínimo": "50 unidades"
+ },
+ "publicado": true,
+ "ordem": 1
+}
