@@ -1,0 +1,73 @@
+{
+ "slug": "caneta-chromy",
+ "familia": "canetas",
+ "nome": "Chromy",
+ "titulo": "Caneta Chromy",
+ "tipo": "Caneta",
+ "desenho": "caneta-touch",
+ "fotos": [
+  "media/fotos/caneta-chromy-9837b962.jpg",
+  "media/fotos/caneta-chromy-19b72034.jpg",
+  "media/fotos/caneta-chromy-fa9effa4.jpg",
+  "media/fotos/caneta-chromy-d76cde90.jpg",
+  "media/fotos/caneta-chromy-18554baa.jpg",
+  "media/fotos/caneta-chromy-9db278c4.jpg",
+  "media/fotos/caneta-chromy-562bb84a.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneta-chromy-19b72034.jpg": "azul-royal",
+  "media/fotos/caneta-chromy-fa9effa4.jpg": "preto",
+  "media/fotos/caneta-chromy-d76cde90.jpg": "verde-lima",
+  "media/fotos/caneta-chromy-18554baa.jpg": "vermelho",
+  "media/fotos/caneta-chromy-9db278c4.jpg": "vermelho",
+  "media/fotos/caneta-chromy-562bb84a.jpg": "cinza-mescla"
+ },
+ "tinta": "azul",
+ "frase": "Com touch à cor do corpo e clip metálico brilhante com sistema pulsar. Esta esferográfica é de escrita azul.",
+ "descricao": "Esferográfica em alumínio, com acabamento em borracha e touch. Um modelo clássico, com anéis a combinar no corpo e no topo. Com touch à cor do corpo e clip metálico brilhante com sistema pulsar. Esta esferográfica é de escrita azul.",
+ "cores": [
+  "verde-lima",
+  "preto",
+  "vermelho",
+  "cinza-mescla",
+  "azul-royal"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 79
+  },
+  {
+   "q": 100,
+   "preco": 84
+  },
+  {
+   "q": 200,
+   "preco": 135
+  },
+  {
+   "q": 400,
+   "preco": 198
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão UV a cores",
+     "tecnica": "cor",
+     "acrescimo": 0.4
+    }
+   ]
+  }
+ ],
+ "especificacoes": {},
+ "publicado": false,
+ "ordem": 6
+}
