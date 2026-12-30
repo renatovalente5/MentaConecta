@@ -13,6 +13,7 @@
  ],
  "fotosCor": {
   "media/fotos/caneta-waler-1d8ca572.jpg": "branco",
+  "media/fotos/caneta-waler-0efffc32.jpg": "preto",
   "media/fotos/caneta-waler-62733c69.jpg": "verde",
   "media/fotos/caneta-waler-9ecf39d5.jpg": "natural"
  },
@@ -22,7 +23,8 @@
  "cores": [
   "verde",
   "branco",
-  "natural"
+  "natural",
+  "preto"
  ],
  "quantidades": [
   {
