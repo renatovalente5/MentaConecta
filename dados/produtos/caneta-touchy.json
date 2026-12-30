@@ -1,0 +1,61 @@
+{
+ "slug": "caneta-touchy",
+ "familia": "canetas",
+ "nome": "Touchy",
+ "titulo": "Caneta Touchy",
+ "tipo": "Caneta",
+ "desenho": "caneta-touch",
+ "fotos": [
+  "media/fotos/caneta-touchy-7fcae633.jpg",
+  "media/fotos/caneta-touchy-253908ec.jpg"
+ ],
+ "tinta": "azul",
+ "frase": "Perfeita para personalização a laser, já que verá o efeito da gravação ficar a combinar com a cor do touch.",
+ "descricao": "O toque de borracha cria condições favoráveis para se tornar numa esferográfica agradável de usar. Destaque para o touch colorido no topo, que lhe atribuí versatilidade. Perfeita para personalização a laser, já que verá o efeito da gravação ficar a combinar com a cor do touch. Com sistema pulsar. Esta esferográfica é de escrita azul.",
+ "cores": [
+  "preto"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 58.1
+  },
+  {
+   "q": 100,
+   "preco": 64
+  },
+  {
+   "q": 200,
+   "preco": 83
+  },
+  {
+   "q": 500,
+   "preco": 155
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão UV a cores",
+     "tecnica": "cor",
+     "acrescimo": 0.4
+    }
+   ]
+  }
+ ],
+ "especificacoes": {
+  "Material": "Alumínio anodizado",
+  "Tinta": "Preto",
+  "Área de gravação": "40 × 6 mm",
+  "Mínimo": "50 unidades"
+ },
+ "publicado": false,
+ "ordem": 1
+}
