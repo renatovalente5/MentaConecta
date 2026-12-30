@@ -110,6 +110,11 @@ if (dominio) {
     '</IfModule>',
     '<IfModule mod_headers.c>',
     '  Header set Cache-Control "max-age=600"',
+    // As PÁGINAS não: com 10 minutos de cache, quem gravava no painel e abria o site via a página antiga
+    // (a Sophia, 30 dez 2026). `no-cache` pergunta sempre ao servidor, que responde 304 se nada mudou.
+    '  <FilesMatch "\\.html$">',
+    '    Header set Cache-Control "no-cache"',
+    '  </FilesMatch>',
     ...(marca.demo ? ['  Header set X-Robots-Tag "noindex"'] : []),
     '</IfModule>',
     '',
