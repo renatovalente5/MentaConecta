@@ -1,0 +1,77 @@
+{
+ "slug": "caneta-balur",
+ "familia": "canetas",
+ "nome": "Balur",
+ "titulo": "Caneta Balur",
+ "tipo": "Caneta",
+ "desenho": "caneta-touch",
+ "fotos": [
+  "media/fotos/caneta-balur-c0fd2ed9.jpg",
+  "media/fotos/caneta-balur-a2c4a36d.jpg",
+  "media/fotos/caneta-balur-460a0efe.jpg",
+  "media/fotos/caneta-balur-c4ee8e4f.jpg",
+  "media/fotos/caneta-balur-d8b76466.jpg",
+  "media/fotos/caneta-balur-c799073c.jpg",
+  "media/fotos/caneta-balur-c877c00f.jpg",
+  "media/fotos/caneta-balur-fde56474.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneta-balur-a2c4a36d.jpg": "verde",
+  "media/fotos/caneta-balur-460a0efe.jpg": "branco",
+  "media/fotos/caneta-balur-c4ee8e4f.jpg": "preto",
+  "media/fotos/caneta-balur-d8b76466.jpg": "laranja",
+  "media/fotos/caneta-balur-c799073c.jpg": "vermelho",
+  "media/fotos/caneta-balur-c877c00f.jpg": "azul-royal",
+  "media/fotos/caneta-balur-fde56474.jpg": "cinza-mescla"
+ },
+ "tinta": "azul",
+ "frase": "Esta esforográfica de escrita azul tem um design moderno, cruzando o metal reutilizado com toque de borracha.",
+ "descricao": "Esferográfica em alumínio reutilizado. Ao comprar esta esferográfica, está a ajudar a reduzir o lixo que deriva da não reutilização. Esta esforográfica de escrita azul tem um design moderno.",
+ "cores": [
+  "branco",
+  "verde",
+  "azul-royal",
+  "cinza-mescla",
+  "laranja",
+  "preto",
+  "vermelho"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 75
+  },
+  {
+   "q": 100,
+   "preco": 82
+  },
+  {
+   "q": 200,
+   "preco": 130
+  },
+  {
+   "q": 400,
+   "preco": 191
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão UV a cores",
+     "tecnica": "cor",
+     "acrescimo": 0.4
+    }
+   ]
+  }
+ ],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 6
+}
