@@ -1,0 +1,63 @@
+{
+ "slug": "caneta-fabir",
+ "familia": "canetas",
+ "nome": "Fabir",
+ "titulo": "Caneta Fabir",
+ "tipo": "Caneta",
+ "desenho": "caneta-touch",
+ "fotos": [
+  "media/fotos/caneta-fabir-28b14dd0.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneta-fabir-28b14dd0.jpg": "preto"
+ },
+ "tinta": "azul",
+ "frase": "Esferográfica de corpo fino e com toque delicado. Tem touch à cor do corpo e detalhes pretos.",
+ "descricao": "Esferográfica em alumínio com corpo com toque de borracha com touch. Escrita azul, sistema pulsar. Esferográfica de corpo fino e com toque delicado. Tem touch à cor do corpo e detalhes pretos. Personalize e veja o reconhecimento da sua marca a passar de mão em mão.",
+ "cores": [
+  "preto"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 58.1
+  },
+  {
+   "q": 100,
+   "preco": 64
+  },
+  {
+   "q": 200,
+   "preco": 83
+  },
+  {
+   "q": 500,
+   "preco": 152
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão UV a cores",
+     "tecnica": "cor",
+     "acrescimo": 0.4
+    }
+   ]
+  }
+ ],
+ "especificacoes": {
+  "Material": "Alumínio anodizado",
+  "Tinta": "Preto",
+  "Área de gravação": "40 × 6 mm",
+  "Mínimo": "50 unidades"
+ },
+ "publicado": true,
+ "ordem": 1
+}
