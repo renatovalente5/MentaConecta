@@ -1,44 +1,46 @@
 {
  "slug": "tejo",
  "familia": "canetas",
- "nome": "Tejo",
+ "nome": "Tring",
  "tipo": "Caneta",
  "desenho": "caneta-touch",
- "tinta": "azul",
- "frase": "Alumínio com ponteira táctil.",
- "descricao": "Caneta de alumínio anodizado com mecanismo de clique e ponteira táctil para ecrãs. Leve, resistente e com tinta azul de longa duração.",
+ "fotos": [
+  "media/fotos/tejo-ca1af90c.jpg",
+  "media/fotos/tejo-35159bb2.jpg",
+  "media/fotos/tejo-6bb2b2b2.jpg",
+  "media/fotos/tejo-2ab2103e.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/tejo-ca1af90c.jpg": "preto",
+  "media/fotos/tejo-6bb2b2b2.jpg": "bordeaux",
+  "media/fotos/tejo-2ab2103e.jpg": "azul-celeste"
+ },
+ "tinta": "preta",
+ "frase": "Esferográfica de metal com 2 anéis.",
+ "descricao": "Esferográfica de metal, 2 anéis. Escrita preta, sistema pulsar. Clip e detalhes prateados. Um modelo clássico que nunca passa de moda.",
  "cores": [
+  "castanho",
   "preto",
-  "branco",
-  "prateado",
-  "azul-royal",
-  "azul-marinho",
-  "vermelho",
-  "verde",
-  "amarelo",
-  "laranja",
-  "rosa-choque"
+  "bordeaux",
+  "azul-celeste",
+  "prateado"
  ],
  "quantidades": [
   {
-   "q": 25,
-   "preco": 32.5
-  },
-  {
    "q": 50,
-   "preco": 52.5
+   "preco": 55.1
   },
   {
    "q": 100,
-   "preco": 89
+   "preco": 61
   },
   {
-   "q": 250,
-   "preco": 172.5
+   "q": 200,
+   "preco": 81
   },
   {
    "q": 500,
-   "preco": 290
+   "preco": 145
   }
  ],
  "opcoes": [
@@ -47,13 +49,13 @@
    "opcoes": [
     {
      "nome": "Gravação a laser",
-     "acrescimo": 0,
-     "tecnica": "gravacao"
+     "tecnica": "gravacao",
+     "acrescimo": 0
     },
     {
      "nome": "Impressão UV a cores",
-     "acrescimo": 0.25,
-     "tecnica": "cor"
+     "tecnica": "cor",
+     "acrescimo": 27
     }
    ]
   }
@@ -62,8 +64,9 @@
   "Material": "Alumínio anodizado",
   "Tinta": "Azul",
   "Área de gravação": "40 × 6 mm",
-  "Mínimo": "25 unidades"
+  "Mínimo": "50 unidades"
  },
+ "publicado": true,
  "ordem": 1,
- "titulo": "Caneta Tejo"
+ "titulo": "Caneta Tring"
 }
