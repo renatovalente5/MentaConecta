@@ -6,28 +6,26 @@
  "tipo": "Caneta",
  "desenho": "caneta-touch",
  "fotos": [
-  "media/fotos/caneta-writzilver-36ad7a31.jpg",
-  "media/fotos/caneta-writzilver-d712bc3b.jpg",
-  "media/fotos/caneta-writzilver-41b34767.jpg",
-  "media/fotos/caneta-writzilver-02c95b00.jpg",
-  "media/fotos/caneta-writzilver-2e2acede.jpg",
-  "media/fotos/caneta-writzilver-147a4ee2.jpg"
+  "media/fotos/caneta-writzilver-a3271d6c.jpg",
+  "media/fotos/caneta-writzilver-f99a94a7.jpg",
+  "media/fotos/caneta-writzilver-c04015d4.jpg",
+  "media/fotos/caneta-writzilver-6d1463da.jpg",
+  "media/fotos/caneta-writzilver-cb3b297d.jpg"
  ],
  "fotosCor": {
-  "media/fotos/caneta-writzilver-d712bc3b.jpg": "verde-lima",
-  "media/fotos/caneta-writzilver-41b34767.jpg": "preto",
-  "media/fotos/caneta-writzilver-02c95b00.jpg": "vermelho",
-  "media/fotos/caneta-writzilver-2e2acede.jpg": "azul-royal",
-  "media/fotos/caneta-writzilver-147a4ee2.jpg": "cinza-mescla"
+  "media/fotos/caneta-writzilver-f99a94a7.jpg": "rosa-velho",
+  "media/fotos/caneta-writzilver-c04015d4.jpg": "preto",
+  "media/fotos/caneta-writzilver-6d1463da.jpg": "vermelho",
+  "media/fotos/caneta-writzilver-cb3b297d.jpg": "azul-royal"
  },
  "tinta": "azul",
  "frase": "Roller em metal com acabamento em toque de borracha, oferecendo um conforto suave sem comprometer a robustez.",
  "descricao": "Roller em metal com acabamento em toque de borracha, oferecendo um conforto suave sem comprometer a robustez. Com sistema de abertura por tampa e tinta gel azul para uma escrita fluida, está disponível em cinco cores. Perfeita para ações promocionais, destaca a sua marca com estilo e qualidade.",
  "cores": [
-  "cinza-mescla",
-  "preto",
-  "verde-lima",
   "vermelho",
+  "preto",
+  "rosa-velho",
+  "cinza-mescla",
   "azul-royal"
  ],
  "quantidades": [
