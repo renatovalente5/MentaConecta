@@ -1,0 +1,70 @@
+{
+ "slug": "caneta-clipsy",
+ "familia": "canetas",
+ "nome": "Clipsy",
+ "titulo": "Caneta Clipsy",
+ "tipo": "Caneta",
+ "desenho": "caneta-touch",
+ "fotos": [
+  "media/fotos/caneta-clipsy-3e6dd8d4.jpg",
+  "media/fotos/caneta-clipsy-2889299c.jpg",
+  "media/fotos/caneta-clipsy-c9649b1a.jpg",
+  "media/fotos/caneta-clipsy-8aa911fe.jpg",
+  "media/fotos/caneta-clipsy-c6af5afd.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneta-clipsy-3e6dd8d4.jpg": "azul-royal",
+  "media/fotos/caneta-clipsy-2889299c.jpg": "laranja-fluor",
+  "media/fotos/caneta-clipsy-c9649b1a.jpg": "verde",
+  "media/fotos/caneta-clipsy-8aa911fe.jpg": "vermelho",
+  "media/fotos/caneta-clipsy-c6af5afd.jpg": "prateado"
+ },
+ "tinta": "azul",
+ "frase": "Ao personalizar a laser, a gravação sai à cor do topo. Brilhante no design e na personalização.",
+ "descricao": "Clip com área de destaque para gravação. Destaque a sua marca com esta caneta. Ao personalizar a laser, a gravação sai à cor do topo. Brilhante no design e na personalização.",
+ "cores": [
+  "vermelho",
+  "azul-royal",
+  "laranja-fluor",
+  "prateado",
+  "verde"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 62
+  },
+  {
+   "q": 100,
+   "preco": 78
+  },
+  {
+   "q": 200,
+   "preco": 120
+  },
+  {
+   "q": 500,
+   "preco": 240
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão UV a cores",
+     "tecnica": "cor",
+     "acrescimo": 0.4
+    }
+   ]
+  }
+ ],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 1
+}
