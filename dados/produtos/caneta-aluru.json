@@ -38,18 +38,18 @@
  "quantidades": [
   {
    "q": 50,
-   "preco": 59.1
+   "preco": 75
   },
   {
    "q": 100,
-   "preco": 69
+   "preco": 81
   },
   {
    "q": 200,
-   "preco": 98
+   "preco": 130
   },
   {
-   "q": 500,
+   "q": 400,
    "preco": 188
   }
  ],
