@@ -1,0 +1,80 @@
+{
+ "slug": "caneta-starer",
+ "familia": "canetas",
+ "nome": "Starer",
+ "titulo": "Caneta Starer",
+ "tipo": "Caneta",
+ "desenho": "caneta-touch",
+ "fotos": [
+  "media/fotos/caneta-starer-b3f99e25.jpg",
+  "media/fotos/caneta-starer-0878ea6d.jpg",
+  "media/fotos/caneta-starer-00d9304e.jpg",
+  "media/fotos/caneta-starer-79a53b30.jpg",
+  "media/fotos/caneta-starer-d8c9d224.jpg",
+  "media/fotos/caneta-starer-242b9194.jpg",
+  "media/fotos/caneta-starer-82f347d2.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneta-starer-0878ea6d.jpg": "branco",
+  "media/fotos/caneta-starer-00d9304e.jpg": "amarelo",
+  "media/fotos/caneta-starer-79a53b30.jpg": "verde",
+  "media/fotos/caneta-starer-d8c9d224.jpg": "vermelho",
+  "media/fotos/caneta-starer-242b9194.jpg": "azul-royal",
+  "media/fotos/caneta-starer-82f347d2.jpg": "cinza-chumbo"
+ },
+ "tinta": "azul",
+ "frase": "Esferográfica em alumínio e corpo com toque de borracha com 2 anéis",
+ "descricao": "Esferográfica em alumínio e corpo com toque de borracha com 2 anéis. Escrita preta e sistema pulsar. Esferográfica com uma vasta gama de cores. Os detalhes cromados e o toque suave atribuem-lhe um ar premium.",
+ "cores": [
+  "vermelho",
+  "azul-royal",
+  "branco",
+  "preto",
+  "cinza-chumbo",
+  "verde",
+  "amarelo"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 58.1
+  },
+  {
+   "q": 100,
+   "preco": 63.5
+  },
+  {
+   "q": 200,
+   "preco": 82.35
+  },
+  {
+   "q": 500,
+   "preco": 162.9
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão UV a cores",
+     "tecnica": "cor",
+     "acrescimo": 0.4
+    }
+   ]
+  }
+ ],
+ "especificacoes": {
+  "Material": "Alumínio anodizado",
+  "Tinta": "Preto",
+  "Área de gravação": "40 × 6 mm",
+  "Mínimo": "50 unidades"
+ },
+ "publicado": true,
+ "ordem": 1
+}
