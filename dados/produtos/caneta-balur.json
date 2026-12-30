@@ -69,6 +69,15 @@
      "acrescimo": 0.4
     }
    ]
+  },
+  {
+   "grupo": "Uv",
+   "opcoes": [
+    {
+     "nome": "Uv",
+     "tecnica": "cor"
+    }
+   ]
   }
  ],
  "especificacoes": {},
