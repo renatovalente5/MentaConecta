@@ -398,7 +398,7 @@ export function paginaProduto(p) {
     </fieldset>`).join('')}
 
     <div class="ficha-preco" data-ficha style="--cor:${c.hex};--texto-cor:${textoSobre(c.hex)}">
-      <div class="ficha-preco__cor"><span data-ficha-nome>${esc(c.nome)}</span><span class="ficha-preco__hex" data-ficha-hex>${c.hex}</span></div>
+      <div class="ficha-preco__cor"><span data-ficha-nome>${esc(c.nome)}</span></div>
       <div class="ficha-preco__corpo">
         <p class="ficha-preco__rotulo"><span data-preco-rotulo>${q0} ${esc(unidade)}</span>${marca.demo ? ' · <em>preço de exemplo</em>' : ''}</p>
         <div class="ficha-preco__valores" aria-hidden="true">

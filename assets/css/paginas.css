@@ -61,7 +61,7 @@
 .familia-topo__preco .preco-par { font-size: 1.12rem; color: var(--tinta); }
 .incluidos { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 0; padding: 0; list-style: none; font-size: .93rem; color: var(--tinta-2); }
 .incluidos li { display: inline-flex; gap: 6px; align-items: center; }
-.incluidos .icone { width: 18px; height: 18px; color: var(--verde); stroke-width: 2.4; }
+.incluidos .icone { flex: none; width: 18px; height: 18px; color: var(--verde); stroke-width: 2.4; }
 .familia-topo__desenhos { position: relative; height: clamp(160px, 22vw, 260px); }
 .familia-topo__peca { position: absolute; width: 46%; bottom: 0; filter: drop-shadow(0 14px 18px rgba(21, 26, 51, .14)); }
 .familia-topo__peca:nth-child(1) { left: 0; z-index: 1; transform: rotate(-7deg); }
@@ -191,7 +191,6 @@ html:not(.js) .escalao:has(input:checked) { background: var(--tinta); }
 /* A ficha do preço: como uma folha de um leque de cores. */
 .ficha-preco { border-radius: var(--r-3); overflow: hidden; background: var(--branco); border: 1px solid var(--linha); box-shadow: var(--sombra-2); }
 .ficha-preco__cor { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; min-height: 76px; padding: 14px 18px; background: var(--cor); color: var(--texto-cor, #fff); font: 700 1.05rem/1.1 var(--letra-titulo); transition: background-color .35s ease, color .35s; }
-.ficha-preco__hex { font: 500 .78rem/1 var(--letra); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
 .ficha-preco__corpo { padding: 16px 18px 18px; }
 .ficha-preco__rotulo { margin: 0 0 6px; font-size: .88rem; color: var(--tinta-2); }
 .ficha-preco__rotulo em { font-style: normal; color: var(--realce); font-weight: 600; }
@@ -203,7 +202,7 @@ html:not(.js) .escalao:has(input:checked) { background: var(--tinta); }
 .ficha-preco__un { margin: 10px 0 0; font-size: .9rem; color: var(--tinta-2); }
 .ficha-preco__inclui { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 0; padding: 12px 0 0; list-style: none; border-top: 1px dashed var(--linha); font-size: .86rem; color: var(--tinta-2); }
 .ficha-preco__inclui li { display: inline-flex; align-items: center; gap: 5px; }
-.ficha-preco__inclui .icone { width: 16px; height: 16px; color: var(--verde); stroke-width: 2.4; }
+.ficha-preco__inclui .icone { flex: none; width: 16px; height: 16px; color: var(--verde); stroke-width: 2.4; }
 .configurador__accoes { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .configurador__duvida { font-size: .95rem; }
 .nota-legal { font-size: .8rem; color: var(--tinta-3); line-height: 1.5; }

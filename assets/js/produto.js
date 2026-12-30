@@ -30,7 +30,6 @@ function porCor(chave, { anunciar = true } = {}) {
   const ficha = $('[data-ficha]');
   ficha.style.setProperty('--cor', c.hex); ficha.style.setProperty('--texto-cor', textoSobre(c.hex));
   ficha.querySelector('[data-ficha-nome]').textContent = c.nome;
-  ficha.querySelector('[data-ficha-hex]').textContent = c.hex;
   miniaturas(c.chave);
   svg.setAttribute("aria-label", `${P.titulo} em ${c.nome.toLowerCase()}`);
   const u = new URL(location.href); u.searchParams.set('cor', c.chave); history.replaceState(history.state, '', u);
