@@ -1,0 +1,62 @@
+{
+ "slug": "caneta-sring",
+ "familia": "canetas",
+ "nome": "Sring",
+ "titulo": "Caneta Sring",
+ "tipo": "Caneta",
+ "desenho": "caneta-touch",
+ "fotos": [
+  "media/fotos/caneta-sring-f297e0d7.jpg"
+ ],
+ "tinta": "preta",
+ "frase": "Esferográfica de metal, 7 anéis. Escrita preta, sistema pulsar.",
+ "descricao": "Esferográfica de metal, 7 anéis. Escrita preta, sistema pulsar. Clip e detalhes prateados. Um modelo clássico que nunca passa de moda.",
+ "cores": [
+  "preto",
+  "cinza-mescla",
+  "azul-celeste"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 57.1
+  },
+  {
+   "q": 100,
+   "preco": 63
+  },
+  {
+   "q": 200,
+   "preco": 82
+  },
+  {
+   "q": 500,
+   "preco": 147
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão UV a cores",
+     "tecnica": "cor",
+     "acrescimo": 0.4
+    }
+   ]
+  }
+ ],
+ "especificacoes": {
+  "Material": "Alumínio anodizado",
+  "Tinta": "Preto",
+  "Área de gravação": "40 × 6 mm",
+  "Mínimo": "50 unidades"
+ },
+ "publicado": false,
+ "ordem": 1
+}
