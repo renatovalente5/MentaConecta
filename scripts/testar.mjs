@@ -165,6 +165,16 @@ async function percorrer(motor, modo) {
     certo(await p.evaluate(() => document.activeElement?.matches('[data-menu-fechar]')), `${nome}: o foco vai para o fecho do menu`);
     await p.keyboard.press('Escape'); await p.waitForTimeout(600);
     certo(await p.locator('#menu-telemovel').isHidden(), `${nome}: Esc fecha o menu`);
+    // Outra vez, com tempo para o ler: o fim de um fecho nunca pode sobrar para a abertura seguinte
+    const aVista = () => p.evaluate(() => !!document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('#menu-telemovel'));
+    await p.locator('.botao-menu').click(); await p.waitForTimeout(1500);
+    await p.locator('[data-menu-fechar]').click(); await p.waitForTimeout(600);
+    await p.locator('.botao-menu').click(); await p.waitForTimeout(1500);
+    certo(await aVista(), `${nome}: à vez seguinte, o menu fica aberto`);
+    await p.evaluate(() => { document.querySelector('[data-menu-fechar]').click(); setTimeout(() => document.querySelector('.botao-menu').click(), 100); }); await p.waitForTimeout(1500);
+    certo(await aVista(), `${nome}: aberto logo a seguir a fechar, o menu fica aberto`);
+    await p.evaluate(() => document.querySelector('[data-menu-fechar]').click()); await p.waitForTimeout(600);
+    certo(!(await aVista()) && await p.evaluate(() => !document.querySelector('body > [inert]')), `${nome}: fechado o menu, a página fica livre`);
   }
 
   // Transbordo e 404

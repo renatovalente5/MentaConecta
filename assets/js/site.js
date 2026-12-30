@@ -33,7 +33,9 @@ painel?.addEventListener('focusout', (e) => { if (!painel.contains(e.relatedTarg
 /* ——— Menu do telemóvel: ecrã inteiro, foco preso, abre em círculo ——— */
 const menu = document.getElementById('menu-telemovel');
 const botaoMenu = document.querySelector('.botao-menu');
+let aSair; // o fim do fecho, marcado: há só um, e abrir cancela-o (o que sobrava fechava a abertura seguinte e deixava a página presa)
 function abrirMenu() {
+  clearTimeout(aSair);
   menu.hidden = false; menu.classList.remove('a-fechar'); menu.classList.add('a-abrir');
   html.classList.add('menu-aberto'); botaoMenu.setAttribute('aria-expanded', 'true');
   for (const el of document.body.children) if (el !== menu && !el.matches('script, .sprite-desenhos, .aviso')) el.inert = true;
@@ -45,7 +47,7 @@ function fecharMenu() {
   html.classList.remove('menu-aberto'); botaoMenu.setAttribute('aria-expanded', 'false');
   const fim = () => { menu.hidden = true; menu.classList.remove('a-fechar', 'a-abrir'); botaoMenu.focus(); };
   if (reduz.matches) return fim();
-  menu.classList.add('a-fechar'); menu.addEventListener('animationend', fim, { once: true }); setTimeout(fim, 450);
+  menu.classList.add('a-fechar'); clearTimeout(aSair); aSair = setTimeout(fim, 450);
 }
 botaoMenu?.addEventListener('click', abrirMenu);
 menu?.querySelector('[data-menu-fechar]')?.addEventListener('click', fecharMenu);
