@@ -63,7 +63,7 @@
      "tecnica": "gravacao"
     },
     {
-     "nome": "UV",
+     "nome": "Impressão colorida",
      "quantidades": [
       {
        "q": 50,
@@ -82,15 +82,6 @@
        "preco": 192
       }
      ]
-    }
-   ]
-  },
-  {
-   "grupo": "TESTE",
-   "opcoes": [
-    {
-     "nome": "Uv",
-     "tecnica": "cor"
     }
    ]
   }
