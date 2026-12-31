@@ -33,11 +33,15 @@
  "quantidades": [
   {
    "q": 25,
-   "preco": 225
+   "preco": 187.5
   },
   {
    "q": 50,
-   "preco": 325
+   "preco": 350
+  },
+  {
+   "q": 100,
+   "preco": 680
   }
  ],
  "opcoes": [
@@ -51,8 +55,7 @@
     },
     {
      "nome": "Impressão colorida",
-     "tecnica": "cor",
-     "acrescimo": 0.1
+     "acrescimo": 0.25
     }
    ]
   }
