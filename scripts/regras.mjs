@@ -176,7 +176,7 @@ export const LIMITES = Object.freeze({
 export const TAMANHOS = Object.freeze({
   nome: 60, titulo: 80, tipo: 40, grupoTipo: 40, unidade: 20, frase: 120, descricao: 600,
   grupoNome: 40, opcaoNome: 60, areas: 6, areaNome: 30, areaValor: 60, especificacoes: 12, specNome: 40, specValor: 160,
-  familiaNome: 40, familiaGrupo: 40, singular: 40, familiaFrase: 160, sublinhado: 20, vantagens: 3, vantagem: 80, h1: 40,
+  familiaNome: 40, familiaGrupo: 40, singular: 40, familiaFrase: 240, sublinhado: 20, vantagens: 3, vantagem: 80, h1: 40,
   duvidas: 16, duvidasFamilia: 6, pergunta: 160, resposta: 600,
   packNome: 40, packFrase: 120, inclui: 6, incluiTexto: 80,
   corNome: 40,
