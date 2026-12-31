@@ -1,38 +1,43 @@
 {
  "slug": "termica-500",
  "familia": "garrafas-termicas",
- "nome": "Térmica 500 ml",
+ "nome": "COLBY",
  "tipo": "Garrafa térmica",
  "grupoTipo": "Térmicas",
  "desenho": "garrafa-termica",
- "frase": "Parede dupla: 24 h fria, 12 h quente.",
- "descricao": "Garrafa térmica de aço inox com parede dupla, acabamento mate e tampa de inox. Mantém as bebidas frias 24 horas e quentes 12.",
+ "fotos": [
+  "media/fotos/termica-500-99fdf8db.jpg",
+  "media/fotos/termica-500-fc63dc39.jpg",
+  "media/fotos/termica-500-6f640970.jpg",
+  "media/fotos/termica-500-b632ba3e.jpg",
+  "media/fotos/termica-500-3ea85d93.jpg",
+  "media/fotos/termica-500-fe099a2c.jpg",
+  "media/fotos/termica-500-209ecfd0.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/termica-500-fc63dc39.jpg": "preto",
+  "media/fotos/termica-500-b632ba3e.jpg": "azul-petroleo",
+  "media/fotos/termica-500-3ea85d93.jpg": "branco",
+  "media/fotos/termica-500-fe099a2c.jpg": "areia",
+  "media/fotos/termica-500-209ecfd0.jpg": "vermelho"
+ },
+ "frase": "Garrafa térmica de parede dupla com corpo em aço inoxidável 304.",
+ "descricao": "Garrafa térmica de parede dupla com corpo em aço inoxidável 304. Capacidade: 600 ml. Apresentação em caixa de design economico.",
  "cores": [
-  "preto-mate",
-  "branco-mate",
   "azul-petroleo",
-  "verde-salvia",
   "areia",
-  "terracota",
-  "rosa-velho",
-  "cinza"
+  "vermelho",
+  "branco",
+  "preto"
  ],
  "quantidades": [
   {
    "q": 25,
-   "preco": 262.5
+   "preco": 225
   },
   {
    "q": 50,
-   "preco": 489
-  },
-  {
-   "q": 100,
-   "preco": 899
-  },
-  {
-   "q": 250,
-   "preco": 2087.5
+   "preco": 325
   }
  ],
  "opcoes": [
@@ -41,13 +46,13 @@
    "opcoes": [
     {
      "nome": "Gravação a laser",
-     "acrescimo": 0,
-     "tecnica": "gravacao"
+     "tecnica": "gravacao",
+     "acrescimo": 0
     },
     {
      "nome": "Impressão UV a cores",
-     "acrescimo": 0.6,
-     "tecnica": "cor"
+     "tecnica": "cor",
+     "acrescimo": 0.1
     }
    ]
   }
@@ -61,6 +66,7 @@
   "Térmica": "24 h frio, 12 h quente",
   "Mínimo": "25 unidades"
  },
+ "publicado": true,
  "ordem": 29,
  "titulo": "Garrafa térmica 500 ml"
 }
