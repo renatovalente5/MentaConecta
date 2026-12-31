@@ -1,9 +1,9 @@
 {
  "slug": "garrafa-termica-bontax",
  "familia": "garrafas-termicas",
- "nome": "BONTAX",
- "titulo": "Garrafa térmica BONTAX",
- "tipo": "Garrafa térmica",
+ "nome": "teste",
+ "titulo": "Garrafa teste",
+ "tipo": "Garrafa",
  "grupoTipo": "Térmicas",
  "desenho": "garrafa-termica",
  "fotos": [],
