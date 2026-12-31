@@ -1,0 +1,77 @@
+{
+ "slug": "garrafa-termica-fental",
+ "familia": "garrafas-termicas",
+ "nome": "FENTAL",
+ "titulo": "Garrafa FENTAL",
+ "tipo": "Garrafa",
+ "grupoTipo": "Térmicas",
+ "desenho": "garrafa-termica",
+ "fotos": [
+  "media/fotos/garrafa-termica-fental-6c2d2a4e.jpg",
+  "media/fotos/garrafa-termica-fental-1fb5ee2f.jpg",
+  "media/fotos/garrafa-termica-fental-28eca7a2.jpg",
+  "media/fotos/garrafa-termica-fental-c37eb731.jpg",
+  "media/fotos/garrafa-termica-fental-80aa2372.jpg",
+  "media/fotos/garrafa-termica-fental-6eee6f6e.jpg",
+  "media/fotos/garrafa-termica-fental-1357ddad.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/garrafa-termica-fental-6c2d2a4e.jpg": "vermelho",
+  "media/fotos/garrafa-termica-fental-28eca7a2.jpg": "preto",
+  "media/fotos/garrafa-termica-fental-c37eb731.jpg": "prateado",
+  "media/fotos/garrafa-termica-fental-80aa2372.jpg": "vermelho",
+  "media/fotos/garrafa-termica-fental-6eee6f6e.jpg": "azul-royal",
+  "media/fotos/garrafa-termica-fental-1357ddad.jpg": "branco"
+ },
+ "frase": "Garrafa de alumínio reciclado com tampa transparente e pega de silicone a condizer. Capacidade para 750 ml.",
+ "descricao": "Garrafa de alumínio reciclado com tampa transparente e pega de silicone a condizer. Capacidade para 750 ml. Apresentação em caixa de design ecológico.",
+ "cores": [
+  "preto",
+  "branco",
+  "prateado",
+  "azul-royal",
+  "vermelho",
+  "verde-garrafa"
+ ],
+ "quantidades": [
+  {
+   "q": 10,
+   "preco": 85
+  },
+  {
+   "q": 25,
+   "preco": 117
+  },
+  {
+   "q": 50,
+   "preco": 192.4
+  },
+  {
+   "q": 100,
+   "preco": 360
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão colorida",
+     "acrescimo": 0.25
+    }
+   ]
+  }
+ ],
+ "areas": {},
+ "especificacoes": {
+  "Material": "Aço inoxidável com parede dupla",
+  "Mínimo": "10 unidades"
+ },
+ "publicado": true,
+ "ordem": 29
+}
