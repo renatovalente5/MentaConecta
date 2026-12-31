@@ -1,0 +1,44 @@
+{
+ "slug": "caneca-geisa",
+ "familia": "canecas",
+ "nome": "GEISA",
+ "titulo": "Caneca GEISA",
+ "tipo": "Caneca",
+ "desenho": "caneca",
+ "fotos": [
+  "media/fotos/caneca-geisa-d86866b0.jpg",
+  "media/fotos/caneca-geisa-72b5c2d1.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneca-geisa-d86866b0.jpg": "branco"
+ },
+ "frase": "Caneca cerâmica com acabamento exterior mate.",
+ "descricao": "Caneca cerâmica com acabamento exterior mate, pega de design irregular e base de bambu. Capacidade 180ml e base de bambu cortada a laser para encaixe seguro. O interior apresenta acabamento brilhante para maior resistência e durabilidade.",
+ "cores": [
+  "preto",
+  "vermelho",
+  "laranja",
+  "azul-royal",
+  "amarelo",
+  "branco"
+ ],
+ "sobConsulta": true,
+ "quantidades": [
+  {
+   "q": 1,
+   "preco": 10
+  },
+  {
+   "q": 10,
+   "preco": 80
+  },
+  {
+   "q": 50,
+   "preco": 110
+  }
+ ],
+ "opcoes": [],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 45
+}
