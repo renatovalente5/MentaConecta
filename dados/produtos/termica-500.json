@@ -2,7 +2,7 @@
  "slug": "termica-500",
  "familia": "garrafas-termicas",
  "nome": "BALAX",
- "tipo": "Garrafa térmica",
+ "tipo": "Garrafa Térmica",
  "grupoTipo": "Térmicas",
  "desenho": "garrafa-termica",
  "fotos": [
@@ -86,5 +86,5 @@
  },
  "publicado": true,
  "ordem": 29,
- "titulo": "Garrafa térmica BALAX"
+ "titulo": "Garrafa Térmica BALAX"
 }
