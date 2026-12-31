@@ -1,0 +1,47 @@
+{
+ "slug": "caneca-fiona",
+ "familia": "canecas",
+ "nome": "FIONA",
+ "titulo": "Caneca FIONA",
+ "tipo": "Caneca",
+ "desenho": "caneca",
+ "fotos": [
+  "media/fotos/caneca-fiona-7522ea20.jpg",
+  "media/fotos/caneca-fiona-b448bc93.jpg",
+  "media/fotos/caneca-fiona-0b71b52e.jpg",
+  "media/fotos/caneca-fiona-6b2a6839.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneca-fiona-7522ea20.jpg": "rosa",
+  "media/fotos/caneca-fiona-b448bc93.jpg": "mostarda",
+  "media/fotos/caneca-fiona-0b71b52e.jpg": "azul-celeste",
+  "media/fotos/caneca-fiona-6b2a6839.jpg": "cinza-mescla"
+ },
+ "frase": "Caneca de cerâmica com efeito brilhante com capacidade de 350 ml.",
+ "descricao": "Caneca de cerâmica com efeito brilhante com capacidade de 350 ml. O seu acabamento brilhante e apelativo torna-a um objeto único e personalizável.",
+ "cores": [
+  "rosa",
+  "mostarda",
+  "azul-celeste",
+  "cinza-mescla"
+ ],
+ "sobConsulta": true,
+ "quantidades": [
+  {
+   "q": 1,
+   "preco": 10
+  },
+  {
+   "q": 10,
+   "preco": 80
+  },
+  {
+   "q": 50,
+   "preco": 110
+  }
+ ],
+ "opcoes": [],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 45
+}
