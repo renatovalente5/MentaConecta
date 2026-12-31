@@ -17,7 +17,7 @@
   "media/fotos/tradicional-a9937b78.jpg": "vermelho",
   "media/fotos/tradicional-67c42eed.jpg": "preto",
   "media/fotos/tradicional-e57a51ea.jpg": "azul-royal",
-  "media/fotos/tradicional-acfd908d.jpg": "azul-royal",
+  "media/fotos/tradicional-acfd908d.jpg": "laranja",
   "media/fotos/tradicional-1b6d6243.jpg": "amarelo"
  },
  "frase": "Caneca de cerâmica de 350 ml.",
@@ -43,6 +43,7 @@
    "preco": 100
   }
  ],
+ "opcoes": [],
  "especificacoes": {},
  "publicado": true,
  "ordem": 45
