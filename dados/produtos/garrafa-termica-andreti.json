@@ -7,8 +7,8 @@
  "grupoTipo": "Térmicas",
  "desenho": "garrafa-termica",
  "fotos": [
-  "media/fotos/garrafa-termica-andreti-4be7a9df.jpg",
   "media/fotos/garrafa-termica-andreti-10a94490.jpg",
+  "media/fotos/garrafa-termica-andreti-4be7a9df.jpg",
   "media/fotos/garrafa-termica-andreti-100f4a74.jpg",
   "media/fotos/garrafa-termica-andreti-04707012.jpg",
   "media/fotos/garrafa-termica-andreti-bf24a127.jpg",
@@ -35,16 +35,24 @@
  ],
  "quantidades": [
   {
+   "q": 10,
+   "preco": 84.4
+  },
+  {
    "q": 25,
-   "preco": 145
+   "preco": 138.38
   },
   {
    "q": 50,
-   "preco": 260
+   "preco": 229.45
   },
   {
    "q": 100,
-   "preco": 499
+   "preco": 414
+  },
+  {
+   "q": 200,
+   "preco": 750.2
   }
  ],
  "opcoes": [
@@ -66,7 +74,7 @@
  "areas": {},
  "especificacoes": {
   "Material": "Aço inoxidável com parede dupla",
-  "Mínimo": "25 unidades"
+  "Mínimo": "10 unidades"
  },
  "publicado": true,
  "ordem": 29
