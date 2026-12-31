@@ -7,19 +7,19 @@
  "grupoTipo": "Térmicas",
  "desenho": "garrafa-termica",
  "fotos": [
+  "media/fotos/garrafa-termica-andreti-4be7a9df.jpg",
   "media/fotos/garrafa-termica-andreti-10a94490.jpg",
   "media/fotos/garrafa-termica-andreti-100f4a74.jpg",
   "media/fotos/garrafa-termica-andreti-04707012.jpg",
   "media/fotos/garrafa-termica-andreti-bf24a127.jpg",
-  "media/fotos/garrafa-termica-andreti-4be7a9df.jpg",
   "media/fotos/garrafa-termica-andreti-3067b4ba.jpg",
   "media/fotos/garrafa-termica-andreti-75ce93e2.jpg"
  ],
  "fotosCor": {
+  "media/fotos/garrafa-termica-andreti-4be7a9df.jpg": "azul-royal",
   "media/fotos/garrafa-termica-andreti-100f4a74.jpg": "cinza-mescla",
   "media/fotos/garrafa-termica-andreti-04707012.jpg": "branco",
   "media/fotos/garrafa-termica-andreti-bf24a127.jpg": "preto",
-  "media/fotos/garrafa-termica-andreti-4be7a9df.jpg": "azul-royal",
   "media/fotos/garrafa-termica-andreti-3067b4ba.jpg": "vermelho",
   "media/fotos/garrafa-termica-andreti-75ce93e2.jpg": "verde"
  },
