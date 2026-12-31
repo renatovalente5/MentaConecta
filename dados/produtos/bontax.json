@@ -1,0 +1,82 @@
+{
+ "slug": "bontax",
+ "familia": "garrafas-termicas",
+ "nome": "BONTAX",
+ "titulo": "Garrafa Térmica BONTAX",
+ "tipo": "Garrafa Térmica",
+ "grupoTipo": "Térmicas",
+ "desenho": "garrafa-termica",
+ "fotos": [
+  "media/fotos/bontax-91ef0f86.jpg",
+  "media/fotos/bontax-1465b762.jpg",
+  "media/fotos/bontax-3d4dd359.jpg",
+  "media/fotos/bontax-da00eb39.jpg",
+  "media/fotos/bontax-0ee5e249.jpg",
+  "media/fotos/bontax-aef80f6e.jpg",
+  "media/fotos/bontax-cb0f9938.jpg",
+  "media/fotos/bontax-d7aa199a.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/bontax-91ef0f86.jpg": "verde",
+  "media/fotos/bontax-1465b762.jpg": "prateado",
+  "media/fotos/bontax-3d4dd359.jpg": "preto",
+  "media/fotos/bontax-da00eb39.jpg": "azul-royal",
+  "media/fotos/bontax-0ee5e249.jpg": "vermelho",
+  "media/fotos/bontax-aef80f6e.jpg": "laranja-fluor"
+ },
+ "frase": "Garrafa de parede dupla com tampa PS. Capacidade: 500 ml. Possui uma alça de transporte rígida e translúcida.",
+ "descricao": "Garrafa de parede dupla com tampa PS. Capacidade: 500 ml. Possui uma alça de transporte rígida e translúcida da mesma cor do corpo. Inclui ainda uma base antiderrapante que ajuda a garantir a estabilidade e a sua correta utilização.",
+ "cores": [
+  "preto",
+  "vermelho",
+  "prateado",
+  "azul-royal",
+  "laranja-fluor",
+  "verde"
+ ],
+ "quantidades": [
+  {
+   "q": 10,
+   "preco": 95
+  },
+  {
+   "q": 25,
+   "preco": 160.13
+  },
+  {
+   "q": 50,
+   "preco": 267.15
+  },
+  {
+   "q": 100,
+   "preco": 483.6
+  },
+  {
+   "q": 200,
+   "preco": 877.8
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão colorida",
+     "acrescimo": 0.25
+    }
+   ]
+  }
+ ],
+ "areas": {},
+ "especificacoes": {
+  "Material": "Aço inoxidável com parede dupla",
+  "Mínimo": "10 unidades"
+ },
+ "publicado": false,
+ "ordem": 29
+}
