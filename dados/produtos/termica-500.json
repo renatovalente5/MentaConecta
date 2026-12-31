@@ -1,39 +1,48 @@
 {
  "slug": "termica-500",
  "familia": "garrafas-termicas",
- "nome": "COLBY",
+ "nome": "BALAX",
  "tipo": "Garrafa térmica",
  "grupoTipo": "Térmicas",
  "desenho": "garrafa-termica",
  "fotos": [
-  "media/fotos/termica-500-99fdf8db.jpg",
-  "media/fotos/termica-500-fc63dc39.jpg",
-  "media/fotos/termica-500-6f640970.jpg",
-  "media/fotos/termica-500-b632ba3e.jpg",
-  "media/fotos/termica-500-3ea85d93.jpg",
-  "media/fotos/termica-500-fe099a2c.jpg",
-  "media/fotos/termica-500-209ecfd0.jpg"
+  "media/fotos/termica-500-65326982.jpg",
+  "media/fotos/termica-500-c57573f9.jpg",
+  "media/fotos/termica-500-c9b7fd9b.jpg",
+  "media/fotos/termica-500-e7a2e3f6.jpg",
+  "media/fotos/termica-500-94657c84.jpg",
+  "media/fotos/termica-500-3c560042.jpg",
+  "media/fotos/termica-500-f5a271d3.jpg",
+  "media/fotos/termica-500-27cc5a30.jpg",
+  "media/fotos/termica-500-631a4379.jpg",
+  "media/fotos/termica-500-2f8c4d0a.jpg"
  ],
  "fotosCor": {
-  "media/fotos/termica-500-fc63dc39.jpg": "preto",
-  "media/fotos/termica-500-b632ba3e.jpg": "azul-petroleo",
-  "media/fotos/termica-500-3ea85d93.jpg": "branco",
-  "media/fotos/termica-500-fe099a2c.jpg": "areia",
-  "media/fotos/termica-500-209ecfd0.jpg": "vermelho"
+  "media/fotos/termica-500-c9b7fd9b.jpg": "cinza-mescla",
+  "media/fotos/termica-500-e7a2e3f6.jpg": "mostarda",
+  "media/fotos/termica-500-94657c84.jpg": "rosa-velho",
+  "media/fotos/termica-500-3c560042.jpg": "preto",
+  "media/fotos/termica-500-f5a271d3.jpg": "roxo",
+  "media/fotos/termica-500-27cc5a30.jpg": "azul-celeste",
+  "media/fotos/termica-500-631a4379.jpg": "vermelho",
+  "media/fotos/termica-500-2f8c4d0a.jpg": "branco"
  },
- "frase": "Garrafa térmica de parede dupla com corpo em aço inoxidável 304.",
- "descricao": "Garrafa térmica de parede dupla com corpo em aço inoxidável 304. Capacidade: 600 ml. Apresentação em caixa de design economico.",
+ "frase": "Parede dupla com isolamento em cobre. Capacidade de 550 ml. Com a Balax e suas cores originais, você vai se destacar.",
+ "descricao": "Parede dupla com isolamento em cobre. Capacidade de 550 ml. Com a Balax e suas cores originais, você vai se destacar.",
  "cores": [
-  "azul-petroleo",
-  "areia",
   "vermelho",
   "branco",
-  "preto"
+  "preto",
+  "azul-celeste",
+  "roxo",
+  "rosa-velho",
+  "mostarda",
+  "cinza-mescla"
  ],
  "quantidades": [
   {
    "q": 25,
-   "preco": 187.5
+   "preco": 188
   },
   {
    "q": 50,
@@ -41,7 +50,7 @@
   },
   {
    "q": 100,
-   "preco": 680
+   "preco": 591
   }
  ],
  "opcoes": [
@@ -69,5 +78,5 @@
  },
  "publicado": true,
  "ordem": 29,
- "titulo": "Garrafa térmica 500 ml"
+ "titulo": "Garrafa térmica BALAX"
 }
