@@ -20,23 +20,33 @@
   "branco",
   "preto"
  ],
- "sobConsulta": true,
  "quantidades": [
   {
-   "q": 1,
-   "preco": 10
+   "q": 10,
+   "preco": 95
   },
   {
-   "q": 10,
-   "preco": 80
+   "q": 25,
+   "preco": 150.75
   },
   {
    "q": 50,
-   "preco": 110
+   "preco": 250.9
   }
  ],
- "opcoes": [],
+ "opcoes": [
+  {
+   "grupo": "Gravação a laser",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "acrescimo": 0,
+     "tecnica": "gravacao"
+    }
+   ]
+  }
+ ],
  "especificacoes": {},
  "publicado": true,
- "ordem": 47
+ "ordem": 46
 }
