@@ -1,0 +1,36 @@
+{
+ "slug": "caneca-lovet",
+ "familia": "canecas",
+ "nome": "LOVET",
+ "titulo": "Caneca LOVET",
+ "tipo": "Caneca",
+ "desenho": "caneca",
+ "fotos": [
+  "media/fotos/caneca-lovet-85b4b782.jpg",
+  "media/fotos/caneca-lovet-8595192e.jpg"
+ ],
+ "frase": "A caneca de cerâmica mate com tampa e pega em bambu é uma escolha elegante e funcional para desfrutar das suas bebidas.",
+ "descricao": "A caneca de cerâmica mate com uma tampa e pega em bambu é uma escolha elegante e funcional para desfrutar das suas bebidas favoritas.",
+ "cores": [
+  "branco"
+ ],
+ "sobConsulta": true,
+ "quantidades": [
+  {
+   "q": 1,
+   "preco": 10
+  },
+  {
+   "q": 10,
+   "preco": 80
+  },
+  {
+   "q": 50,
+   "preco": 110
+  }
+ ],
+ "opcoes": [],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 45
+}
