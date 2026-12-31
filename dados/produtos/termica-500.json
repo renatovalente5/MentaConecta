@@ -6,8 +6,8 @@
  "grupoTipo": "Térmicas",
  "desenho": "garrafa-termica",
  "fotos": [
-  "media/fotos/termica-500-65326982.jpg",
   "media/fotos/termica-500-c57573f9.jpg",
+  "media/fotos/termica-500-65326982.jpg",
   "media/fotos/termica-500-c9b7fd9b.jpg",
   "media/fotos/termica-500-e7a2e3f6.jpg",
   "media/fotos/termica-500-94657c84.jpg",
@@ -41,16 +41,24 @@
  ],
  "quantidades": [
   {
+   "q": 10,
+   "preco": 105
+  },
+  {
    "q": 25,
-   "preco": 188
+   "preco": 178.88
   },
   {
    "q": 50,
-   "preco": 350
+   "preco": 299.65
   },
   {
    "q": 100,
-   "preco": 591
+   "preco": 543.6
+  },
+  {
+   "q": 200,
+   "preco": 987.8
   }
  ],
  "opcoes": [
@@ -74,7 +82,7 @@
   "Material": "Aço inoxidável com parede dupla",
   "Capacidade": "600 ml",
   "Térmica": "15 h frio, 6 h quente",
-  "Mínimo": "25 unidades"
+  "Mínimo": "10 unidades"
  },
  "publicado": true,
  "ordem": 29,
