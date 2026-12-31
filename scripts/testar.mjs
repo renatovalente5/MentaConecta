@@ -284,6 +284,15 @@ async function percorrer(motor, modo) {
   }
   await p.setViewportSize(modo === 'pc' ? { width: 1440, height: 900 } : { width: 390, height: 844 });
 
+  // A frase curta de um artigo está por baixo do nome: sozinha, ou já dentro da descrição
+  const comFrase = produtos.filter((x) => x.frase);
+  const letras = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  for (const x of [comFrase.find((y) => !letras(y.descricao).includes(letras(y.frase))), comFrase.find((y) => letras(y.descricao).includes(letras(y.frase)))].filter(Boolean)) {
+    await ir(`produtos/${x.familia}/${x.slug}/`);
+    const t = await p.locator('.produto__frase, .produto__descricao').allInnerTexts();
+    certo(letras(t.join(' ')).split(letras(x.frase)).length === 2, `${nome}: ${x.slug} mostra a frase curta, uma vez só (${JSON.stringify(t).slice(0, 160)})`);
+  }
+
   // Transbordo e 404
   for (const c of ['', 'produtos/', 'produtos/canetas/', 'produtos/garrafas-termicas/termica-500/', 'produtos/porta-chaves/', 'produtos/guarda-chuvas/golfe/', 'produtos/agendas/diaria-a5/', 'packs/', 'orcamento/', 'sobre/', 'contactos/', 'termos/', 'privacidade/', 'ligacoes/']) {
     await ir(c);

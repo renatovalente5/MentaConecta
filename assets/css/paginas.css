@@ -96,7 +96,9 @@ html[data-cor="castanhos"] .p-familia .cartao:not([data-grupos~="castanhos"]), h
 .vistas__botao--simular svg { width: 20px; height: 20px; }
 .nota-desenho { margin-top: 10px; font-size: .92rem; color: var(--tinta-3); }
 .configurador { display: flex; flex-direction: column; gap: 24px; }
-.configurador > .produto__nome + .produto__descricao { margin-top: -12px; }
+.configurador > .produto__nome + p { margin-top: -12px; }
+.configurador > .produto__frase + .produto__descricao { margin-top: -16px; }
+.produto__frase { font-size: 1.15rem; font-weight: 550; line-height: 1.4; max-width: 60ch; }
 .produto__descricao { color: var(--tinta-2); font-size: 1.08rem; max-width: 60ch; }
 .atributos { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 0; padding: 0; list-style: none; }
 .escolha { margin: 0; padding: 0; border: 0; min-width: 0; }

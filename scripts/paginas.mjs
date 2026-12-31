@@ -82,6 +82,10 @@ function fecho() {
 </section>`;
 }
 
+/* A frase curta de um artigo não se repete quando a descrição já a tem lá dentro (sem olhar a acentos, maiúsculas e pontuação). */
+const soLetras = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const jaDiz = (texto, frase) => ` ${soLetras(texto)} `.includes(` ${soLetras(frase)} `);
+
 /* ——— As categorias (uma por família) ———
    A imagem é a fotografia do primeiro artigo que a tenha; sem nenhuma, o desenho da família. */
 const CALMAS = ['#1B1D24', '#209478'];
@@ -338,6 +342,7 @@ export function paginaProduto(p) {
   </div>
   <form class="configurador" data-configurador novalidate>
     <h1 class="produto__nome">${esc(p.titulo)}</h1>
+    ${!soLetras(p.frase) || jaDiz(p.descricao, p.frase) ? '' : `<p class="produto__frase">${esc(p.frase)}</p>`}
     <p class="produto__descricao">${esc(p.descricao)}</p>
     ${p.tinta || p.areas ? `<ul class="atributos">${p.tinta ? `<li class="chip chip--tinta chip--${p.tinta}">${icone('caneta')}Tinta ${esc(p.tinta)}</li>` : ''}${p.areas ? Object.entries(p.areas).map(([n, v]) => `<li class="chip">${esc(n)} ${esc(v)}</li>`).join('') : ''}</ul>` : ''}
 
