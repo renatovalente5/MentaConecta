@@ -40,8 +40,12 @@
    "opcoes": [
     {
      "nome": "Gravação a laser",
-     "acrescimo": 0,
-     "tecnica": "gravacao"
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão colorida",
+     "acrescimo": 0.5
     }
    ]
   }
