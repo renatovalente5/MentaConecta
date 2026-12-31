@@ -1,0 +1,73 @@
+{
+ "slug": "garrafa-termica-andreti",
+ "familia": "garrafas-termicas",
+ "nome": "ANDRETI",
+ "titulo": "Garrafa Andreti",
+ "tipo": "Garrafa",
+ "grupoTipo": "Térmicas",
+ "desenho": "garrafa-termica",
+ "fotos": [
+  "media/fotos/garrafa-termica-andreti-10a94490.jpg",
+  "media/fotos/garrafa-termica-andreti-100f4a74.jpg",
+  "media/fotos/garrafa-termica-andreti-04707012.jpg",
+  "media/fotos/garrafa-termica-andreti-bf24a127.jpg",
+  "media/fotos/garrafa-termica-andreti-4be7a9df.jpg",
+  "media/fotos/garrafa-termica-andreti-3067b4ba.jpg",
+  "media/fotos/garrafa-termica-andreti-75ce93e2.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/garrafa-termica-andreti-100f4a74.jpg": "cinza-mescla",
+  "media/fotos/garrafa-termica-andreti-04707012.jpg": "branco",
+  "media/fotos/garrafa-termica-andreti-bf24a127.jpg": "preto",
+  "media/fotos/garrafa-termica-andreti-4be7a9df.jpg": "azul-royal",
+  "media/fotos/garrafa-termica-andreti-3067b4ba.jpg": "vermelho",
+  "media/fotos/garrafa-termica-andreti-75ce93e2.jpg": "verde"
+ },
+ "frase": "Garrafa fabricada em aço inoxidável 304. Com capacidade de 750 ml. Inclui tampa com botão de abertura e sistema de bloq.",
+ "descricao": "Garrafa fabricada em aço inoxidável 304. Com capacidade de 750 ml. Inclui tampa com botão de abertura e sistema de bloqueio. Incorpora sistema antigotejamento com reforço de silicone no fecho e doseador.",
+ "cores": [
+  "branco",
+  "preto",
+  "cinza-mescla",
+  "verde",
+  "vermelho",
+  "azul-royal"
+ ],
+ "quantidades": [
+  {
+   "q": 25,
+   "preco": 145
+  },
+  {
+   "q": 50,
+   "preco": 260
+  },
+  {
+   "q": 100,
+   "preco": 499
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão colorida",
+     "acrescimo": 0.25
+    }
+   ]
+  }
+ ],
+ "areas": {},
+ "especificacoes": {
+  "Material": "Aço inoxidável com parede dupla",
+  "Mínimo": "25 unidades"
+ },
+ "publicado": false,
+ "ordem": 29
+}
