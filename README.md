@@ -1,14 +1,15 @@
 # Menta Conecta — site
 
 Fardamentos, gráfica rápida e brindes com a marca dos clientes. Site estático feito por
-`scripts/gerar.mjs` (Node, sem dependências) para o GitHub Pages; pré-visualização em
-https://renatovalente5.github.io/MentaConecta/ (`noindex` enquanto `demo: true`).
+`scripts/gerar.mjs` (Node, sem dependências), publicado no alojamento da loja; pré-visualização em
+https://previa.mentaconecta.pt (`noindex` enquanto `demo: true`).
 
-## Este ramo (`simples`)
+## O desenho
 
-A versão simples que a loja pediu a 31 dez 2026, ao estilo de três catálogos que ela mandou: página branca, uma só cor (o verde do
-logótipo), uma letra (Figtree; a Bricolage só no nome do logótipo), procura, categorias e fotografias grandes, sem animações. Os
-dados, os endereços, o orçamento e o painel são os mesmos: se a loja a escolher, junta-se à `main` e mais nada muda.
+O que está no ar desde 31 dez 2026 é a versão simples que a loja pediu e escolheu, ao estilo de três catálogos que ela mandou: página
+branca, uma só cor (o verde do logótipo), uma letra (Figtree; a Bricolage só no nome do logótipo), procura, categorias e fotografias
+grandes, sem animações. A imagem de uma família é a primeira fotografia dos artigos dela; sem nenhuma, o primeiro desenho. O desenho
+anterior está no git, na etiqueta `desenho-anterior`.
 
 ## Como funciona
 
@@ -43,7 +44,6 @@ node scripts/auditar.mjs        # o travão antes de publicar
 node scripts/servir.mjs         # http://localhost:8940/MentaConecta/
 node scripts/testar.mjs         # a bateria (Chromium e WebKit, computador e telemóvel)
 node scripts/imagens.mjs        # ícones e a imagem de partilha
-bash scripts/previa-simples.sh  # a versão simples num endereço à parte (Worker da Cloudflare)
 ```
 
 Cada push para `main` passa a guarda, testa as regras, gera, audita e publica
