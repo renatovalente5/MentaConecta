@@ -104,12 +104,25 @@ if (dominio) {
     '  RewriteCond %{REQUEST_URI} !^/\\.well-known/',
     '  RewriteCond %{HTTPS} !=on',
     `  RewriteRule ^ https://${dominio}%{REQUEST_URI} [R=301,L]`,
+    '  # O CSS e o JavaScript pedidos com a versão no endereço (?v=…).',
+    '  RewriteCond %{QUERY_STRING} ^v=[0-9a-f]+$',
+    '  RewriteRule \\.(css|js)$ - [E=COM_VERSAO:1]',
     '</IfModule>',
     '<IfModule mod_deflate.c>',
     '  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json application/manifest+json image/svg+xml',
     '</IfModule>',
     '<IfModule mod_headers.c>',
     '  Header set Cache-Control "max-age=600"',
+    // O SERVIDOR DA PTISP CONTA OS PEDIDOS de cada endereço e responde 429 a quem passa do saldo, que só se
+    // repõe devagar (31 dez 2026: imagens e CSS recusados a quem via muitas páginas). O que muda de nome ou de
+    // versão quando muda guarda-se um mês, para não se voltar a pedir. Uma letra nova leva um nome novo.
+    '  Header set Cache-Control "max-age=2592000" env=COM_VERSAO',
+    '  <FilesMatch "\\.(png|svg|webp|jpe?g)$">',
+    '    Header set Cache-Control "max-age=86400"',
+    '  </FilesMatch>',
+    '  <FilesMatch "(-[0-9a-f]{8}-[0-9]+\\.(webp|jpe?g)|\\.woff2)$">',
+    '    Header set Cache-Control "max-age=2592000"',
+    '  </FilesMatch>',
     // As PÁGINAS não: com 10 minutos de cache, quem gravava no painel e abria o site via a página antiga
     // (a Sophia, 30 dez 2026). `no-cache` pergunta sempre ao servidor, que responde 304 se nada mudou.
     '  <FilesMatch "\\.html$">',
