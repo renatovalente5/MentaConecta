@@ -55,23 +55,6 @@
     {
      "nome": "Gravação a laser",
      "tecnica": "gravacao"
-    },
-    {
-     "nome": "Impressão colorida",
-     "quantidades": [
-      {
-       "q": 100,
-       "preco": 130
-      },
-      {
-       "q": 200,
-       "preco": 175
-      },
-      {
-       "q": 400,
-       "preco": 287
-      }
-     ]
     }
    ]
   }

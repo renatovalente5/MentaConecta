@@ -515,8 +515,17 @@
    "#FFFFFF"
   ],
   "frase": "Dê mais visibilidade à sua marca com canecas personalizadas! Vários modelos e opções de personalização",
-  "vantagens": [],
-  "duvidas": [],
+  "vantagens": [
+   "Personalização incluída",
+   "Oferta dos portes em encomendas superiores a 200 €",
+   "Maquete antes de decidir"
+  ],
+  "duvidas": [
+   {
+    "p": "A personalização está incluída no preço?",
+    "r": "Sim. O preço de cada quantidade já inclui a personalização. Oferecemos os portes em encomendas superiores a 200 €."
+   }
+  ],
   "h1": {
    "antes": "Canecas",
    "destaque": "personalizadas"
