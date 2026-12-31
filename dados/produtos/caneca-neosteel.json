@@ -1,0 +1,42 @@
+{
+ "slug": "caneca-neosteel",
+ "familia": "canecas",
+ "nome": "Neosteel",
+ "titulo": "Caneca Neosteel",
+ "tipo": "Caneca",
+ "desenho": "caneca",
+ "fotos": [
+  "media/fotos/caneca-neosteel-c6bc73ce.jpg",
+  "media/fotos/caneca-neosteel-7c152db7.jpg",
+  "media/fotos/caneca-neosteel-15211c08.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneca-neosteel-7c152db7.jpg": "preto",
+  "media/fotos/caneca-neosteel-15211c08.jpg": "branco"
+ },
+ "frase": "Caneca em aço inoxidável de 350 ml com parede dupla e asa em madeira. Esta caneca é perfeita para desfrutar de bebidas..",
+ "descricao": "Caneca em aço inoxidável de 350 ml com parede dupla e asa em madeira. Esta caneca é perfeita para desfrutar de bebidas quentes, graças à sua parede dupla que mantém a temperatura por mais tempo. A combinação de materiais cria um equilíbrio entre o rústico e o elegante, tornando-a num brinde sofisticado e único.",
+ "cores": [
+  "branco",
+  "preto"
+ ],
+ "sobConsulta": true,
+ "quantidades": [
+  {
+   "q": 1,
+   "preco": 10
+  },
+  {
+   "q": 10,
+   "preco": 80
+  },
+  {
+   "q": 50,
+   "preco": 110
+  }
+ ],
+ "opcoes": [],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 45
+}
