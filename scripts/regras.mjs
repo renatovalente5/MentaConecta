@@ -186,17 +186,6 @@ export const TAMANHOS = Object.freeze({
 /* O que o Worker do painel aceita gravar (recusa acima); aqui só se lembra, a partir de 80 %. */
 export const TECTOS = Object.freeze({ artigoBytes: 64 * 1024, aviso: 0.8 });
 
-/* As palavras que a lei só deixa usar com prova (Diretiva (UE) 2024/825, aplicável desde 27 set
-   2026: alegações ambientais genéricas; DL 57/2008: práticas enganosas, como «o mais vendido» sem
-   prova) e as certificações que a Menta não nos mostrou. Palavra inteira (com acentos): «preço» e
-   «económicas» não contam. alegacaoDe() devolve a palavra encontrada. */
-export const RE_ALEGACOES = /(^|[^\p{L}\p{N}])(eco-?friendly|ecol[óo]gic[oa]s?|eco|sustent[áa]ve(?:l|is)|sustentabilidade|amig[oa]s? do ambiente|recicl[áa]ve(?:l|is)|reciclad[oa]s?|org[âa]nic[oa]s?|biol[óo]gic[oa]s?|biodegrad[áa]ve(?:l|is)|compost[áa]ve(?:l|is)|neutr[oa]s? em carbono|carbono (?:zero|neutro)|certificad[oa]s?|oeko-?tex|gots|fsc|en ?71|marca[çc][ãa]o ce|mais vendid[oa]s?|best-?sellers?)(?![\p{L}\p{N}])/iu;
-export const alegacaoDe = (texto) => {
-  if (typeof texto !== 'string') return null;
-  const m = texto.match(RE_ALEGACOES);
-  return m ? m[2] : null;
-};
-
 /* ------------------------------------------------------------------ */
 /* Ajudantes que o painel e o Worker também usam                      */
 /* ------------------------------------------------------------------ */
@@ -441,19 +430,6 @@ export function textoDoHorario(horario) {
 
 /* A composição de um tecido: um número com «%» («100 % algodão»). */
 const RE_COMPOSICAO = /\d+(?:[.,]\d+)?\s?%/;
-/* Os textos que o site mostra de um artigo, com o campo de cada um (para as alegações). */
-function textosDoArtigo(a) {
-  const out = [];
-  for (const k of ['nome', 'titulo', 'tipo', 'grupoTipo', 'unidade', 'frase', 'descricao']) if (typeof a[k] === 'string') out.push([k, a[k]]);
-  if (Array.isArray(a.opcoes)) for (const g of a.opcoes) {
-    if (!eObjecto(g)) continue;
-    if (typeof g.grupo === 'string') out.push(['opcoes', g.grupo]);
-    if (Array.isArray(g.opcoes)) for (const o of g.opcoes) if (eObjecto(o) && typeof o.nome === 'string') out.push(['opcoes', o.nome]);
-  }
-  for (const campo of ['areas', 'especificacoes']) if (eObjecto(a[campo])) for (const [k, v] of Object.entries(a[campo])) { out.push([campo, k]); if (typeof v === 'string') out.push([campo, v]); }
-  return out;
-}
-
 /* SOB CONSULTA (`sobConsulta: true`): o site não mostra nenhum preço do artigo, e o cliente diz a quantidade. Os
    preços que ele tiver ficam no ficheiro, para quando voltar a tê-los: nem se conferem nem vão para o site. */
 export const eSobConsulta = (a) => eObjecto(a) && a.sobConsulta === true;
@@ -650,12 +626,6 @@ export function problemasDoArtigo(a, ctx = {}) {
     }
   }
 
-  const alegam = [];
-  for (const [campo, t] of textosDoArtigo(a)) { const w = alegacaoDe(t); if (w) alegam.push([campo, w]); }
-  if (alegam.length) {
-    esconde('alegacoes', alegam[0][0], `«${alegam[0][1]}» é uma palavra que a lei só deixa usar com prova (ou uma certificação que não temos). ${FICA} a tirar.`, { campos: [...new Set(alegam.map((x) => x[0]))] });
-  }
-
   // --- avisa: o que o site mostra na mesma ---------------------------------
   if (!vazio(a.corAlvo) && !CORES_ALVO.includes(a.corAlvo)) avisa('corAlvo', 'corAlvo', '«Onde vai a cor» só pode ser «dentro» (a cor por dentro e na asa) ou ficar vazio.');
   if (!ausente(a.grupoTipo) && typeof a.grupoTipo !== 'string') avisa('grupoTipo:tipo', 'grupoTipo', `«${NOMES_CAMPOS.grupoTipo}» tem de ser texto.`);
@@ -701,15 +671,13 @@ export function problemasDaMarca(d, { producao } = {}) {
   if (!eObjecto(d)) { bloqueia('forma', 'marca', undefined, 'Os dados da marca não têm a forma certa. Só o Renato os pode corrigir.'); return out; }
   const aSerio = typeof producao === 'boolean' ? producao : d.demo === false;
 
-  /* Um texto: obrigatório ou não, o tamanho, os caracteres invisíveis e as alegações. */
+  /* Um texto: obrigatório ou não, o tamanho e os caracteres invisíveis. */
   const umTexto = (campo, s, rotulo, max, { obrigatorio = false, linha = true } = {}) => {
     const v = valorEmCaminho(d, campo);
     if (vazio(v)) { if (obrigatorio) bloqueia(`${campo}:vazio`, s, campo, `O campo «${rotulo}» está vazio: o site precisa deste texto em todas as páginas.`); return; }
     if (typeof v !== 'string') { if (obrigatorio) bloqueia(`${campo}:tipo`, s, campo, `«${rotulo}» tem de ser texto.`); else avisa(`${campo}:tipo`, s, campo, `«${rotulo}» tem de ser texto.`); return; }
     if (v.length > max) avisa(`${campo}:tamanho`, s, campo, `«${rotulo}» tem mais de ${max} caracteres (tem ${v.length}).`);
     if ((linha ? RE_CONTROLO_LINHA : RE_CONTROLO_TEXTO).test(v)) avisa(`${campo}:controlo`, s, campo, `«${rotulo}» tem caracteres invisíveis. Escreva o texto outra vez.`);
-    const w = alegacaoDe(v);
-    if (w) bloqueia(`${campo}:alegacao`, s, campo, `«${rotulo}»: «${w}» é uma palavra que a lei só deixa usar com prova (ou uma certificação que não temos). Tire-a.`);
   };
 
   // --- a marca ---------------------------------------------------------------
@@ -837,8 +805,6 @@ export function problemasDasFamilias(valor, { comArtigos = null } = {}) {
       if (typeof v !== 'string') { bloqueia(`.${campo}:tipo`, campo, `«${rotulo}» da família tem de ser texto.`); return; }
       if (v.length > max) avisa(`.${campo}:tamanho`, campo, `«${rotulo}» da família tem mais de ${max} caracteres (tem ${v.length}).`);
       if (RE_CONTROLO_LINHA.test(v)) avisa(`.${campo}:controlo`, campo, `«${rotulo}» da família tem caracteres invisíveis. Escreva o texto outra vez.`);
-      const w = alegacaoDe(v);
-      if (w) bloqueia(`.${campo}:alegacao`, campo, `«${rotulo}» da família: «${w}» é uma palavra que a lei só deixa usar com prova (ou uma certificação que não temos). Tire-a.`);
     };
     umTexto('nome', f.nome, 'Nome', TAMANHOS.familiaNome, true);
     umTexto('grupo', f.grupo, 'Grupo', TAMANHOS.familiaGrupo, true);
@@ -914,8 +880,6 @@ export function problemasDasCores(valor, { usadas = null } = {}) {
     else {
       if (c.nome.length > TAMANHOS.corNome) avisa(`${k}.nome:tamanho`, `${k}.nome`, `O nome da cor «${curto(c.nome)}» tem mais de ${TAMANHOS.corNome} caracteres.`);
       if (RE_CONTROLO_LINHA.test(c.nome)) avisa(`${k}.nome:controlo`, `${k}.nome`, `O nome da cor «${k}» tem caracteres invisíveis. Escreva-o outra vez.`);
-      const w = alegacaoDe(c.nome);
-      if (w) bloqueia(`${k}.nome:alegacao`, `${k}.nome`, `O nome da cor «${curto(c.nome)}»: «${w}» é uma palavra que a lei só deixa usar com prova. Tire-a.`);
       const n = c.nome.trim().toLowerCase();
       if (nomes.has(n)) avisa(`${k}.nome:repetido`, `${k}.nome`, `Há duas cores com o nome «${curto(c.nome.trim())}» («${nomes.get(n)}» e «${k}»): no site parecem a mesma.`);
       else nomes.set(n, k);
@@ -1004,9 +968,6 @@ export function problemasDosPacks(valor, { artigos = null } = {}) {
       });
     }
     for (const b of ['destaque', 'publicado']) if (!ausente(k[b]) && typeof k[b] !== 'boolean') avisa(`.${b}`, b, `«${b === 'destaque' ? 'Em destaque' : 'Publicado no site'}» tem de ser sim ou não.`);
-    const textos = [['nome', k.nome], ['frase', k.frase], ...(Array.isArray(inc) ? inc.map((t, j) => [`inclui.${j}`, t]) : [])];
-    const alegam = textos.map(([campo, t]) => [campo, alegacaoDe(t)]).filter((x) => x[1]);
-    if (alegam.length) esconde(':alegacoes', alegam[0][0], `«${alegam[0][1]}» é uma palavra que a lei só deixa usar com prova (ou uma certificação que não temos). ${FICA} a tirar.`);
   });
   return out;
 }
@@ -1031,8 +992,6 @@ export function problemasDasDuvidas(valor) {
       if (!temTexto(v)) { bloqueia(`${c}:vazio`, c, `${rotulo} ${i + 1} está vazia: escreva-a, ou tire a dúvida.`); continue; }
       if (v.length > max) avisa(`${c}:tamanho`, c, `${rotulo} ${i + 1} tem mais de ${max} caracteres (tem ${v.length}).`);
       if (RE_CONTROLO_TEXTO.test(v)) avisa(`${c}:controlo`, c, `${rotulo} ${i + 1} tem caracteres invisíveis. Escreva-a outra vez.`);
-      const w = alegacaoDe(v);
-      if (w) bloqueia(`${c}:alegacao`, c, `${rotulo} ${i + 1}: «${w}» é uma palavra que a lei só deixa usar com prova (ou uma certificação que não temos). Tire-a.`);
     }
   });
   return out;

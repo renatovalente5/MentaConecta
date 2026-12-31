@@ -151,9 +151,9 @@ prova('corre fora do Node (num contexto só com o JavaScript e o TextEncoder) e 
 const USADAS = ['problemas', 'problemasDoArtigo', 'problemasDaMarca', 'problemasDasFamilias', 'problemasDasCores', 'problemasDosPacks', 'problemasDasDuvidas',
   'mudancasBloqueadas', 'neutralizar', 'paraOSite', 'descreverEfeitos', 'ordenarComo', 'serializar', 'terminacaoDe', 'gerarSlug', 'slugValido', 'slugDoFicheiro',
   'ficheiroDoArtigo', 'noSite', 'ordemDe', 'nomeDoArtigo', 'familiasDe', 'coresEmUso', 'textoDoHorario', 'nifValido', 'emailValido', 'numeroPortugues',
-  'eTelemovel', 'whatsappValido', 'corValida', 'horaValida', 'redeValida', 'mesmoValor', 'alegacaoDe', 'tituloDoArtigo', 'tituloDaFamilia', 'eSobConsulta', 'semOsPrecos'];
+  'eTelemovel', 'whatsappValido', 'corValida', 'horaValida', 'redeValida', 'mesmoValor', 'tituloDoArtigo', 'tituloDaFamilia', 'eSobConsulta', 'semOsPrecos'];
 const CONSTANTES = ['FICHEIROS', 'PASTAS', 'CAMPOS_ARTIGO', 'CAMPOS_FAMILIA', 'CAMPOS_PACK', 'CAMPOS_COR', 'CAMPOS_MARCA', 'POR_OMISSAO', 'LIMITES', 'TAMANHOS',
-  'NOMES_DESENHOS', 'TECNICAS', 'ICONES_FAMILIA', 'CHAVES_GRUPOS_COR', 'NOMES_GRUPOS_COR', 'TINTAS', 'TAXAS_IVA', 'BLOQUEADOS_MARCA', 'RE_ALEGACOES', 'NOMES_CAMPOS'];
+  'NOMES_DESENHOS', 'TECNICAS', 'ICONES_FAMILIA', 'CHAVES_GRUPOS_COR', 'NOMES_GRUPOS_COR', 'TINTAS', 'TAXAS_IVA', 'BLOQUEADOS_MARCA', 'NOMES_CAMPOS'];
 prova(`exporta o que o painel usa (${USADAS.length} funções, ${CONSTANTES.length} constantes)`, () => {
   assert.deepEqual(USADAS.filter((f) => typeof R[f] !== 'function'), []);
   assert.deepEqual(CONSTANTES.filter((c) => R[c] === undefined), []);
@@ -495,18 +495,18 @@ prova('têxtil (família do grupo «Têxtil»): o «Tecido» com a composição 
   assert.equal(doArtigo((a) => { delete a.especificacoes.Tecido; })[0].efeito, 'esconder');
   igual(daCaneta((a) => { delete a.especificacoes; }), []);
 });
-prova('as palavras que a lei só deixa usar com prova escondem o artigo (como na Dream Art)', () => {
-  for (const [campo, texto, palavra] of [['descricao', 'Algodão orgânico, macio.', 'orgânico'], ['descricao', 'O mais vendido da loja.', 'mais vendido'], ['frase', 'Linha eco, para todos.', 'eco'],
-    ['nome', 'Sustentável', 'Sustentável'], ['descricao', 'Papel 100 % reciclado.', 'reciclado'], ['frase', 'Amiga do ambiente.', 'Amiga do ambiente'], ['descricao', 'Garrafa biodegradável.', 'biodegradável'],
-    ['descricao', 'Algodão certificado OEKO-TEX.', 'certificado'], ['titulo', 'Best-seller da casa', 'Best-seller'], ['frase', 'Eco-friendly.', 'Eco-friendly']]) {
-    const ps = doArtigo((a) => { a[campo] = texto; });
-    igual(ps, [N('alegacoes')]);
-    assert.equal(ps[0].campo, campo);
-    assert.ok(ps[0].mensagem.startsWith(`«${palavra}»`), `${ps[0].mensagem} (esperava «${palavra}»)`);
+/* A Sophia pediu a 31 dez 2026 que o painel deixasse de recusar palavras: o que ela escreve é com ela. */
+prova('nenhuma palavra é recusada nos textos do artigo, das famílias, das cores, dos packs, das dúvidas e da marca', () => {
+  for (const w of ['ecológico', 'reciclável', 'Algodão orgânico', 'Eco-friendly', 'Garrafa biodegradável', 'O mais vendido', 'Certificado FSC', 'Sustentável']) {
+    for (const campo of ['nome', 'titulo', 'frase', 'descricao']) igual(doArtigo((a) => { a[campo] = w; }), []);
+    igual(doArtigo((a) => { a.opcoes[0].opcoes[1].nome = w; }), []);
+    igual(doArtigo((a) => { a.especificacoes.Material = w; }), []);
+    igual(dasFamilias((f) => { f[0].frase = w; f[0].vantagens[0] = w; }), []);
+    igual(dasCores((c) => { c.preto.nome = w; }), []);
+    igual(dosPacks((k) => { k[0].frase = w; }), []);
+    igual(dasDuvidas((d) => { d[0].r = w; }), []);
+    igual(daMarca((m) => { m.descricao = w; m.mensagens.geral = w; }), []);
   }
-  igual(doArtigo((a) => { a.opcoes[0].opcoes[1].nome = 'Papel reciclado'; }), [N('alegacoes')]);
-  igual(doArtigo((a) => { a.especificacoes.Certificação = 'GOTS'; }), [N('alegacoes')]);
-  for (const t of ['Preço económico, garrafas económicas.', 'Cor natural, 100 % algodão.', 'Ecoponto e ecrã táctil.', 'Mais em conta; a que mais pedem.', 'Recomendamos lavar à mão.']) igual(doArtigo((a) => { a.descricao = t; }), []);
 });
 prova('publicado: sim ou não (um rascunho não é um problema); a posição: inteiro de 0 a 9999', () => {
   igual(doArtigo((a) => { a.publicado = false; }), []);
@@ -693,10 +693,6 @@ prova('as mensagens do WhatsApp: as três escritas, a das dúvidas com «{produt
   igual(daMarca((m) => { m.mensagens.teste = ''; }), []);
   igual(daMarca((m) => { m.mensagens.maquete = 'x'.repeat(R.TAMANHOS.mensagem + 1); }), ['avisa marca:mensagens.maquete:tamanho']);
 });
-prova('as palavras que a lei só deixa usar com prova param a publicação (como na Dream Art)', () => {
-  igual(daMarca((m) => { m.descricao = 'Brindes sustentáveis com a sua marca.'; }), [M('descricao:alegacao')]);
-  igual(daMarca((m) => { m.mensagens.geral = 'Olá! Quero os mais vendidos.'; }), [M('mensagens.geral:alegacao')]);
-});
 
 /* ------------------------------------------------------------- as famílias -- */
 grupo('as famílias (problemasDasFamilias)');
@@ -750,10 +746,6 @@ prova('as dúvidas da família: pergunta e resposta escritas', () => {
   igual(dasFamilias((f) => { f[0].duvidas = Array.from({ length: R.TAMANHOS.duvidasFamilia + 1 }, (_, i) => ({ p: `P${i}?`, r: 'R.' })); }), [FA('.duvidas:muitas')]);
   igual(dasFamilias((f) => { f[0].duvidas[0].r = 'x'.repeat(R.TAMANHOS.resposta + 1); }), [FA('.duvidas.0.r:tamanho')]);
 });
-prova('as palavras que a lei só deixa usar com prova param a publicação', () => {
-  igual(dasFamilias((f) => { f[0].frase = 'T-shirts de algodão orgânico.'; }), [F('.frase:alegacao')]);
-  igual(dasFamilias((f) => { f[0].vantagens[0] = 'Tinta ecológica'; }), [F('.vantagens.0:alegacao')]);
-});
 prova('uma família sem artigos no site: lembrete (sai do site, não pára nada)', () => {
   const ps = dasFamilias(undefined, { comArtigos: new Set(['t-shirts']) });
   igual(ps, ['avisa familias:canetas:sem-artigos']);
@@ -773,7 +765,6 @@ prova('cada cor: chave válida, nome, #RRGGBB e um grupo da lista', () => {
   igual(dasCores((c) => { c.preto.grupo = 'cinzentos'; }), [C('preto.grupo')]);
   for (const g of R.CHAVES_GRUPOS_COR) igual(dasCores((c) => { c.preto.grupo = g; }), []);
   igual(dasCores((c) => { c.preto.nome = 'x'.repeat(R.TAMANHOS.corNome + 1); }), ['avisa cores:preto.nome:tamanho']);
-  igual(dasCores((c) => { c.preto.nome = 'Preto reciclado'; }), [C('preto.nome:alegacao')]);
 });
 prova('duas cores com o mesmo nome: avisa', () => igual(dasCores((c) => { c.natural.nome = 'branco'; }), ['avisa cores:natural.nome:repetido']));
 prova('uma cor em uso não pode sair da paleta (avisa na paleta; no artigo, a cor sai)', () => {
@@ -824,7 +815,6 @@ prova('o que inclui, o destaque e o publicado', () => {
   igual(dosPacks((k) => { k[0].destaque = 'sim'; }), ['avisa kits:arranque.destaque']);
   igual(dosPacks((k) => { k[0].destaque = true; k[0].publicado = false; }), []);
 });
-prova('as palavras que a lei só deixa usar com prova escondem o pack', () => igual(dosPacks((k) => { k[0].frase = 'Brindes sustentáveis.'; }), [K(':alegacoes')]));
 prova('um pack com um artigo que não está no site (rascunho, ou escondido por um erro): lembrete', () => {
   const ps = R.problemas(dadosBase((d) => { d.artigos.tejo.publicado = false; }));
   igual(ps, ['avisa kits:arranque:fora:tejo', 'avisa familias:canetas:sem-artigos']);
@@ -842,11 +832,10 @@ prova('não é uma lista: bloqueia; uma dúvida sem pergunta ou resposta: bloque
   igual(dasDuvidas((d) => { d[0].p = ''; }), [D('0.p:vazio')]);
   igual(dasDuvidas((d) => { delete d[0].r; }), [D('0.r:vazio')]);
 });
-prova('os tamanhos e as palavras que a lei só deixa usar com prova', () => {
+prova('os tamanhos das dúvidas', () => {
   igual(dasDuvidas((d) => { d[0].p = 'x'.repeat(R.TAMANHOS.pergunta + 1); }), ['avisa duvidas:0.p:tamanho']);
   igual(dasDuvidas((d) => { d[0].r = 'x'.repeat(R.TAMANHOS.resposta + 1); }), ['avisa duvidas:0.r:tamanho']);
   igual(dasDuvidas((d) => { for (let i = 0; i < R.TAMANHOS.duvidas; i++) d.push({ p: `P${i}?`, r: 'R.' }); }), ['avisa duvidas:muitas']);
-  igual(dasDuvidas((d) => { d[0].r = 'São todos certificados.'; }), [D('0.r:alegacao')]);
 });
 
 /* ------------------------------------------------------------- a neutralização -- */
@@ -998,7 +987,7 @@ prova('nifValido, numeroPortugues, eTelemovel, whatsappValido, emailValido, corV
   assert.ok(R.horaValida('00:00') && R.horaValida('23:59') && !R.horaValida('24:00') && !R.horaValida('9:00'));
   assert.ok(R.redeValida('instagram', 'https://www.instagram.com/menta.conecta/') && !R.redeValida('tiktok', 'https://www.tiktok.com/@menta'));
 });
-prova('noSite, ordemDe, nomeDoArtigo, familiasDe, mesmoValor, alegacaoDe', () => {
+prova('noSite, ordemDe, nomeDoArtigo, familiasDe, mesmoValor', () => {
   assert.ok(R.noSite({}) && R.noSite({ publicado: true }) && !R.noSite({ publicado: false }) && !R.noSite(null));
   assert.equal(R.ordemDe({ ordem: 3 }), 3); assert.equal(R.ordemDe({}), R.POR_OMISSAO.ordem); assert.equal(R.ordemDe({ ordem: '3' }), R.POR_OMISSAO.ordem);
   assert.equal(R.nomeDoArtigo(artigoBase(), 'classica'), 'T-shirt Clássica');
@@ -1007,8 +996,6 @@ prova('noSite, ordemDe, nomeDoArtigo, familiasDe, mesmoValor, alegacaoDe', () =>
   assert.deepEqual(R.familiasDe(familiasBase()), [{ slug: 't-shirts', nome: 'T-shirts', grupo: 'Têxtil' }, { slug: 'canetas', nome: 'Canetas', grupo: 'Escrita e escritório' }]);
   assert.equal(R.familiasDe('{'), null);
   assert.ok(R.mesmoValor({ a: 1, b: null }, { a: 1 }) && !R.mesmoValor([1], [1, 2]));
-  assert.equal(R.alegacaoDe('Algodão Orgânico.'), 'Orgânico');
-  assert.equal(R.alegacaoDe('Preço económico'), null);
 });
 prova('coresEmUso: as cores dos artigos (também os rascunhos) e as das peças dos packs', () => {
   const u = R.coresEmUso(dadosBase((x) => { x.artigos.tejo.publicado = false; }));
