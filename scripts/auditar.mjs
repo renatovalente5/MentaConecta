@@ -123,9 +123,10 @@ const js = gz(todos.filter((f) => f.endsWith('.js'))), css = gz(todos.filter((f)
 if (js > 60 * 1024) mal(`JS com ${Math.round(js / 1024)} KB comprimido (máximo 60)`);
 if (css > 70 * 1024) mal(`CSS com ${Math.round(css / 1024)} KB comprimido (máximo 70)`);
 
-// O movimento tem travão.
-const mov = readFileSync(join(RAIZ, 'assets/css/movimento.css'), 'utf8');
-if (!/prefers-reduced-motion: reduce/.test(mov) || !/data-movimento="parado"/.test(mov)) mal('movimento.css sem a versão parada');
+// Nada se mexe sozinho nem fica a repetir-se, e o pouco que responde a um toque pára com «menos movimento».
+const estilos = ['base', 'componentes', 'paginas'].map((n) => readFileSync(join(RAIZ, `assets/css/${n}.css`), 'utf8')).join('\n');
+if (!/prefers-reduced-motion: reduce/.test(estilos)) mal('o CSS não pára com «menos movimento»');
+if (/\binfinite\b/.test(estilos)) mal('há uma animação que não pára');
 if (dominio && marca.demo && existsSync(join(SAIDA, 'sitemap.xml'))) mal('sitemap numa pré-visualização (as páginas dizem noindex)');
 
 console.log(`${paginas.length} páginas · JS ${Math.round(js / 1024)} KB · CSS ${Math.round(css / 1024)} KB (gzip)`);

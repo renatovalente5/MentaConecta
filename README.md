@@ -4,6 +4,12 @@ Fardamentos, gráfica rápida e brindes com a marca dos clientes. Site estático
 `scripts/gerar.mjs` (Node, sem dependências) para o GitHub Pages; pré-visualização em
 https://renatovalente5.github.io/MentaConecta/ (`noindex` enquanto `demo: true`).
 
+## Este ramo (`simples`)
+
+A versão simples que a loja pediu a 31 dez 2026, ao estilo de três catálogos que ela mandou: página branca, uma só cor (o verde do
+logótipo), uma letra (Figtree; a Bricolage só no nome do logótipo), procura, categorias e fotografias grandes, sem animações. Os
+dados, os endereços, o orçamento e o painel são os mesmos: se a loja a escolher, junta-se à `main` e mais nada muda.
+
 ## Como funciona
 
 - **Dados:** `dados/marca.json` (contactos, mensagens, IVA), `dados/familias.json`,
@@ -11,6 +17,7 @@ https://renatovalente5.github.io/MentaConecta/ (`noindex` enquanto `demo: true`)
   `dados/kits.json` (os packs), `dados/cores.json`, `dados/duvidas.json`.
 - **Desenhos:** os artigos são desenhos SVG (`assets/js/desenhos.js`) pintados por `--cor`;
   mudar a cor é mudar uma variável. O logótipo do visitante aparece em todos os desenhos.
+- **Procura:** `assets/js/procura.js` lê o catálogo do próprio site; nada sai do aparelho.
 - **Pedido:** o visitante junta artigos ao orçamento e envia tudo numa só mensagem por
   WhatsApp ou e-mail. Não há pagamentos no site.
 - **Logótipo da Menta:** `assets/logo/menta-m.png` é o M original, só sem o fundo. Não se
@@ -35,8 +42,8 @@ node scripts/gerar.mjs          # gera o _site/
 node scripts/auditar.mjs        # o travão antes de publicar
 node scripts/servir.mjs         # http://localhost:8940/MentaConecta/
 node scripts/testar.mjs         # a bateria (Chromium e WebKit, computador e telemóvel)
-node scripts/imagens.mjs        # ícones e imagens de partilha
-node scripts/facetas.mjs        # os fundos de triângulos (assets/img/)
+node scripts/imagens.mjs        # ícones e a imagem de partilha
+bash scripts/previa-simples.sh  # a versão simples num endereço à parte (Worker da Cloudflare)
 ```
 
 Cada push para `main` passa a guarda, testa as regras, gera, audita e publica

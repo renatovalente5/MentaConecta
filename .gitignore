@@ -4,3 +4,5 @@ _site/
 node_modules/
 assets/css/site.css
 .cache/
+_previa/
+.wrangler/

@@ -4,9 +4,9 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { icone, iconeFamilia } from './icones.mjs';
+import { icone } from './icones.mjs';
 import { sprite } from '../assets/js/desenhos.js';
-import { desde, euros } from '../assets/js/preco.js';
+import { desde } from '../assets/js/preco.js';
 import { VERSAO as VERSAO_LEGAL, livroReclamacoes, notaChamada } from '../legal-comum/index.mjs';
 import { conferir } from './guarda.mjs';
 import { ordemDe, fotosDoSite, eSobConsulta, semOsPrecos } from './regras.mjs';
@@ -134,19 +134,10 @@ export const familia = (slug) => familias.find((f) => f.slug === slug);
 /* O melhor preço da família, ou null se todos os artigos dela são sob consulta. */
 export const desdeFamilia = (slug) => { const l = produtosDe(slug).map(desde).filter((d) => d != null); return l.length ? Math.min(...l) : null; };
 
-/* ——— Títulos ———
-   As palavras vêm partidas do gerador (cada uma num <span> com o seu índice), e o
-   destaque leva o traço impresso — um caminho desenhado à mão que o CSS desenha.
-   Sem JS o título fica inteiro e parado. */
+/* ——— Títulos ——— */
 export function titulo({ antes = '', destaque = '', depois = '', nivel = 2, classe = '', id = '' } = {}) {
-  let i = 0;
-  const palavras = (t) => esc(t).split(/(\s+)/).map((p) => (/^\s+$/.test(p) || !p ? p : `<span class="p" style="--i:${i++}">${p}</span>`)).join('');
-  const d = destaque ? `<span class="destaque">${palavras(destaque)}${traco()}</span>` : '';
-  return `<h${nivel} class="titulo${classe ? ' ' + classe : ''}"${id ? ` id="${id}"` : ''}>${palavras(antes)}${antes && d ? ' ' : ''}${d}${depois ? ' ' + palavras(depois) : ''}</h${nivel}>`;
+  return `<h${nivel} class="titulo${classe ? ' ' + classe : ''}"${id ? ` id="${id}"` : ''}>${esc([antes, destaque, depois].filter(Boolean).join(' '))}</h${nivel}>`;
 }
-// O traço: um risco de caneta (o CSS desenha-o com um recorte) e a faceta — um
-// triângulo como os do M — que cai no fim dele.
-export const traco = () => `<svg class="traco" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 15 C 58 6, 122 5, 176 10 S 262 18, 288 9" pathLength="1"/></svg><span class="traco-faceta" aria-hidden="true"></span>`;
 
 /* O logótipo: o M deles (o desenho original, só sem o fundo) e o nome escrito ao
    lado, «Menta» fino e «Conecta» forte, como no logótipo. O M nunca se redesenha. */
@@ -171,7 +162,7 @@ export function pagina({ caminho, titulo: t, descricao, corpo, classe = '', json
 <meta name="description" content="${esc(descricao)}">
 <link rel="canonical" href="${canonico}">
 ${marca.demo || !dominio ? '<meta name="robots" content="noindex">' : ''}
-<meta name="theme-color" content="#F4FAF7">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
 <meta property="og:site_name" content="${esc(marca.nome)}">
@@ -184,7 +175,7 @@ ${marca.demo || !dominio ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="${u('assets/favicon.png')}" type="image/png">
 <link rel="apple-touch-icon" href="${u('assets/apple-touch-icon.png')}">
 <link rel="manifest" href="${u('manifest.webmanifest')}">
-<link rel="preload" href="${u('assets/fontes/bricolage-var.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${u('assets/fontes/figtree-var.woff2')}" as="font" type="font/woff2" crossorigin>
 ${preload.join('\n')}
 <link rel="stylesheet" href="${versao('assets/css/site.css')}">
 <script>${CABECA_JS}</script>
@@ -211,9 +202,7 @@ ${scripts.map((s) => `<script type="module" src="${versao(`assets/js/${s}`)}"></
 `;
 }
 
-/* Vai EM LINHA no <head>: marca o JS, repõe a escolha «Pausar movimento» antes da
-   primeira pintura (para nada mexer nem um fotograma) e trata das transições
-   entre páginas (o desenho do cartão voa para a página do produto). */
+/* Vai EM LINHA no <head>: marca o JS, aplica o filtro de cor e a cor com que se chega a um artigo. */
 const CABECA_JS = readFileSync(join(RAIZ, 'assets/js/cabeca.js'), 'utf8')
   .replace(/^\s*\/\*[\s\S]*?\*\/\s*/m, '').trim();
 
@@ -225,63 +214,71 @@ function faixaDemo() {
 /* Sem nenhum pack no site (todos apagados, ou fora do site), não há página dos packs nem ligações para ela. */
 export const temPacks = kits.length > 0;
 const NAV = [
-  ['produtos/', 'Produtos'],
+  ['produtos/', 'Todos os produtos'],
   ...(temPacks ? [['packs/', 'Packs']] : []),
   ['sobre/', 'Sobre'],
   ['contactos/', 'Contactos'],
 ];
+/* As categorias do menu são os grupos das famílias (o campo «grupo», do painel), pela ordem do ficheiro. */
+const grupos = [...new Set(familias.map((f) => f.grupo))].map((nome) => ({ nome, familias: familias.filter((f) => f.grupo === nome) }));
 
-function cabecalho(caminho) {
-  const actual = (c) => (caminho === c || (c !== '' && caminho.startsWith(c)) ? ' aria-current="page"' : '');
-  return `<header class="cabecalho">
-<div class="cabecalho__barra contentor">
-  <a class="cabecalho__marca" href="${u('')}" aria-label="${esc(marca.nome)} — início">${logotipo()}</a>
-  <nav class="cabecalho__nav" aria-label="Principal">
-    <ul>
-      <li><button class="nav-produtos" type="button" aria-expanded="false" aria-controls="painel-produtos"${caminho.startsWith('produtos/') ? ' data-actual' : ''}>Produtos ${icone('chevron')}</button></li>
-      ${NAV.slice(1).map(([c, n]) => `<li><a href="${u(c)}"${actual(c)}>${n}</a></li>`).join('')}
-    </ul>
-  </nav>
-  <div class="cabecalho__accoes">
-    <button class="chip-logo" type="button" hidden data-logo-abrir>${icone('imagem')}<span>O seu logótipo</span></button>
-    <button class="botao-orcamento" type="button" data-orcamento-abrir aria-controls="orcamento">${icone('orcamento')}<span class="botao-orcamento__texto">Orçamento</span><span class="contador" data-contador hidden>0</span></button>
-    <a class="botao-redondo botao-redondo--whatsapp" href="${whatsapp()}" target="_blank" rel="noopener" aria-label="Falar connosco no WhatsApp">${icone('whatsapp')}</a>
-    <button class="botao-menu" type="button" aria-expanded="false" aria-controls="menu-telemovel" aria-label="Abrir o menu">${icone('menu')}</button>
-  </div>
-</div>
-${painelProdutos()}
-</header>`;
+/* A procura: escreve-se e aparecem os artigos (procura.js); o Enter abre a página dos produtos com todos os que
+   respondem. `onde` separa a do topo (computador) da faixa por baixo dele (telemóvel): só uma está à vista. */
+function procura(onde) {
+  return `<form class="procura" role="search" action="${u('produtos/')}" method="get" data-procura>
+  <label class="so-leitor" for="procura-${onde}">Procurar produtos</label>
+  <input id="procura-${onde}" name="q" type="search" placeholder="Procurar produtos" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="procura-${onde}-lista">
+  <button type="submit" aria-label="Procurar">${icone('lupa')}</button>
+  <div class="procura__lista" id="procura-${onde}-lista" role="listbox" aria-label="Produtos encontrados" hidden></div>
+</form>`;
 }
 
-function painelProdutos() {
-  return `<div class="painel-produtos" id="painel-produtos" hidden>
-<div class="contentor painel-produtos__caixa">
-  <p class="painel-produtos__titulo etiqueta">Produtos</p>
-  <ul class="painel-produtos__grelha">
-    ${familias.map((f, i) => `<li style="--i:${i}"><a class="tile-familia" href="${u(`produtos/${f.slug}/`)}" style="--cor:${f.coresCapa[0]}">
-      ${iconeFamilia(f.icone)}<span><b>${esc(f.nome)}</b><small>${desdeFamilia(f.slug) == null ? 'preço sob consulta' : `desde ${euros(desdeFamilia(f.slug))}/un.`}</small></span></a></li>`).join('')}
-  </ul>
-  <div class="painel-produtos__pe">
-    <a class="ligacao" href="${u('produtos/')}">Ver todos os produtos</a>
-    ${temPacks ? `<a class="ligacao" href="${u('packs/')}">Packs para equipas e eventos</a>` : ''}
+function cabecalho(caminho) {
+  return `<header class="cabecalho">
+<div class="cabecalho__barra contentor">
+  <button class="botao-menu" type="button" aria-expanded="false" aria-controls="menu-telemovel" aria-label="Abrir o menu">${icone('menu')}</button>
+  <a class="cabecalho__marca" href="${u('')}" aria-label="${esc(marca.nome)} — início">${logotipo()}</a>
+  ${procura('topo')}
+  <div class="cabecalho__accoes">
+    <button class="chip-logo" type="button" hidden data-logo-abrir>${icone('imagem')}<span>O seu logótipo</span></button>
+    <a class="cabecalho__whatsapp" href="${whatsapp()}" target="_blank" rel="noopener">${icone('whatsapp')}<span>WhatsApp</span></a>
+    <button class="botao-orcamento" type="button" data-orcamento-abrir aria-controls="orcamento">${icone('orcamento')}<span class="botao-orcamento__texto">Orçamento</span><span class="contador" data-contador hidden>0</span></button>
   </div>
 </div>
-</div>`;
+</header>
+<div class="procura-faixa contentor">${procura('faixa')}</div>
+${categorias(caminho)}`;
+}
+
+/* A linha das categorias: um grupo com uma só família é uma ligação para ela; com várias, abre a lista. */
+function categorias(caminho) {
+  const aqui = (c) => (caminho === c || (c !== 'produtos/' && caminho.startsWith(c)) ? ' aria-current="page"' : '');
+  const daqui = (g) => g.familias.some((f) => caminho.startsWith(`produtos/${f.slug}/`));
+  return `<nav class="categorias" aria-label="Principal">
+<ul class="contentor">
+  <li><a href="${u('produtos/')}"${aqui('produtos/')}>Todos os produtos</a></li>
+  ${grupos.map((g, i) => (g.familias.length === 1
+    ? `<li><a href="${u(`produtos/${g.familias[0].slug}/`)}"${aqui(`produtos/${g.familias[0].slug}/`)}>${esc(g.familias[0].nome)}</a></li>`
+    : `<li class="categorias__grupo"><button type="button" aria-expanded="false" aria-controls="grupo-${i}" data-grupo${daqui(g) ? ' data-actual' : ''}>${esc(g.nome)}${icone('chevron')}</button>
+    <ul id="grupo-${i}" hidden>${g.familias.map((f) => `<li><a href="${u(`produtos/${f.slug}/`)}"${aqui(`produtos/${f.slug}/`)}>${esc(f.nome)}</a></li>`).join('')}</ul></li>`)).join('\n  ')}
+  ${NAV.slice(1).map(([c, n]) => `<li${c === 'sobre/' ? ' class="categorias__direita"' : ''}><a href="${u(c)}"${aqui(c)}>${n}</a></li>`).join('')}
+</ul>
+</nav>`;
 }
 
 function menuTelemovel(caminho) {
+  const aqui = (c) => (caminho === c || (c.split('/').length > 2 && caminho.startsWith(c)) ? ' aria-current="page"' : '');
   return `<div class="menu-telemovel" id="menu-telemovel" hidden>
 <div class="menu-telemovel__topo">
   <a class="cabecalho__marca" href="${u('')}" aria-label="${esc(marca.nome)} — início">${logotipo()}</a>
   <button class="botao-redondo" type="button" data-menu-fechar aria-label="Fechar o menu">${icone('fechar')}</button>
 </div>
 <nav class="menu-telemovel__nav" aria-label="Menu">
-  <p class="etiqueta">Produtos</p>
   <ul class="menu-telemovel__familias">
-    ${familias.map((f, i) => `<li style="--i:${i}"><a href="${u(`produtos/${f.slug}/`)}" style="--cor:${f.coresCapa[0]}">${iconeFamilia(f.icone)}<span>${esc(f.nome)}</span></a></li>`).join('')}
+    ${familias.map((f) => `<li><a href="${u(`produtos/${f.slug}/`)}"${aqui(`produtos/${f.slug}/`)}>${esc(f.nome)}</a></li>`).join('')}
   </ul>
   <ul class="menu-telemovel__paginas">
-    ${[['', 'Início'], ...NAV].map(([c, n], i) => `<li style="--i:${i + familias.length}"><a href="${u(c)}"${caminho === c ? ' aria-current="page"' : ''}>${n}</a></li>`).join('')}
+    ${NAV.map(([c, n]) => `<li><a href="${u(c)}"${aqui(c)}>${n}</a></li>`).join('')}
   </ul>
 </nav>
 <div class="menu-telemovel__pe">
@@ -307,16 +304,15 @@ export function telefoneHtml() {
 function rodape() {
   const ano = new Date().getFullYear();
   return `<footer class="rodape escuro">
-<div class="rodape__cores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="contentor rodape__grelha">
   <div class="rodape__marca">
     <a href="${u('')}" class="rodape__logo" aria-label="${esc(marca.nome)} — início">${logotipo()}</a>
-    <p>${esc(comPonto(marca.assinatura))} ${esc(marca.servicos)}.</p>
+    <p>${esc(comPonto(marca.assinatura))}<br>${esc(marca.servicos)}</p>
     <div class="rodape__redes">${redes()}<a class="botao-redondo botao-redondo--whatsapp" href="${whatsapp()}" target="_blank" rel="noopener" aria-label="WhatsApp">${icone('whatsapp')}</a></div>
   </div>
   <div>
     <p class="rodape__titulo">Produtos</p>
-    <ul>${familias.map((f) => `<li><a href="${u(`produtos/${f.slug}/`)}">${esc(f.nome)}</a></li>`).join('') || `<li><a href="${u('produtos/')}">Todos os produtos</a></li>`}</ul>
+    <ul class="rodape__familias">${familias.map((f) => `<li><a href="${u(`produtos/${f.slug}/`)}">${esc(f.nome)}</a></li>`).join('') || `<li><a href="${u('produtos/')}">Todos os produtos</a></li>`}</ul>
   </div>
   <div>
     <p class="rodape__titulo">A ${esc(marca.nome)}</p>
@@ -338,7 +334,6 @@ function rodape() {
     <li><a href="${u('termos/')}">Termos e informação legal</a></li>
     <li><a href="${u('privacidade/')}">Privacidade</a></li>
     <li>${legal('livro', livroReclamacoes({ classe: 'rodape__livro' }))}</li>
-    <li><button type="button" class="botao-movimento" data-movimento aria-pressed="false">${icone('pausa')}<span>Pausar movimento</span></button></li>
   </ul>
 </div>
 ${assinatura({ tom: 'escuro' })}

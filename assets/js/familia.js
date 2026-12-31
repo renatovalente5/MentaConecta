@@ -1,13 +1,11 @@
 // A GRELHA DE UMA FAMÍLIA: filtro de cor (o CSS recolore e esconde; aqui só se
 // muda html[data-cor] e a morada), tipo, tinta, ordenar, contador e estado vazio.
-// Guarda a ordem visível para o «anterior/seguinte» da página do produto.
 const html = document.documentElement;
 const grelha = document.querySelector('[data-grelha]');
 const filtros = document.querySelector('[data-filtros]');
 const conta = document.querySelector('[data-conta]');
 const vazio = document.querySelector('[data-vazio]');
 const cartoes = [...grelha.querySelectorAll('.cartao')];
-const familia = location.pathname.split('/').filter(Boolean).at(-1);
 
 const valor = (n) => filtros.querySelector(`[name="${n}"]`)?.value || '';
 const corEscolhida = () => filtros.querySelector('input[name="cor"]:checked')?.value || '';
@@ -24,15 +22,11 @@ function aplicar({ morada = true } = {}) {
   const n = cartoes.filter(visivel).length;
   conta.textContent = `${n} ${n === 1 ? 'modelo' : 'modelos'}`;
   vazio.hidden = n > 0;
-  // Os cartões que voltam entram outra vez em cascata.
-  let d = 0;
-  for (const c of ordenados) if (visivel(c)) { c.classList.remove('visivel'); c.style.setProperty('--d', String(Math.min(d++, 8))); void c.offsetWidth; c.classList.add('visivel'); }
   if (morada) {
     const u = new URL(location.href);
     for (const [k, v] of [['cor', cor], ['tipo', tipo], ['tinta', tinta], ['ordem', ordem]]) { if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); }
     history.replaceState(history.state, '', u);
   }
-  try { sessionStorage.setItem('menta:ordem', JSON.stringify({ familia, cor, slugs: ordenados.filter(visivel).map((c) => c.querySelector('a').pathname.split('/').filter(Boolean).at(-1)) })); } catch { /* sem ordem guardada */ }
 }
 
 // O estado vem da morada (partilhável); o cabeca.js já pôs html[data-cor].

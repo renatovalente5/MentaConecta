@@ -1,10 +1,10 @@
 // AS PÁGINAS. Cada função devolve o HTML de uma página inteira (via `pagina()`).
 import { pagina, titulo, esc, u, abs, marca, familias, produtos, kits, cores, produtosDe, familia, desdeFamilia, whatsapp, telefoneHtml, porDefinir, ou, ler, legal, logotipo, ogDaFamilia, imagemDaFoto, contar, comPonto, temPacks } from './site.mjs';
-import { icone, iconeFamilia } from './icones.mjs';
+import { icone } from './icones.mjs';
 import { instancia, AREAS } from '../assets/js/desenhos.js';
-import { euros, comIva, desde, unitario, total, minimo, tabela, linhaDoEscalao, maisDaOpcao, GRUPOS_COR, textoSobre } from '../assets/js/preco.js';
+import { euros, comIva, desde, unitario, total, minimo, tabela, linhaDoEscalao, maisDaOpcao, GRUPOS_COR } from '../assets/js/preco.js';
 import { ralHtml, livroReclamacoes } from '../legal-comum/index.mjs';
-import { textoDoHorario, gerarSlug } from './regras.mjs';
+import { textoDoHorario } from './regras.mjs';
 
 const IVA = marca.iva ?? 23;
 const comI = (c) => comIva(c, IVA);
@@ -25,7 +25,7 @@ export function precoPar(centimos, { sufixo = '', classe = '' } = {}) {
 const ALVOS = ['#209478', '#D81C5C', '#1B1D24', '#FFEC08', '#F48020', '#E43C30', '#9C2060', '#44A088', '#F89C1C'];
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const dist = (a, b) => { const [x, y] = [rgb(a), rgb(b)]; return (x[0] - y[0]) ** 2 + (x[1] - y[1]) ** 2 + (x[2] - y[2]) ** 2; };
-const corPrincipal = (p) => {
+export const corPrincipal = (p) => {
   const daFoto = p.coresDet.find((c) => c.chave === p.fotosDet[0]?.cor);
   if (daFoto) return daFoto;
   const i = produtosDe(p.familia).indexOf(p) + familias.findIndex((f) => f.slug === p.familia) * 2;
@@ -55,51 +55,54 @@ function migalhas(itens) {
   return { html, ld };
 }
 
-function duvidas(lista, { id = 'duvidas', tituloAntes = 'O que costumam', destaque = 'perguntar.' } = {}) {
+function duvidas(lista, { id = 'duvidas', titulo: t = 'Dúvidas' } = {}) {
   return `<section class="seccao seccao--duvidas" id="${id}" aria-labelledby="${id}-t">
-<div class="contentor contentor--estreito">
-  <header class="seccao__topo">${titulo({ antes: tituloAntes, destaque, id: `${id}-t` })}</header>
+<div class="contentor duas">
+  <h2 class="titulo" id="${id}-t">${esc(t)}</h2>
   <div class="duvidas" data-duvidas>
-    ${lista.map((d, i) => `<details class="duvida" name="${id}"${i === 0 ? '' : ''}><summary><span class="duvida__ponto" aria-hidden="true"></span><span>${esc(d.p)}</span>${icone('mais', { classe: 'duvida__mais' })}</summary><div class="duvida__r"><p>${esc(d.r)}</p></div></details>`).join('')}
+    ${lista.map((d) => `<details class="duvida" name="${id}"><summary><span>${esc(d.p)}</span>${icone('mais', { classe: 'duvida__mais' })}</summary><div class="duvida__r"><p>${esc(d.r)}</p></div></details>`).join('')}
   </div>
 </div>
 </section>`;
 }
 const faqLd = (lista) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: lista.map((d) => ({ '@type': 'Question', name: d.p, acceptedAnswer: { '@type': 'Answer', text: d.r } })) });
 
+/* A faixa cinzenta com que as páginas acabam: a maquete. */
 function fecho() {
-  return `<section class="seccao seccao--fecho">
+  return `<section class="seccao">
 <div class="contentor">
-  <div class="fecho escuro">
-    <div class="fecho__facetas" aria-hidden="true"></div>
-    <div class="fecho__texto">
-      ${titulo({ antes: 'Comece pela', destaque: 'maquete.' })}
-      <p class="lead">Envie-nos o logótipo e diga-nos o que precisa. A maquete é grátis e sem compromisso.</p>
-      <div class="accoes">
-        <a class="botao botao--principal" href="${whatsapp(marca.mensagens.maquete)}" target="_blank" rel="noopener">Pedir maquete grátis ${icone('seta', { classe: 'seta' })}</a>
-        <a class="botao botao--claro" href="${u('produtos/')}">Ver produtos</a>
-      </div>
+  <div class="faixa">
+    <div>
+      <h2 class="titulo">Peça a maquete grátis</h2>
+      <p>Envie-nos o logótipo e diga-nos o que precisa. A maquete é grátis e sem compromisso.</p>
     </div>
+    <a class="botao botao--principal" href="${whatsapp(marca.mensagens.maquete)}" target="_blank" rel="noopener">${icone('whatsapp')} Pedir pelo WhatsApp</a>
   </div>
 </div>
 </section>`;
 }
 
-/* ——— Fichas de amostra das famílias ——— */
-function amostraFamilia(f, i = 0) {
-  const ps = produtosDe(f.slug);
-  const d = f.desenhos[0];
-  return `<li class="amostra" style="--i:${i};--cor:${f.coresCapa[0]};--tinta-amostra:${textoSobre(f.coresCapa[0])}">
-  <a class="amostra__ligacao" href="${u(`produtos/${f.slug}/`)}">
-    <span class="amostra__cor">${instancia(d, { cor: f.coresCapa[1], classe: 'amostra__desenho' })}<span class="amostra__nome-cor">${esc(f.nome)}</span></span>
-    <span class="amostra__corpo">
-      <b class="amostra__titulo">${iconeFamilia(f.icone)}${esc(f.nome)}</b>
-      <span class="amostra__frase">${esc(f.frase)}</span>
-      <span class="amostra__preco">${desdeFamilia(f.slug) == null ? '<b>Preço sob consulta</b>' : `desde <b class="preco-num">${euros(desdeFamilia(f.slug))}</b>${maisIva}/un.`}</span>
-      <span class="amostra__n">${contar(ps.length, 'modelo', 'modelos')} ${icone('seta', { classe: 'seta' })}</span>
-    </span>
-  </a>
-</li>`;
+/* ——— As categorias (uma por família) ———
+   A imagem é a fotografia do primeiro artigo que a tenha; sem nenhuma, o desenho da família. */
+const CALMAS = ['#1B1D24', '#209478'];
+function categoria(f, { preco = false } = {}) {
+  const foto = produtosDe(f.slug).find((p) => p.fotosDet.length)?.fotosDet[0];
+  /* (um cartão de visita todo preto não se percebe) */
+  const cor = f.desenhos[0] === 'cartoes' ? CALMAS[1] : f.coresCapa.find((c) => CALMAS.includes(c)) || f.coresCapa[1] || f.coresCapa[0];
+  const d = desdeFamilia(f.slug);
+  return `<li class="categoria"><a href="${u(`produtos/${f.slug}/`)}">
+    <span class="categoria__imagem">${foto ? imagemDaFoto(foto, { tamanhos: '(max-width: 640px) 30vw, 220px' }) : instancia(f.desenhos[0], { cor })}</span>
+    <span class="categoria__nome">${esc(f.nome)}</span>
+    ${preco ? `<span class="categoria__preco">${d == null ? 'Preço sob consulta' : `desde ${euros(d)}${maisIva}`}</span>` : ''}
+  </a></li>`;
+}
+/* Os packs também têm a sua, com a primeira peça do primeiro pack. */
+function categoriaPacks({ preco = false } = {}) {
+  return `<li class="categoria"><a href="${u('packs/')}">
+    <span class="categoria__imagem categoria__imagem--pack">${kits[0].pecas.slice(0, 2).map((x) => instancia(produtos.find((y) => y.slug === x.produto).desenho, { cor: cores[x.cor].hex })).join('')}</span>
+    <span class="categoria__nome">Packs</span>
+    ${preco ? `<span class="categoria__preco">desde ${euros(Math.round(Math.min(...kits.map((k) => k.preco)) * 100))}${maisIva}</span>` : ''}
+  </a></li>`;
 }
 /* ——— Cartão de produto (grelha da família, «combina com») ——— */
 function grupos(p) { return [...new Set(p.coresDet.map((c) => c.grupo))]; }
@@ -116,20 +119,14 @@ function cartaoProduto(p, i = 0) {
   const porGrupoAttr = Object.entries(porGrupo).map(([g, x]) => ` data-g-${g}="${x.chave}"`).join('');
   const dentro = p.corAlvo === 'dentro';
   const d = desde(p);
-  const atributos = Object.entries(p.atributos || {});
-  const tinta = p.tinta ? `<span class="chip chip--tinta chip--${p.tinta}">${icone('caneta')}Tinta ${esc(p.tinta)}</span>` : '';
-  const areas = p.areas ? Object.entries(p.areas).slice(0, 2).map(([n, v]) => `<span class="chip">${esc(n)} ${esc(v.replace(/^até /, ''))}</span>`).join('') : '';
   return `<li class="cartao" style="--i:${i};--cor-base:${c.hex};${vars}" data-grupos="${grupos(p).join(' ')}" data-preco="${d ?? ''}" data-ordem="${p.ordem}" data-tipo="${esc(p.grupoTipo || '')}" data-tinta="${esc(p.tinta || '')}" data-hex="${c.hex}" data-chave="${c.chave}"${porGrupoAttr}${dentro ? ' data-alvo="dentro"' : ''}>
   <a class="cartao__ligacao" href="${u(`produtos/${p.familia}/${p.slug}/`)}">
     ${p.fotosDet.length
     ? `<span class="cartao__foto">${imagemDaFoto(p.fotosDet[0], { tamanhos: '(max-width: 560px) 46vw, (max-width: 1100px) 30vw, 280px' })}</span>`
     : `<span class="cartao__desenho">${instancia(p.desenho, { cor: null, classe: dentro ? 'desenho--dentro' : '' })}</span>`}
     <span class="cartao__corpo">
-      <span class="cartao__tipo">${esc(p.tipo)}</span>
-      <span class="cartao__nome">${esc(p.nome)}</span>
-      <span class="cartao__frase">${esc(p.frase)}</span>
-      ${tinta || areas ? `<span class="cartao__chips">${tinta}${areas}</span>` : ''}
-      <span class="cartao__cores"><span class="pontos" aria-hidden="true">${p.coresDet.slice(0, 6).map((x) => `<i style="--p:${x.hex}" data-hex="${x.hex}" data-chave="${x.chave}"></i>`).join('')}</span>${p.coresDet.length} ${p.coresDet.length === 1 ? 'cor' : 'cores'}</span>
+      <span class="cartao__nome">${esc(p.titulo)}</span>
+      <span class="cartao__cores"><span class="pontos" aria-hidden="true">${p.coresDet.slice(0, 5).map((x) => `<i style="--p:${x.hex}" data-hex="${x.hex}" data-chave="${x.chave}"></i>`).join('')}</span>${p.coresDet.length} ${p.coresDet.length === 1 ? 'cor' : 'cores'}</span>
       <span class="cartao__preco">${d == null ? '<b class="cartao__consulta">Preço sob consulta</b>' : `desde ${precoPar(d, { sufixo: '' })}<small class="cartao__q">por unidade, em ${p.quantidades.at(-1).q} ${esc(p.unidade || 'un.')}</small>`}</span>
     </span>
   </a>
@@ -147,113 +144,102 @@ function cartaoKit(k, { ligacao = true } = {}) {
     <p class="kit__frase">${esc(k.frase)}</p>
     <ul class="kit__lista">${c.map((pc) => `<li><b>${pc.quantidade}×</b> ${esc(pc.p.titulo)}</li>`).join('')}</ul>
     <p class="kit__preco">${precoPar(preco)}<small>por pack · mínimo ${contar(k.minimo, 'pack', 'packs')}</small></p>
-    ${ligacao ? `<a class="botao botao--claro botao--pequeno" href="${u(`packs/#kit-${k.slug}`)}">Montar este pack ${icone('seta', { classe: 'seta' })}</a>` : ''}
+    ${ligacao ? `<a class="botao botao--claro botao--pequeno" href="${u(`packs/#kit-${k.slug}`)}">Montar este pack</a>` : ''}
   </div>
 </article>`;
 }
 
 /* ———————————————————————————————— INÍCIO ———————————————————————————————— */
 export function inicio() {
-  const palco = [
-    ['tshirt', '#FFEC08', 'palco__peca--tshirt'], ['polo', '#1B1D24', 'palco__peca--polo'], ['garrafa-termica', '#D81C5C', 'palco__peca--garrafa'],
-    ['bone', '#FFFFFF', 'palco__peca--bone'], ['caneta-touch', '#1B1D24', 'palco__peca--caneta'],
-  ];
-  const ciclos = { tshirt: ['#FFEC08', '#FFFFFF', '#209478', '#FFEC08', '#FFFFFF'], polo: ['#1B1D24', '#FFEC08', '#FFFFFF', '#209478', '#D81C5C'], 'garrafa-termica': ['#D81C5C', '#1B1D24', '#209478', '#F4F4F2', '#F48020'], bone: ['#FFFFFF', '#1B1D24', '#D81C5C', '#FFEC08', '#209478'], 'caneta-touch': ['#1B1D24', '#D81C5C', '#209478', '#F48020', '#FFFFFF'] };
+  /* As duas primeiras famílias do ficheiro (a ordem é a do painel) mostram já quatro artigos. */
+  const emLinha = familias.filter((f) => produtosDe(f.slug).length >= 4).slice(0, 2);
   const corpo = `
-<section class="heroi">
-  <div class="heroi__fundo" aria-hidden="true"></div>
-  <div class="contentor heroi__grelha">
-    <div class="heroi__texto">
-      <p class="etiqueta">${esc(marca.servicos)}</p>
-      <h1 class="titulo titulo--heroi visivel"><span class="so-leitor">Fardas e brindes com a sua marca.</span><span aria-hidden="true">${titulo({ antes: 'Fardas e brindes', destaque: 'com a sua marca.', nivel: 1 }).replace(/^<h1 class="titulo">|<\/h1>$/g, '')}</span></h1>
-      <p class="lead heroi__lead">Escolha o artigo, a cor e a quantidade, veja o preço na hora e envie o pedido pelo WhatsApp.</p>
-      <div class="accoes">
-        <a class="botao botao--principal vivo" href="${u('produtos/')}">Ver produtos ${icone('seta', { classe: 'seta' })}</a>
-        <a class="botao botao--whatsapp" href="${whatsapp()}" target="_blank" rel="noopener">${icone('whatsapp')} WhatsApp</a>
+<section class="capa">
+  <div class="contentor">
+    <div class="capa__faixa">
+      <div class="capa__texto">
+        <h1>Fardas e brindes com a sua marca</h1>
+        <p>Escolha o artigo, a cor e a quantidade, veja o preço na hora e envie o pedido pelo WhatsApp.</p>
+        <a class="botao botao--branco" href="${u('produtos/')}">Ver produtos</a>
       </div>
-      <p class="atendimento" data-atendimento="${esc(JSON.stringify(marca.horario))}" hidden><i aria-hidden="true"></i><span></span></p>
+      <img class="capa__foto" src="${u('assets/img/capa-caneca-1100.webp')}" srcset="${u('assets/img/capa-caneca-640.webp')} 640w, ${u('assets/img/capa-caneca-1100.webp')} 1100w" sizes="(max-width: 760px) 80vw, 600px" width="1100" height="774" alt="Uma caneca personalizada na palma da mão" fetchpriority="high">
     </div>
-    <div class="palco" data-palco>
-      <div class="palco__fundo" aria-hidden="true"></div>
-      <div class="palco__facetas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      ${palco.map(([d, c, cl], i) => `<div class="palco__peca ${cl}" style="--i:${i}" data-ciclo="${ciclos[d].join(',')}">${instancia(d, { cor: c })}</div>`).join('')}
-      <div class="palco__accoes">
-        <button class="botao botao--branco botao--pequeno" type="button" data-logo-carregar>${icone('carregar')} Experimentar com o meu logótipo</button>
-        <button class="botao-redondo palco__pausa" type="button" data-palco-pausa aria-pressed="false" aria-label="Pausar as cores">${icone('pausa', { classe: 'i-pausa' })}${icone('tocar', { classe: 'i-tocar' })}</button>
-      </div>
-    </div>
+    <ul class="garantias">
+      <li>${icone('maquete')}<span><b>Maquete grátis</b>Vê o seu logótipo no produto antes de pagar</span></li>
+      <li>${icone('relogio')}<span><b>Prazo</b>${esc(marca.entrega[0].toUpperCase() + marca.entrega.slice(1))}</span></li>
+      <li>${icone('camiao')}<span><b>Entrega</b>${esc(marca.portes.split(';')[0])}</span></li>
+    </ul>
   </div>
 </section>
 
 ${familias.length ? `<section class="seccao" id="produtos" aria-labelledby="produtos-t">
   <div class="contentor">
-    <header class="seccao__topo">
-      <p class="etiqueta">Produtos</p>
-      ${titulo({ antes: 'Tudo o que leva', destaque: 'a sua marca.', id: 'produtos-t' })}
-      <p class="lead">Escolha uma família para ver cada modelo, com as cores e o preço.</p>
-    </header>
-    <ul class="amostras" role="list">${familias.map(amostraFamilia).join('')}</ul>
+    <header class="seccao__topo"><h2 class="titulo" id="produtos-t">Categorias</h2><a class="ligacao" href="${u('produtos/')}">Ver todos os produtos</a></header>
+    <ul class="categorias-grelha" role="list">${familias.map((f) => categoria(f)).join('')}${temPacks ? categoriaPacks() : ''}</ul>
   </div>
 </section>` : ''}
 
-${temPacks ? `<section class="seccao seccao--kits" aria-labelledby="packs-t">
+${emLinha.map((f) => `<section class="seccao" aria-labelledby="linha-${f.slug}">
   <div class="contentor">
-    <header class="seccao__topo seccao__topo--lado">
-      <div>
-        <p class="etiqueta">Packs</p>
-        ${titulo({ antes: 'Um pack por pessoa,', destaque: 'pronto a vestir.', id: 'packs-t' })}
-      </div>
-      <a class="ligacao" href="${u('packs/')}">Ver todos os packs</a>
-    </header>
-    <div class="kits">${kits.map((k) => cartaoKit(k)).join('')}</div>
+    <header class="seccao__topo"><h2 class="titulo" id="linha-${f.slug}">${esc(f.nome)}</h2><a class="ligacao" href="${u(`produtos/${f.slug}/`)}">Ver ${f.artigo === 'o' ? 'os' : 'as'} ${contar(produtosDe(f.slug).length, 'modelo', 'modelos').replace(/^(\d+) .*/, '$1')} ${esc(f.nome.toLowerCase())}</a></header>
+    <ul class="grelha fila" role="list">${produtosDe(f.slug).slice(0, 4).map(cartaoProduto).join('')}</ul>
+  </div>
+</section>`).join('\n')}
+
+${temPacks ? `<section class="seccao" aria-labelledby="packs-t">
+  <div class="contentor">
+    <header class="seccao__topo"><h2 class="titulo" id="packs-t">Packs para equipas e eventos</h2><a class="ligacao" href="${u('packs/')}">Ver todos os packs</a></header>
+    <div class="kits fila">${kits.slice(0, 4).map((k) => cartaoKit(k)).join('')}</div>
   </div>
 </section>
 ` : ''}
-<section class="seccao seccao--passos" aria-labelledby="passos-t">
+<section class="seccao" aria-labelledby="passos-t">
   <div class="contentor">
-    <header class="seccao__topo">
-      <p class="etiqueta">Como funciona</p>
-      ${titulo({ antes: 'Três passos,', destaque: 'sem surpresas.', id: 'passos-t' })}
-    </header>
-    <ol class="passos" data-passos>
-      <li class="passo"><span class="passo__n">1</span><span class="passo__icone">${iconeFamilia('orcamento')}</span><h3>Escolha</h3><p>Junte ao orçamento os produtos, as cores e as quantidades.</p></li>
-      <li class="passo"><span class="passo__n">2</span><span class="passo__icone">${iconeFamilia('maquete')}</span><h3>Aprove a maquete</h3><p>Enviamos-lhe a maquete com o seu logótipo. Só produzimos depois do seu sim.</p></li>
-      <li class="passo"><span class="passo__n">3</span><span class="passo__icone">${iconeFamilia('camiao')}</span><h3>Receba</h3><p>Pronto em ${esc(marca.entrega)}. ${esc(marca.portes)}.</p></li>
-    </ol>
+    <div class="pedir">
+      <h2 class="titulo" id="passos-t">Como pedir</h2>
+      <ol class="passos">
+        <li><h3>Escolha</h3><p>Junte ao orçamento os produtos, as cores e as quantidades.</p></li>
+        <li><h3>Aprove a maquete</h3><p>Enviamos-lhe a maquete com o seu logótipo. Só produzimos depois do seu sim.</p></li>
+        <li><h3>Receba</h3><p>Pronto em ${esc(marca.entrega)}.</p></li>
+      </ol>
+      <a class="botao botao--principal" href="${whatsapp()}" target="_blank" rel="noopener">${icone('whatsapp')} Falar no WhatsApp</a>
+    </div>
   </div>
 </section>
 
-${duvidasGerais.length ? duvidas(duvidasGerais) : ''}
-${fecho()}`;
+${duvidasGerais.length ? duvidas(duvidasGerais) : ''}`;
   const ld = [{
     '@context': 'https://schema.org', '@type': 'Organization', name: marca.nome, url: abs(''), logo: abs('assets/logo/menta-m.png'), slogan: marca.assinatura,
     ...(porDefinir(marca.email) ? { email: marca.email } : {}), ...(porDefinir(marca.telefone) ? { telephone: marca.telefone } : {}),
   }, duvidasGerais.length ? faqLd(duvidasGerais) : null];
-  const desenhos = [...palco.map((p) => p[0]), ...familias.map((f) => f.desenhos[0]), ...kits.flatMap((k) => k.pecas.map((pc) => produtos.find((p) => p.slug === pc.produto).desenho))];
-  return pagina({ caminho: '', titulo: '', descricao: marca.descricao, corpo, classe: 'p-inicio', jsonld: ld, desenhos, scripts: ['inicio.js'] });
+  const desenhos = [...familias.map((f) => f.desenhos[0]), ...emLinha.flatMap((f) => produtosDe(f.slug).slice(0, 4).map((p) => p.desenho)), ...kits.flatMap((k) => k.pecas.map((pc) => produtos.find((p) => p.slug === pc.produto).desenho))];
+  return pagina({ caminho: '', titulo: '', descricao: marca.descricao, corpo, classe: 'p-inicio', jsonld: ld, desenhos });
 }
 
 /* ———————————————————————————————— PRODUTOS (todas as famílias) ———————————————————————————————— */
 export function produtosIndice() {
-  const grupos = [...new Set(familias.map((f) => f.grupo))];
   const m = migalhas([['Início', ''], ['Produtos', 'produtos/']]);
   const corpo = `
 <section class="pagina-topo">
   <div class="contentor">
     ${m.html}
-    <p class="etiqueta">Produtos</p>
-    ${titulo({ antes: 'Tudo o que leva', destaque: 'a sua marca.', nivel: 1 })}
-    <p class="lead">${produtos.length ? `${contar(familias.length, 'família', 'famílias')}, ${contar(produtos.length, 'modelo', 'modelos')}. Os preços já incluem a personalização indicada. ${esc(marca.portes)}.` : 'Estamos a preparar o catálogo. Diga-nos o que precisa pelo WhatsApp.'}</p>
+    <h1 class="titulo" data-titulo-produtos>Todos os produtos</h1>
+    <p class="lead" data-lead-produtos>${produtos.length ? `Os preços já incluem a personalização indicada. ${esc(marca.portes)}.` : 'Estamos a preparar o catálogo. Diga-nos o que precisa pelo WhatsApp.'}</p>
   </div>
 </section>
-${grupos.map((g) => `<section class="seccao seccao--grupo" aria-labelledby="g-${gerarSlug(g)}">
+<section class="seccao" data-resultados hidden aria-labelledby="resultados-t">
   <div class="contentor">
-    <h2 class="grupo__titulo" id="g-${gerarSlug(g)}">${esc(g)}</h2>
-    <ul class="amostras" role="list">${familias.filter((f) => f.grupo === g).map(amostraFamilia).join('')}</ul>
+    <h2 class="so-leitor" id="resultados-t">Resultados</h2>
+    <ul class="grelha" role="list" data-resultados-lista></ul>
   </div>
-</section>`).join('')}
+</section>
+<section class="seccao" data-familias aria-label="Categorias">
+  <div class="contentor">
+    <ul class="categorias-grelha categorias-grelha--grande" role="list">${familias.map((f) => categoria(f, { preco: true })).join('')}${temPacks ? categoriaPacks({ preco: true }) : ''}</ul>
+  </div>
+</section>
 ${fecho()}`;
-  return pagina({ caminho: 'produtos/', titulo: 'Produtos', descricao: `${familias.map((f) => f.nome).join(', ').replace(/, ([^,]+)$/, ' e $1') || 'Fardamentos e brindes'} com o logótipo da sua empresa.`, corpo, jsonld: [m.ld], desenhos: familias.map((f) => f.desenhos[0]) });
+  return pagina({ caminho: 'produtos/', titulo: 'Produtos', descricao: `${familias.map((f) => f.nome).join(', ').replace(/, ([^,]+)$/, ' e $1') || 'Fardamentos e brindes'} com o logótipo da sua empresa.`, corpo, classe: 'p-produtos', jsonld: [m.ld], desenhos: [...familias.map((f) => f.desenhos[0]), ...(kits[0]?.pecas || []).map((pc) => produtos.find((p) => p.slug === pc.produto).desenho)] });
 }
 
 /* ———————————————————————————————— FAMÍLIA ———————————————————————————————— */
@@ -267,19 +253,12 @@ export function paginaFamilia(f) {
   const filtroCor = f.filtros?.cor !== false && gruposUsados.length >= 2;
   const d = desdeFamilia(f.slug);
   const corpo = `
-<section class="familia-topo" style="--cor:${f.coresCapa[0]}">
-  <div class="contentor familia-topo__grelha">
-    <div>
-      ${m.html}
-      <p class="etiqueta">${esc(f.nome)}</p>
-      ${titulo({ antes: f.h1.antes, destaque: f.h1.destaque, nivel: 1 })}
-      <p class="lead">${esc(f.frase)}</p>
-      <p class="familia-topo__preco">${d == null ? 'Preço sob consulta' : `desde ${precoPar(d)} <small>por unidade</small>`}</p>
-      ${f.vantagens.length ? `<ul class="incluidos">${f.vantagens.slice(0, 3).map((v) => `<li>${icone('visto')}${esc(v)}</li>`).join('')}</ul>` : ''}
-    </div>
-    <div class="familia-topo__desenhos" aria-hidden="true">
-      ${f.desenhos.map((dd, i) => `<span class="familia-topo__peca" style="--i:${i}">${instancia(dd, { cor: ['#FFFFFF', '#209478', '#1B1D24'][i] })}</span>`).join('')}
-    </div>
+<section class="pagina-topo">
+  <div class="contentor">
+    ${m.html}
+    ${titulo({ antes: f.h1.antes, destaque: f.h1.destaque, nivel: 1 })}
+    <p class="lead">${esc(f.frase)}</p>
+    ${f.vantagens.length ? `<ul class="incluidos">${f.vantagens.slice(0, 3).map((v) => `<li>${icone('visto')}${esc(v)}</li>`).join('')}</ul>` : ''}
   </div>
 </section>
 
@@ -306,28 +285,25 @@ export function paginaFamilia(f) {
 
 <section class="seccao seccao--outra">
   <div class="contentor">
-    <div class="outra">
-      <div class="outra__registo" aria-hidden="true">${iconeFamilia(f.icone)}</div>
+    <div class="faixa">
       <div>
-        <h2 class="outra__titulo">Procura outra coisa?</h2>
+        <h2 class="titulo">Procura outra coisa?</h2>
         <p>Diga-nos o que precisa: outro modelo, outra cor, outra quantidade. Trabalhamos com mais fornecedores.</p>
       </div>
       <a class="botao botao--whatsapp" href="${whatsapp(`Olá! Procuro ${f.nome.toLowerCase()} que não encontrei no site: `)}" target="_blank" rel="noopener">${icone('whatsapp')} Perguntar</a>
     </div>
   </div>
 </section>
-${f.duvidas?.length ? duvidas(f.duvidas, { id: 'duvidas-familia', tituloAntes: 'Dúvidas sobre', destaque: f.nome.toLowerCase() + '.' }) : ''}`;
+${f.duvidas?.length ? duvidas(f.duvidas, { id: 'duvidas-familia', titulo: `Dúvidas sobre ${f.nome.toLowerCase()}` }) : ''}`;
   const ld = [m.ld, f.duvidas?.length ? faqLd(f.duvidas) : null,
     marca.demo ? null : { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`produtos/${f.slug}/${p.slug}/`), name: p.titulo })) }];
-  return pagina({ caminho: `produtos/${f.slug}/`, titulo: `${f.h1.antes} ${f.h1.destaque}`, descricao: `${comPonto(f.frase)}${d == null ? '' : ` Desde ${euros(d)}${maisIva} por unidade.`} Maquete grátis e acompanhamento por WhatsApp.`, corpo, classe: 'p-familia', jsonld: ld, desenhos: [...ps.map((p) => p.desenho), ...f.desenhos], scripts: ['familia.js'], og: ogDaFamilia(f.slug) });
+  return pagina({ caminho: `produtos/${f.slug}/`, titulo: `${f.h1.antes} ${f.h1.destaque}`, descricao: `${comPonto(f.frase)}${d == null ? '' : ` Desde ${euros(d)}${maisIva} por unidade.`} Maquete grátis e acompanhamento por WhatsApp.`, corpo, classe: 'p-familia', jsonld: ld, desenhos: ps.map((p) => p.desenho), scripts: ['familia.js'], og: ogDaFamilia(f.slug) });
 }
 
 /* ———————————————————————————————— PRODUTO ———————————————————————————————— */
 export function paginaProduto(p) {
   const f = familia(p.familia);
   const ps = produtosDe(f.slug);
-  const i = ps.indexOf(p);
-  const ant = ps[i - 1], seg = ps[i + 1];
   const m = migalhas([['Início', ''], ['Produtos', 'produtos/'], [f.nome, `produtos/${f.slug}/`], [p.nome, `produtos/${f.slug}/${p.slug}/`]]);
   const c = corPrincipal(p);
   /* Sob consulta: sem tabela nem valores; o cliente escreve a quantidade, e o preço vai com a maquete. */
@@ -341,14 +317,10 @@ export function paginaProduto(p) {
   const nomes = nomesDasFotos(p);
   /* As de uma cor levam-na (data-cor): o produto.js mostra a da cor escolhida, e esconde as miniaturas das outras. */
   const daCor = (fd) => (fd.cor ? ` data-cor="${fd.cor}"` : '');
-  const combina = produtos.filter((x) => x.familia !== p.familia).filter((x, k, arr) => arr.findIndex((y) => y.familia === x.familia) === k).slice(0, 3);
+  const combina = produtos.filter((x) => x.familia !== p.familia).filter((x, k, arr) => arr.findIndex((y) => y.familia === x.familia) === k).slice(0, 4);
   const corpo = `
 <div class="produto-topo contentor">
   ${m.html}
-  <nav class="vizinhos" aria-label="Outros modelos">
-    ${ant ? `<a class="vizinho" rel="prev" href="${u(`produtos/${f.slug}/${ant.slug}/`)}" data-vizinho="ant">${icone('chevron-esq')}<span><small>Anterior</small>${esc(ant.nome)}</span></a>` : '<span></span>'}
-    ${seg ? `<a class="vizinho vizinho--seg" rel="next" href="${u(`produtos/${f.slug}/${seg.slug}/`)}" data-vizinho="seg"><span><small>Seguinte</small>${esc(seg.nome)}</span>${icone('chevron-dir')}</a>` : ''}
-  </nav>
 </div>
 <section class="produto contentor" data-produto="${p.slug}" data-familia="${f.slug}">
   <div class="produto__visual"${fotos.length ? ' data-vistas' : ''}>
@@ -365,8 +337,7 @@ export function paginaProduto(p) {
     <p class="nota-desenho">${fotos.length ? 'Em «Simular» vê a cor e o seu logótipo; o tom exato confirma-se na maquete.' : 'O desenho mostra o modelo e a cor; o tom exato confirma-se na maquete.'}</p>
   </div>
   <form class="configurador" data-configurador novalidate>
-    <p class="etiqueta">${esc(p.tipo)}</p>
-    <h1 class="produto__nome">${esc(p.nome)}${'<svg class="traco traco--nome" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 15 C 58 6, 122 5, 176 10 S 262 18, 288 9" pathLength="1"/></svg>'}</h1>
+    <h1 class="produto__nome">${esc(p.titulo)}</h1>
     <p class="produto__descricao">${esc(p.descricao)}</p>
     ${p.tinta || p.areas ? `<ul class="atributos">${p.tinta ? `<li class="chip chip--tinta chip--${p.tinta}">${icone('caneta')}Tinta ${esc(p.tinta)}</li>` : ''}${p.areas ? Object.entries(p.areas).map(([n, v]) => `<li class="chip">${esc(n)} ${esc(v)}</li>`).join('') : ''}</ul>` : ''}
 
@@ -381,7 +352,6 @@ export function paginaProduto(p) {
       <legend><span>Quantidade</span>${sob ? '' : ` <small class="escolha__nota" data-minimo>mínimo ${q0} ${esc(unidade)}</small>`}</legend>
       ${sob ? '' : `<div class="escaloes" data-escaloes>
         ${tabela(p).map((l, k) => linhaDoEscalao(p, l.q, [], esc(unidade), k === 0)).join('')}
-        <span class="escaloes__indicador" aria-hidden="true"></span>
       </div>`}
       <div class="outra-qtd${sob ? ' outra-qtd--so' : ''}">
         <label class="${sob ? 'so-leitor' : 'outra-qtd__rotulo'}" for="q-outra">${sob ? `Quantidade (${esc(unidade)})` : 'Outra quantidade'}</label>
@@ -399,8 +369,7 @@ export function paginaProduto(p) {
       <div class="opcoes">${g.opcoes.map((o, k) => `<label class="opcao"><input type="radio" name="op${gi}" value="${k}"${k === 0 ? ' checked' : ''} data-tecnica="${o.tecnica || ''}"><span class="opcao__nome">${esc(o.nome)}</span>${sob ? '' : `<span class="opcao__mais">${maisDaOpcao(p, gi, k)}</span>`}</label>`).join('')}</div>
     </fieldset>`).join('')}
 
-    <div class="ficha-preco" data-ficha style="--cor:${c.hex};--texto-cor:${textoSobre(c.hex)}">
-      <div class="ficha-preco__cor"><span data-ficha-nome>${esc(c.nome)}</span></div>
+    <div class="ficha-preco" data-ficha>
       <div class="ficha-preco__corpo">
         ${sob ? `<p class="ficha-preco__rotulo"><span data-preco-rotulo>Preço</span></p>
         <div class="ficha-preco__valores"><span><b>Sob consulta</b></span></div>
@@ -432,17 +401,17 @@ export function paginaProduto(p) {
 
 ${combina.length ? `<section class="seccao seccao--combina" aria-labelledby="combina-t">
   <div class="contentor">
-    <header class="seccao__topo seccao__topo--lado"><h2 id="combina-t" class="titulo titulo--pequeno">Combina com</h2>${temPacks ? `<a class="ligacao" href="${u('packs/')}">Ver os packs</a>` : ''}</header>
-    <ul class="grelha grelha--3" role="list">${combina.map(cartaoProduto).join('')}</ul>
+    <header class="seccao__topo"><h2 id="combina-t" class="titulo">Combina com</h2>${temPacks ? `<a class="ligacao" href="${u('packs/')}">Ver os packs</a>` : ''}</header>
+    <ul class="grelha" role="list">${combina.map(cartaoProduto).join('')}</ul>
   </div>
 </section>
-` : ''}${f.duvidas?.length ? duvidas(f.duvidas, { id: 'duvidas-produto', tituloAntes: 'Dúvidas sobre', destaque: f.nome.toLowerCase() + '.' }) : ''}
+` : ''}${f.duvidas?.length ? duvidas(f.duvidas, { id: 'duvidas-produto', titulo: `Dúvidas sobre ${f.nome.toLowerCase()}` }) : ''}
 
 <div class="barra-produto" data-barra aria-hidden="true">
   <span class="barra-produto__preco">${sob ? '<b>Preço sob consulta</b>' : `<b class="preco-num" data-barra-sem>${euros(t0)}</b><small>${IVA ? '+ IVA' : 'isento de IVA'}</small>${IVA ? `<b class="preco-num" data-barra-com>${euros(comI(t0))}</b><small>com IVA</small>` : ''}`}</span>
   <button class="botao botao--principal botao--pequeno" type="button" data-barra-juntar tabindex="-1">Juntar ao orçamento</button>
 </div>
-<script type="application/json" id="dados-produto">${JSON.stringify({ iva: IVA, slug: p.slug, familia: p.familia, nome: p.nome, titulo: p.titulo, tipo: p.tipo, desenho: p.desenho, alvo: p.corAlvo || '', unidade, tecnica: areaTec, ...(sob ? { sobConsulta: true } : {}), quantidades: p.quantidades, opcoes: p.opcoes || [], cores: p.coresDet, ordem: ps.map((x) => ({ slug: x.slug, nome: x.nome })) }).replace(/</g, '\\u003c')}</script>`;
+<script type="application/json" id="dados-produto">${JSON.stringify({ iva: IVA, slug: p.slug, familia: p.familia, nome: p.nome, titulo: p.titulo, tipo: p.tipo, desenho: p.desenho, alvo: p.corAlvo || '', unidade, tecnica: areaTec, ...(sob ? { sobConsulta: true } : {}), quantidades: p.quantidades, opcoes: p.opcoes || [], cores: p.coresDet }).replace(/</g, '\\u003c')}</script>`;
   const ld = [m.ld];
   if (!marca.demo && !sob) {
     /* (com as tabelas das opções que têm a sua) */
@@ -460,8 +429,7 @@ export function paginaKits() {
 <section class="pagina-topo">
   <div class="contentor">
     ${m.html}
-    <p class="etiqueta">Packs</p>
-    ${titulo({ antes: 'Um pack por pessoa,', destaque: 'pronto a vestir.', nivel: 1 })}
+    ${titulo({ antes: 'Packs para equipas e eventos', nivel: 1 })}
     <p class="lead">Escolha a cor de cada peça e o número de pessoas. O preço é por pack, com o logótipo em todas as peças.</p>
   </div>
 </section>
@@ -514,8 +482,7 @@ export function paginaOrcamento() {
   const corpo = `
 <section class="pagina-topo">
   <div class="contentor contentor--estreito">
-    <p class="etiqueta">Orçamento</p>
-    ${titulo({ antes: 'O seu', destaque: 'orçamento.', nivel: 1 })}
+    ${titulo({ antes: 'O seu orçamento', nivel: 1 })}
     <p class="lead" data-orcamento-lead>Os produtos que juntou, com as cores e as quantidades. Envie-nos tudo numa só mensagem.</p>
   </div>
 </section>
@@ -532,14 +499,12 @@ export function paginaSobre() {
   const m = migalhas([['Início', ''], ['Sobre', 'sobre/']]);
   const corpo = `
 <section class="pagina-topo pagina-topo--sobre">
-  <div class="contentor sobre-topo">
+  <div class="contentor">
     <div>
       ${m.html}
-      <p class="etiqueta">Sobre</p>
-      ${titulo({ antes: 'A sua marca,', destaque: 'em boas mãos.', nivel: 1 })}
+      ${titulo({ antes: 'A sua marca, em boas mãos', nivel: 1 })}
       <p class="lead">Fazemos fardamentos, gráfica rápida e brindes com a marca de empresas, associações e eventos. ${esc(comPonto(marca.assinatura))}</p>
     </div>
-    <div class="leque" aria-hidden="true">${['#209478', '#FFEC08', '#D81C5C', '#F48020', '#E43C30'].map((c, i) => `<span class="leque__folha" style="--i:${i};--cor:${c}"></span>`).join('')}</div>
   </div>
 </section>
 <section class="seccao">
@@ -549,7 +514,7 @@ export function paginaSobre() {
       ['equipa', 'Tudo num só sítio', 'Fardas, impressão e brindes com a mesma marca, num só pedido.'],
       ['pincel', 'Cada técnica no seu sítio', 'Laser no metal, bordado nas fardas, impressão a cores no algodão. Dizemos-lhe o que dura mais.'],
       ['camiao', 'Prazos ditos à partida', `${marca.entrega[0].toUpperCase() + marca.entrega.slice(1)}. ${marca.portes}.`],
-    ].map(([ic, t, d]) => `<article class="valor"><span class="valor__icone">${iconeFamilia(ic)}</span><h2>${esc(t)}</h2><p>${esc(d)}</p></article>`).join('')}
+    ].map(([ic, t, d]) => `<article class="valor"><span class="valor__icone">${icone(ic)}</span><h2>${esc(t)}</h2><p>${esc(d)}</p></article>`).join('')}
   </div>
 </section>
 ${fecho()}`;
@@ -567,8 +532,7 @@ export function paginaContactos() {
 <section class="pagina-topo">
   <div class="contentor">
     ${m.html}
-    <p class="etiqueta">Contactos</p>
-    ${titulo({ antes: 'Fale', destaque: 'connosco.', nivel: 1 })}
+    ${titulo({ antes: 'Fale connosco', nivel: 1 })}
     <p class="lead">Respondemos com a proposta e a maquete. Se tem uma data, diga-a logo na primeira mensagem.</p>
   </div>
 </section>
@@ -604,8 +568,8 @@ export function paginaLigacoes() {
     <a href="${u('')}" class="ligacoes__logo" aria-label="${esc(marca.nome)} — início">${logotipo()}</a>
     <h1 class="ligacoes__frase">${esc(marca.assinatura)}</h1>
     <ul class="ligacoes__lista">
-      ${familias.map((f) => `<li><a href="${u(`produtos/${f.slug}/`)}" style="--cor:${f.coresCapa[0]}">${iconeFamilia(f.icone)}<span>${esc(f.nome)}</span>${icone('seta')}</a></li>`).join('')}
-      ${temPacks ? `<li><a href="${u('packs/')}" style="--cor:#FFEC08">${iconeFamilia('equipa')}<span>Packs</span>${icone('seta')}</a></li>` : ''}
+      ${familias.map((f) => `<li><a href="${u(`produtos/${f.slug}/`)}"><span>${esc(f.nome)}</span>${icone('chevron-dir')}</a></li>`).join('')}
+      ${temPacks ? `<li><a href="${u('packs/')}"><span>Packs</span>${icone('chevron-dir')}</a></li>` : ''}
     </ul>
     <a class="botao botao--whatsapp botao--bloco" href="${whatsapp()}" target="_blank" rel="noopener" data-origem>${icone('whatsapp')} Falar no WhatsApp</a>
   </div>
@@ -626,7 +590,7 @@ function identificacao() {
 
 export function paginaTermos() {
   const corpo = `
-<section class="pagina-topo"><div class="contentor contentor--estreito"><p class="etiqueta">Informação legal</p><h1 class="titulo">Termos e informação legal</h1><p class="lead">Quem somos, como funcionam os orçamentos e o que acontece depois de aprovar.</p></div></section>
+<section class="pagina-topo"><div class="contentor contentor--estreito"><h1 class="titulo">Termos e informação legal</h1><p class="lead">Quem somos, como funcionam os orçamentos e o que acontece depois de aprovar.</p></div></section>
 <section class="seccao seccao--texto"><div class="contentor contentor--estreito texto-legal">
 <h2>Quem somos</h2>
 <p>${esc(marca.nome)} é uma marca de ${ou(marca.firma, '(firma por indicar)')}.</p>
@@ -656,7 +620,7 @@ ${legal('ral', ralHtml({ ambito: 'nacional' }))}
 
 export function paginaPrivacidade() {
   const corpo = `
-<section class="pagina-topo"><div class="contentor contentor--estreito"><p class="etiqueta">Privacidade</p><h1 class="titulo">Política de privacidade</h1><p class="lead">Este site não usa cookies nem estatísticas, e não recolhe dados enquanto o visita.</p></div></section>
+<section class="pagina-topo"><div class="contentor contentor--estreito"><h1 class="titulo">Política de privacidade</h1><p class="lead">Este site não usa cookies nem estatísticas, e não recolhe dados enquanto o visita.</p></div></section>
 <section class="seccao seccao--texto"><div class="contentor contentor--estreito texto-legal">
 <h2>Quem é responsável</h2>
 <p>${ou(marca.firma, '(firma por indicar)')}, NIF ${ou(marca.nif)}. Contacto: ${porDefinir(marca.email) ? esc(marca.email) : '(e-mail por indicar)'}.</p>
@@ -665,7 +629,6 @@ export function paginaPrivacidade() {
 <ul>
   <li><strong>O orçamento</strong> — os produtos que junta, as cores e as quantidades (armazenamento local do browser). Esvazia-se no próprio orçamento.</li>
   <li><strong>O logótipo</strong> que carrega para o ver nos produtos (base de dados do browser). Não sai do aparelho: não o recebemos nem o guardamos. Remove-se em «O seu logótipo».</li>
-  <li><strong>«Pausar movimento»</strong>, se o escolher.</li>
 </ul>
 <p>Isto é necessário para as funções que pediu, por isso não precisa de consentimento (Lei n.º 41/2004, artigo 5.º, n.º 2).</p>
 <h2>Quando nos contacta</h2>
@@ -685,10 +648,9 @@ export function pagina404() {
   const corpo = `
 <section class="pagina-topo pagina-topo--404">
   <div class="contentor contentor--estreito">
-    <p class="etiqueta">Erro 404</p>
-    ${titulo({ antes: 'Esta página', destaque: 'perdeu a ligação.', nivel: 1 })}
-    <p class="lead">O endereço não existe ou mudou.${familias.length ? ' Estes são os produtos:' : ''}</p>
-    <ul class="lista-404"${familias.length ? '' : ' hidden'}>${familias.map((f) => `<li><a href="${u(`produtos/${f.slug}/`)}">${iconeFamilia(f.icone)}${esc(f.nome)}</a></li>`).join('')}</ul>
+    ${titulo({ antes: 'Esta página não existe', nivel: 1 })}
+    <p class="lead">O endereço está errado ou mudou.${familias.length ? ' Estes são os produtos:' : ''}</p>
+    <ul class="lista-404"${familias.length ? '' : ' hidden'}>${familias.map((f) => `<li><a href="${u(`produtos/${f.slug}/`)}">${esc(f.nome)}</a></li>`).join('')}</ul>
     <a class="botao botao--principal" href="${u('')}">Voltar ao início</a>
   </div>
 </section>`;

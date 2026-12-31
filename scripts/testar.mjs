@@ -1,6 +1,6 @@
 // A BATERIA (Playwright, Chromium e WebKit; computador e telemóvel).
 // `node scripts/testar.mjs` — serve uma cópia do _site/ numa porta própria e
-// percorre o que o visitante faz: filtros de cor, configurador, orçamento,
+// percorre o que o visitante faz: procura, categorias, filtros de cor, configurador, orçamento,
 // mensagem, ligação partilhada, kits, logótipo, menu, transbordo, pedidos para
 // fora e erros na consola. Uma bateria de cada vez (nunca duas no mesmo _site/).
 import { createRequire } from 'node:module';
@@ -38,8 +38,51 @@ async function percorrer(motor, modo) {
 
   // Início
   certo((await ir('')).status() === 200, `${nome}: início abre`);
-  certo(await p.locator('.amostra').count() === familias.length, `${nome}: as ${familias.length} famílias no início`);
-  certo(await p.locator('.palco .desenho').count() === 5, `${nome}: o palco tem 5 peças`);
+  const nCategorias = familias.length + (kits.length ? 1 : 0);
+  certo(await p.locator('.categorias-grelha .categoria').count() === nCategorias, `${nome}: as ${nCategorias} categorias no início`);
+  certo(await p.$eval('.capa__foto', async (i) => { await i.decode().catch(() => {}); return i.naturalWidth > 0; }), `${nome}: a fotografia da capa carrega`);
+
+  // Procura
+  const campo = p.locator('[data-procura] input:visible');
+  certo(await campo.count() === 1, `${nome}: há um campo de procura à vista`);
+  const procurado = produtos.find((x) => /\s/.test(x.titulo)) || produtos[0];
+  await campo.fill(procurado.titulo.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+  const itens = p.locator('.procura__lista:visible [role="option"]');
+  await itens.first().waitFor({ timeout: 6000 }).catch(() => {});
+  certo((await itens.first().locator('b').textContent().catch(() => '')) === procurado.titulo, `${nome}: a procura encontra «${procurado.titulo}» em maiúsculas e sem acentos`);
+  await campo.press('ArrowDown');
+  certo(await campo.getAttribute('aria-activedescendant') === await itens.first().getAttribute('id') && await itens.first().getAttribute('aria-selected') === 'true', `${nome}: a seta marca o primeiro resultado`);
+  await campo.press('Escape');
+  certo(await p.locator('.procura__lista:visible').count() === 0, `${nome}: Esc fecha a procura`);
+  await campo.fill(procurado.titulo); await itens.first().waitFor({ timeout: 6000 }); await campo.press('ArrowDown');
+  await Promise.all([p.waitForURL((x) => x.pathname.endsWith(`/${procurado.slug}/`), { timeout: 6000 }).catch(() => {}), campo.press('Enter')]);
+  certo(new URL(p.url()).pathname.endsWith(`/produtos/${procurado.familia}/${procurado.slug}/`), `${nome}: Enter abre o artigo marcado`);
+  const fam = familias[0], daFam = produtos.filter((x) => x.familia === fam.slug).length;
+  await ir(''); await campo.fill(fam.nome);
+  await Promise.all([p.waitForURL('**/produtos/?q=*', { timeout: 6000 }).catch(() => {}), campo.press('Enter')]);
+  await p.locator('[data-resultados] .cartao').first().waitFor({ timeout: 6000 }).catch(() => {});
+  certo(await p.locator('[data-resultados] .cartao').count() >= daFam && await p.locator('[data-familias]').isHidden(), `${nome}: «${fam.nome}» mostra os modelos todos (${await p.locator('[data-resultados] .cartao').count()} ≥ ${daFam})`);
+  certo((await p.locator('h1').textContent()).includes(fam.nome), `${nome}: o título diz o que se procurou`);
+  await ir(`produtos/?q=${encodeURIComponent('<img src=x onerror=alert(1)>')}`);
+  certo(await p.locator('main img[src="x"]').count() === 0 && await p.locator('[data-familias]').isVisible(), `${nome}: uma procura sem resultados mostra as categorias, e o texto não vira página`);
+  await ir('produtos/'); await campo.fill('zzzqqq'); await p.locator('.procura__nada').waitFor({ timeout: 6000 }).catch(() => {});
+  certo(await p.locator('.procura__nada').isVisible(), `${nome}: sem resultados, diz-o`);
+
+  // As categorias no cabeçalho
+  if (modo === 'pc') {
+    await ir('');
+    const grupos = p.locator('[data-grupo]');
+    if (await grupos.count() > 1) {
+      const aberta = () => p.$$eval('.categorias__grupo ul', (l) => l.filter((x) => x.offsetParent).length);
+      await grupos.nth(0).click(); certo(await aberta() === 1 && await grupos.nth(0).getAttribute('aria-expanded') === 'true', `${nome}: um grupo abre a lista dele`);
+      await grupos.nth(1).click(); certo(await aberta() === 1 && await grupos.nth(1).getAttribute('aria-expanded') === 'true', `${nome}: abrir outro fecha o primeiro`);
+      certo(await p.evaluate(() => { const u = [...document.querySelectorAll('.categorias__grupo ul')].find((x) => x.offsetParent), r = u.getBoundingClientRect(); return u.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height - 20)); }), `${nome}: a lista fica por cima da página`);
+      await p.keyboard.press('Escape'); certo(await aberta() === 0, `${nome}: Esc fecha a lista`);
+      await grupos.nth(0).click(); await p.mouse.click(700, 700); certo(await aberta() === 0, `${nome}: carregar fora fecha a lista`);
+      await grupos.nth(0).focus(); await p.keyboard.press('Enter'); await p.keyboard.press(motor === 'webkit' ? 'Alt+Tab' : 'Tab'); // no Safari, o Tab só passa pelas ligações com o Alt
+      certo(await p.evaluate(() => !!document.activeElement.closest('.categorias__grupo ul')), `${nome}: com o teclado, o Tab entra na lista`);
+    }
+  }
 
   // Família: filtro de cor
   await ir('produtos/t-shirts/');
@@ -119,6 +162,9 @@ async function percorrer(motor, modo) {
   await p.waitForSelector('.gaveta .linha-orc', { timeout: 5000 });
   certo(await p.locator('.gaveta .linha-orc').count() === 1, `${nome}: a gaveta mostra a linha`);
   certo((await p.locator('[data-contador]').first().textContent()) === '1', `${nome}: o contador do cabeçalho passa a 1`);
+  certo(await p.locator('.gaveta [data-campo="tamanhos"]').count() === 1, `${nome}: com roupa, pede os tamanhos`);
+  await p.waitForTimeout(600); // a gaveta acaba de entrar
+  certo(await p.evaluate(() => { const r = document.querySelector('.gaveta .linha-orc').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && !!document.elementFromPoint(r.x + r.width / 2, r.bottom - 12)?.closest('.linha-orc'); }), `${nome}: na gaveta, o artigo vê-se inteiro`);
   const zap = await p.locator('[data-enviar="whatsapp"]').evaluate((a) => { a.addEventListener('click', (e) => e.preventDefault(), { once: true }); a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); return a.href; });
   const msg = decodeURIComponent(new URL(zap).searchParams.get('text') || '');
   certo(msg.startsWith('[Teste — pré-visualização]'), `${nome}: a mensagem diz que é teste`);
@@ -170,6 +216,7 @@ async function percorrer(motor, modo) {
     await s.locator('[data-juntar]').click();
     await s.waitForSelector('.gaveta .linha-orc', { timeout: 5000 });
     const so = await s.locator('.gaveta').innerText();
+    if (semPreco.desenho === 'caneca') certo(await s.locator('.gaveta [data-campo="tamanhos"]').count() === 0, `${nome}: sem roupa, não pede tamanhos`);
     const m1 = await mensagemDe();
     certo(/Sob consulta/.test(so) && !/€/.test(so) && !/mínimo/.test(so), `${nome}: no orçamento, sob consulta e sem total em euros`);
     certo(m1.includes(`— 37 `) && m1.includes('— preço sob consulta') && !m1.includes('Total indicativo'), `${nome}: a mensagem diz a quantidade e que é sob consulta`);
@@ -200,6 +247,7 @@ async function percorrer(motor, modo) {
 
   // Logótipo
   await ir('produtos/garrafas-termicas/termica-500/');
+  if (await p.locator('.produto__logo').isHidden()) await p.locator('[data-ver="simular"]').click(); // com fotografias, o desenho está em «Simular»
   await p.locator('.produto__logo').click();
   await p.locator('dialog.janela-logo input[type=file]').setInputFiles(join(RAIZ, 'scripts/testes/logo-fundo-branco.png'));
   await p.waitForFunction(() => document.documentElement.classList.contains('tem-logo'), null, { timeout: 8000 }).catch(() => {});
@@ -228,6 +276,13 @@ async function percorrer(motor, modo) {
     await p.evaluate(() => document.querySelector('[data-menu-fechar]').click()); await p.waitForTimeout(600);
     certo(!(await aVista()) && await p.evaluate(() => !document.querySelector('body > [inert]')), `${nome}: fechado o menu, a página fica livre`);
   }
+
+  // No telemóvel estreito, e entre o telemóvel e o computador
+  for (const largura of modo === 'pc' ? [1100, 1000, 768] : [320, 360]) {
+    await p.setViewportSize({ width: largura, height: 800 });
+    for (const c of ['', 'produtos/', 'produtos/canetas/', 'produtos/t-shirts/classica/', 'packs/', 'contactos/']) { await ir(c); const t = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); certo(t <= 0, `${nome}: ${c || 'início'} a ${largura}px sem transbordo (${t}px)`); }
+  }
+  await p.setViewportSize(modo === 'pc' ? { width: 1440, height: 900 } : { width: 390, height: 844 });
 
   // Transbordo e 404
   for (const c of ['', 'produtos/', 'produtos/canetas/', 'produtos/garrafas-termicas/termica-500/', 'produtos/porta-chaves/', 'produtos/guarda-chuvas/golfe/', 'produtos/agendas/diaria-a5/', 'packs/', 'orcamento/', 'sobre/', 'contactos/', 'termos/', 'privacidade/', 'ligacoes/']) {

@@ -1,7 +1,7 @@
 // O CONFIGURADOR da página do produto: cor, quantidade (escalões ou outra),
 // personalização, o preço com e sem IVA a contar de valor a valor, e «Juntar ao
 // orçamento». As contas são as do preco.js (as mesmas do gerador).
-import { euros, comIva, total, unitario, escalao, seguinte, minimo, maximo, tabela, linhaDoEscalao, opcoesEscolhidas, tecnica, IVA_NORMAL, textoSobre, corParaAcento } from './preco.js';
+import { euros, comIva, total, unitario, escalao, seguinte, minimo, maximo, tabela, linhaDoEscalao, opcoesEscolhidas, tecnica, IVA_NORMAL } from './preco.js';
 import { juntar, abrirGaveta, aviso } from './orcamento.js';
 
 const P = JSON.parse(document.getElementById('dados-produto').textContent);
@@ -21,21 +21,16 @@ const SOB = P.sobConsulta === true;
 const estado = { cor: $('input[name="cor"]:checked').value, q: SOB ? 0 : minimo(P), escolhas: P.opcoes.map(() => 0), livre: false };
 
 /* ——— Cor ——— */
-function porCor(chave, { anunciar = true } = {}) {
+function porCor(chave) {
   const c = P.cores.find((x) => x.chave === chave) || P.cores[0];
   estado.cor = c.chave;
   const r = form.querySelector(`input[name="cor"][value="${c.chave}"]`); if (r) r.checked = true;
   html.style.removeProperty('--cor-vt');
   palco.style.setProperty('--cor', c.hex);
-  const acento = corParaAcento(c.hex); if (acento) html.style.setProperty('--acento', acento); else html.style.removeProperty('--acento');
   $('[data-cor-nome]').textContent = c.nome;
-  const ficha = $('[data-ficha]');
-  ficha.style.setProperty('--cor', c.hex); ficha.style.setProperty('--texto-cor', textoSobre(c.hex));
-  ficha.querySelector('[data-ficha-nome]').textContent = c.nome;
   miniaturas(c.chave);
   svg.setAttribute("aria-label", `${P.titulo} em ${c.nome.toLowerCase()}`);
   const u = new URL(location.href); u.searchParams.set('cor', c.chave); history.replaceState(history.state, '', u);
-  if (anunciar) actualizarVizinhos();
 }
 form.addEventListener('change', (e) => { if (e.target.name === 'cor') { porCor(e.target.value); ver(daCor(estado.cor) ?? 'simular'); } });
 
@@ -49,7 +44,7 @@ function miniaturas(cor) { vistas?.querySelectorAll('[data-ver][data-cor]').forE
    abre fica a fotografia principal; noutra, a dessa cor. Uma principal de outra cor nunca fica à vista. */
 const deInicio = form.querySelector('input[name="cor"][checked]')?.value;
 function chegar(cor) {
-  porCor(cor, { anunciar: false });
+  porCor(cor);
   const principal = vistas?.querySelector('[data-vista="foto-0"]');
   if (principal) ver(estado.cor === deInicio ? 'foto-0' : daCor(estado.cor) ?? (principal.dataset.cor ? 'simular' : 'foto-0'));
 }
@@ -67,21 +62,13 @@ vistas?.addEventListener('click', (e) => { const b = e.target.closest('[data-ver
 
 /* ——— Quantidade ——— */
 const escaloes = $('[data-escaloes]');
-const indicador = escaloes?.querySelector('.escaloes__indicador');
 const outra = $('#q-outra');
 const nota = $('[data-qtd-nota]');
-function moverIndicador() {
-  if (SOB) return;
-  const l = escaloes.querySelector('input[name="q"]:checked')?.closest('.escalao');
-  escaloes.classList.toggle('sem-escalao', !l);
-  if (!l) return;
-  indicador.style.setProperty('--y', `${l.offsetTop}px`); indicador.style.setProperty('--h', `${l.offsetHeight}px`);
-}
 function porQuantidade(q, { livre }) {
   estado.q = q; estado.livre = livre;
   if (!livre) { outra.value = ''; }
   else escaloes?.querySelectorAll('input[name="q"]').forEach((r) => { r.checked = Number(r.value) === q; });
-  moverIndicador(); empurrao(); preco();
+  empurrao(); preco();
 }
 function empurrao() {
   if (SOB) return;
@@ -99,7 +86,6 @@ form.querySelectorAll('[data-passador] [data-passo]').forEach((b) => b.addEventL
   const q = Math.max(1, (Number(outra.value) || estado.q) + Number(b.dataset.passo) * (estado.q >= 100 ? 10 : 1));
   outra.value = String(q); porQuantidade(q, { livre: true });
 }));
-if (escaloes) new ResizeObserver(moverIndicador).observe(escaloes);
 
 /* ——— Personalização ———
    A tabela mostra sempre os preços do que está escolhido: uma opção pode ter a sua (outros preços, e até outras
@@ -111,7 +97,7 @@ function porTabela() {
   const t = tabela(P, estado.escolhas);
   if (!estado.livre && !t.some((l) => l.q === estado.q)) estado.q = (escalao(P, estado.q, estado.escolhas) ?? t[0]).q;
   escaloes.querySelectorAll('.escalao').forEach((l) => l.remove());
-  indicador.insertAdjacentHTML('beforebegin', t.map((l) => linhaDoEscalao(P, l.q, estado.escolhas, unidadeHtml, l.q === estado.q)).join(''));
+  escaloes.insertAdjacentHTML('beforeend', t.map((l) => linhaDoEscalao(P, l.q, estado.escolhas, unidadeHtml, l.q === estado.q)).join(''));
   oMinimo.textContent = `mínimo ${t[0].q} ${unidade}`;
   outra.placeholder = String(t[0].q);
   if (P.opcoes.length) incluida.textContent = `${opcoesEscolhidas(P, estado.escolhas)[0].nome} incluída`;
@@ -126,7 +112,7 @@ form.addEventListener('change', (e) => {
   porTabela();
   scrollBy({ top: e.target.getBoundingClientRect().top - topo, behavior: 'instant' });
   requestAnimationFrame(() => html.style.removeProperty('overflow-anchor'));
-  moverIndicador(); empurrao(); preco();
+  empurrao(); preco();
 });
 
 /* ——— O preço, a contar ——— */
@@ -181,21 +167,6 @@ if (barra && 'IntersectionObserver' in window) {
   }).observe(botao);
 }
 
-/* ——— Anterior e seguinte pela ordem da grelha de onde se veio ——— */
-function actualizarVizinhos() {
-  let ordem = P.ordem, cor = null;
-  try { const o = JSON.parse(sessionStorage.getItem('menta:ordem') || 'null'); if (o?.familia === P.familia && o.slugs?.includes(P.slug)) { ordem = o.slugs.map((s) => P.ordem.find((x) => x.slug === s)).filter(Boolean); cor = o.cor; } } catch { /* ordem da família */ }
-  const i = ordem.findIndex((x) => x.slug === P.slug);
-  const base = location.pathname.replace(/[^/]+\/?$/, '');
-  for (const [lado, x] of [['ant', ordem[i - 1]], ['seg', ordem[i + 1]]]) {
-    const a = document.querySelector(`[data-vizinho="${lado}"]`);
-    if (!a) continue;
-    if (!x) { a.hidden = true; continue; }
-    a.hidden = false; a.href = `${base}${x.slug}/${cor ? `?cor=${cor}` : ''}`;
-    a.querySelector('span').lastChild.textContent = x.nome;
-  }
-}
-
 /* ——— Arranque: a cor com que se chegou ——— */
 {
   const q = new URLSearchParams(location.search).get('cor');
@@ -206,8 +177,7 @@ function actualizarVizinhos() {
   else if (q) inicial = P.cores.find((c) => c.grupo === q)?.chave || null;
   chegar(inicial || estado.cor);
   delete html.dataset.corVt;
-  actualizarVizinhos();
-  moverIndicador(); empurrao();
+  empurrao();
   mostrado = { sem: total(P, estado.q, estado.escolhas), com: comIva(total(P, estado.q, estado.escolhas), IVA) };
 }
 /* Ao voltar atrás, o browser repõe o que estava marcado, depois de este módulo correr: os preços acompanham. */
@@ -217,6 +187,6 @@ addEventListener('pageshow', () => {
   const q = aMao > 0 ? aMao : Number(escaloes?.querySelector('input[name="q"]:checked')?.value ?? estado.q);
   if (q === estado.q && escolhas.join() === estado.escolhas.join()) return;
   Object.assign(estado, { q, escolhas, livre: aMao > 0 });
-  porTabela(); moverIndicador(); empurrao(); preco();
+  porTabela(); empurrao(); preco();
 });
-addEventListener('pagereveal', () => { const c = html.dataset.corVt; if (c && P.cores.some((x) => x.chave === c)) { chegar(c); actualizarVizinhos(); } delete html.dataset.corVt; });
+addEventListener('pagereveal', () => { const c = html.dataset.corVt; if (c && P.cores.some((x) => x.chave === c)) { chegar(c); } delete html.dataset.corVt; });

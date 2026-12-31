@@ -2,7 +2,7 @@
 // coisa), a gaveta onde a vê e muda, e a mensagem única que envia por WhatsApp
 // ou por e-mail. Guardam-se escolhas, nunca preços: os preços calculam-se sempre
 // com o preco.js, contra o catálogo publicado.
-import { euros, comIva, total, unitario, minimo, maximo, tecnica, opcoesEscolhidas, corParaAcento } from './preco.js';
+import { euros, comIva, total, unitario, minimo, maximo, tecnica, opcoesEscolhidas } from './preco.js';
 
 const CHAVE = 'menta:orcamento';
 const raizSite = new URL('../../', import.meta.url);
@@ -42,9 +42,6 @@ export function contar() {
   });
   document.querySelectorAll('[data-orcamento-abrir]').forEach((b) => b.setAttribute('aria-label', n ? `Orçamento, ${n} ${n === 1 ? 'produto' : 'produtos'}` : 'Orçamento'));
 }
-// O acento toma a cor da última coisa juntada (vem da lista; não há
-// uma chave guardada só para isto).
-export function corDoAcento() { const it = ler().itens.at(-1); return it?.hex ? corParaAcento(it.hex) : null; }
 
 /* ——— O catálogo publicado ——— */
 let catalogo = null;
@@ -53,7 +50,7 @@ export async function carregarCatalogo() {
   return catalogo;
 }
 // Garante que o sprite da página tem as formas que a gaveta vai desenhar.
-async function garantirFormas(nomes) {
+export async function garantirFormas(nomes) {
   const sprite = document.querySelector('.sprite-desenhos');
   const faltam = [...new Set(nomes)].filter((n) => !document.getElementById(`d-${n}`));
   if (!faltam.length || !sprite) return;
@@ -171,17 +168,20 @@ export async function desenharLista(caixa, estado, { editavel = true, aoMudar } 
   return det;
 }
 
+/* Os tamanhos só se pedem quando há roupa no orçamento. */
+const ROUPA = /^(tshirt|polo|polar|sweat|hoodie|colete|softshell)/;
+const temTamanhos = (det) => det.linhas.some((l) => (l.kit ? l.pecas.map((x) => x.p) : [l.p]).some((p) => ROUPA.test(p.desenho)));
 export function rodapeLista(det, estado, cat, { partilhado = false } = {}) {
   const tel = matchMedia('(max-width: 640px)').matches;
   const zap = `<a class="botao botao--whatsapp${tel ? ' botao--bloco' : ''}" data-enviar="whatsapp" href="#" target="_blank" rel="noopener">${IC.whatsapp} Pedir pelo WhatsApp</a>`;
-  const mail = `<a class="botao botao--claro${tel ? '' : ''}" data-enviar="email" href="#">${IC.email} Pedir por e-mail</a>`;
+  const mail = `<a class="botao botao--claro${tel ? ' botao--bloco' : ''}" data-enviar="email" href="#">${IC.email} Pedir por e-mail</a>`;
   return `<div class="orc-total"><span>${det.sob === 'todos' ? 'Preço' : 'Total indicativo'}${det.sob === 'alguns' ? '<small>sem os artigos sob consulta</small>' : ''}</span>${det.sob === 'todos' ? '<b>Sob consulta</b>' : precoPar(det.soma, det.somaIva, det.iva)}</div>
   ${cat.marca.demo ? '<p class="orc-nota"><b>Pré-visualização:</b> preços de exemplo; a mensagem diz que é um teste.</p>' : ''}
   ${partilhado ? '' : `<div class="orc-campos">
-    <label class="campo">Tamanhos <small>(se for têxtil; pode ficar «a combinar»)</small><textarea data-campo="tamanhos" placeholder="Ex.: 4 M, 6 L, 2 XL">${esc(estado.tamanhos)}</textarea></label>
+    ${temTamanhos(det) || estado.tamanhos ? `<label class="campo">Tamanhos <small>(pode ficar «a combinar»)</small><textarea data-campo="tamanhos" placeholder="Ex.: 4 M, 6 L, 2 XL">${esc(estado.tamanhos)}</textarea></label>` : ''}
     <label class="campo">Para quando? <small>(opcional)</small><input data-campo="quando" value="${esc(estado.quando)}" placeholder="Ex.: até 15 de dezembro"></label>
   </div>`}
-  <div class="orc-botoes">${tel ? zap + mail : zap + mail}<button class="botao botao--ghost botao--bloco" type="button" data-copiar>${IC.ligacao} Copiar ligação do orçamento</button></div>
+  <div class="orc-botoes">${zap + mail}<button class="botao botao--ghost botao--bloco" type="button" data-copiar>${IC.ligacao} Copiar ligação do orçamento</button></div>
   <p class="orc-nota">A mensagem leva só o texto: anexe o logótipo na conversa. ${det.sob === 'todos' ? 'O preço' : 'Preço indicativo; o final'} chega por escrito com a maquete. Peças com o seu logótipo não têm livre resolução depois de aprovada a maquete.</p>
   ${partilhado ? '' : '<p class="orc-nota">O orçamento fica só neste aparelho. <button type="button" class="ligacao" data-esvaziar style="border:0;background:none;padding:0;font:inherit">Esvaziar</button></p>'}`;
 }

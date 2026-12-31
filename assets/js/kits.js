@@ -1,5 +1,5 @@
 // OS KITS: a cor de cada peça, o número de pessoas e o total (com e sem IVA).
-import { euros, comIva, IVA_NORMAL, corParaAcento } from './preco.js';
+import { euros, comIva, IVA_NORMAL } from './preco.js';
 import { juntar, abrirGaveta, aviso } from './orcamento.js';
 
 // O IVA é o dos dados da loja (marca.iva, que a página diz em data-iva); isento (0): um preço só.
@@ -23,7 +23,6 @@ document.querySelectorAll('[data-kit]').forEach((kit) => {
     if (svg.classList.contains('desenho--dentro')) { svg.style.setProperty('--cor-dentro', r.dataset.hex); svg.style.setProperty('--cor-asa', r.dataset.hex); }
     else svg.style.setProperty('--cor', r.dataset.hex);
     peca.querySelector('[data-peca-cor]').textContent = r.dataset.nome;
-    const acento = corParaAcento(r.dataset.hex); if (acento) document.documentElement.style.setProperty('--acento', acento);
   });
   kit.querySelector('[data-kit-juntar]').addEventListener('click', () => {
     const n = conta();

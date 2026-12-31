@@ -4,6 +4,7 @@
 const INTERFACE = {
   menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
   fechar: '<path d="M6 6l12 12M18 6L6 18"/>',
+  lupa: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   seta: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   'seta-esq': '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   chevron: '<path d="M6 9l6 6 6-6"/>',

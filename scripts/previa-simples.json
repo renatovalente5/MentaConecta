@@ -1,0 +1,8 @@
+{
+  "name": "mentaconecta-simples-site",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "../_previa", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false, "logs": { "enabled": false, "invocation_logs": false } }
+}

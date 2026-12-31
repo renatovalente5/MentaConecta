@@ -11,28 +11,19 @@ export function medir(a, b) {
   return (l1 + 0.05) / (l2 + 0.05);
 }
 export const COR = {
-  papel: '#F4FAF7', papel2: '#E8F3EE', branco: '#FFFFFF',
+  branco: '#FFFFFF', papel2: '#F3F5F4', papel3: '#E7EBE9', linhaForte: '#C6CFCB', linhaCampo: '#6F7C76',
   tinta: '#14211D', tinta2: '#45524D', tinta3: '#56635E',
-  magenta: '#D81C5C', magentaEscuro: '#AF1249', magentaClaro: '#FF80AA',
-  menta: '#209478', mentaEscuro: '#137A60', mentaClaro: '#6FD8B9', botaoEscuro: '#0D5C48',
-  amarelo: '#FFEC08', laranja: '#F48020',
-  verdeVivo: '#25D366',
-  fundoEscuro: '#0E2A22', escuroTexto: '#C5D3CD',
+  mentaEscuro: '#137A60', botaoEscuro: '#0D5C48', escuroTexto: '#C5D3CD',
 };
 // [frente, fundo, mínimo, onde]
 export const PARES = [
-  ['tinta', 'papel', 4.5, 'texto'], ['tinta2', 'papel', 4.5, 'texto secundário'], ['tinta3', 'papel', 4.5, 'legendas'],
-  ['tinta2', 'papel2', 4.5, 'texto secundário em cartões'], ['tinta3', 'papel2', 4.5, 'legendas em cartões'],
-  // O magenta só decora (traço, facetas, ícones): nenhum texto é magenta.
-  ['mentaEscuro', 'papel', 4.5, 'destaque dos títulos e ligações'], ['mentaEscuro', 'papel2', 4.5, 'realce em cartões'],
-  ['mentaEscuro', 'branco', 4.5, 'realce em cartões brancos'],
-  ['branco', 'mentaEscuro', 4.5, 'botão principal'], ['branco', 'botaoEscuro', 4.5, 'botão principal (rato)'],
-  ['mentaEscuro', 'papel', 3, 'contorno do foco'],
-  ['tinta', 'amarelo', 4.5, 'texto sobre amarelo'], ['tinta', 'laranja', 4.5, 'texto sobre laranja'],
-  ['tinta', 'verdeVivo', 4.5, 'botão WhatsApp (texto escuro)'],
-  ['branco', 'fundoEscuro', 4.5, 'texto nas secções escuras'], ['escuroTexto', 'fundoEscuro', 4.5, 'texto secundário nas secções escuras'],
-  ['amarelo', 'fundoEscuro', 4.5, 'títulos do rodapé'], ['magentaClaro', 'fundoEscuro', 4.5, 'destaque nas secções escuras'],
-  ['mentaClaro', 'fundoEscuro', 4.5, 'menta nas secções escuras'],
+  ['tinta', 'branco', 4.5, 'texto'], ['tinta2', 'branco', 4.5, 'texto secundário'], ['tinta3', 'branco', 4.5, 'legendas'],
+  ['tinta', 'papel2', 4.5, 'texto no cinzento'], ['tinta2', 'papel2', 4.5, 'texto secundário no cinzento'], ['tinta3', 'papel2', 4.5, 'legendas no cinzento'],
+  ['tinta2', 'papel3', 4.5, 'texto secundário no cinzento (rato)'], ['tinta', 'linhaForte', 4.5, 'botão cinzento (rato)'],
+  ['mentaEscuro', 'branco', 4.5, 'ligações'], ['mentaEscuro', 'papel2', 4.5, 'ligações no cinzento'],
+  ['branco', 'mentaEscuro', 4.5, 'botões, capa e escalão escolhido'], ['branco', 'botaoEscuro', 4.5, 'botões (rato)'],
+  ['mentaEscuro', 'branco', 3, 'contorno do foco'], ['mentaEscuro', 'papel2', 3, 'contorno do foco no cinzento'], ['linhaCampo', 'branco', 3, 'contorno dos campos'],
+  ['branco', 'tinta', 4.5, 'texto no rodapé'], ['escuroTexto', 'tinta', 4.5, 'texto secundário no rodapé'],
 ];
 if (import.meta.url === `file://${process.argv[1]}`) {
   let mal = 0;

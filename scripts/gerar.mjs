@@ -29,12 +29,12 @@ for (const e of conferencia.neutro.efeitos) console.log(`  aviso: ${e.tipo === '
 }
 
 // O CSS: as partes por ordem num só ficheiro (um pedido).
-const PARTES = ['base', 'desenhos', 'componentes', 'paginas', 'movimento'];
+const PARTES = ['base', 'desenhos', 'componentes', 'paginas'];
 writeFileSync(join(RAIZ, 'assets/css/site.css'), PARTES.map((n) => `/* ===== ${n}.css ===== */\n` + readFileSync(join(RAIZ, `assets/css/${n}.css`), 'utf8')).join('\n'));
 
 rmSync(SAIDA, { recursive: true, force: true });
 mkdirSync(SAIDA, { recursive: true });
-cpSync(join(RAIZ, 'assets'), join(SAIDA, 'assets'), { recursive: true, filter: (src) => !/\/assets\/css\/(base|desenhos|componentes|paginas|movimento)\.css$/.test(src) });
+cpSync(join(RAIZ, 'assets'), join(SAIDA, 'assets'), { recursive: true, filter: (src) => !/\/assets\/css\/(base|desenhos|componentes|paginas)\.css$/.test(src) });
 
 // As fotografias dos artigos: as versões do scripts/fotos.py, ou o JPEG original (site.mjs, fotosDet).
 for (const p of produtos) for (const fd of p.fotosDet) for (const f of fd.ficheiros) {
@@ -67,14 +67,14 @@ escrever('404.html', P.pagina404());
 // browser calcula com o mesmo preco.js.
 const catalogo = {
   marca: { nome: marca.nome, whatsapp: marca.whatsapp, email: marca.email, iva: marca.iva ?? 23, demo: !!marca.demo, teste: marca.mensagens.teste, endereco: abs('') },
-  familias: familias.map((f) => ({ slug: f.slug, nome: f.nome })),
-  produtos: produtos.map((p) => ({ slug: p.slug, familia: p.familia, nome: p.nome, titulo: p.titulo, tipo: p.tipo, desenho: p.desenho, alvo: p.corAlvo || '', unidade: p.unidade || 'un.', ...(p.sobConsulta === true ? { sobConsulta: true } : {}), quantidades: p.quantidades, opcoes: p.opcoes || [], cores: p.coresDet.map(({ chave, nome, hex, grupo }) => ({ chave, nome, hex, grupo })), tecnica: undefined })),
+  familias: familias.map((f) => ({ slug: f.slug, nome: f.nome, grupo: f.grupo })),
+  produtos: produtos.map((p) => ({ slug: p.slug, familia: p.familia, nome: p.nome, titulo: p.titulo, tipo: p.tipo, desenho: p.desenho, alvo: p.corAlvo || '', unidade: p.unidade || 'un.', ...(p.sobConsulta === true ? { sobConsulta: true } : {}), quantidades: p.quantidades, opcoes: p.opcoes || [], cores: p.coresDet.map(({ chave, nome, hex, grupo }) => ({ chave, nome, hex, grupo })), capa: { cor: P.corPrincipal(p).hex, foto: p.fotosDet[0] ? [...p.fotosDet[0].ficheiros].sort((a, b) => a.w - b.w)[0].para : '' } })),
   kits: kits.map((k) => ({ slug: k.slug, nome: k.nome, preco: Math.round(k.preco * 100), minimo: k.minimo, pecas: k.pecas })),
   cores,
 };
 escrever('assets/catalogo.json', JSON.stringify(catalogo));
 
-escrever('manifest.webmanifest', JSON.stringify({ name: marca.nome, short_name: marca.nome, start_url: u(''), display: 'standalone', background_color: '#F4FAF7', theme_color: '#F4FAF7', icons: [{ src: u('assets/icone-192.png'), sizes: '192x192', type: 'image/png' }, { src: u('assets/icone-512.png'), sizes: '512x512', type: 'image/png' }] }));
+escrever('manifest.webmanifest', JSON.stringify({ name: marca.nome, short_name: marca.nome, start_url: u(''), display: 'standalone', background_color: '#FFFFFF', theme_color: '#FFFFFF', icons: [{ src: u('assets/icone-192.png'), sizes: '192x192', type: 'image/png' }, { src: u('assets/icone-512.png'), sizes: '512x512', type: 'image/png' }] }));
 // robots.txt: no endereço de projecto do GitHub, o /MentaConecta/robots.txt não conta
 // (só o da raiz do anfitrião); a página diz `noindex`. Com domínio: sitemap — menos numa
 // pré-visualização, que diz `noindex` em todas as páginas.
