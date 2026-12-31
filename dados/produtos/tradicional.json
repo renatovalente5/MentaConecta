@@ -1,0 +1,49 @@
+{
+ "slug": "tradicional",
+ "familia": "canecas",
+ "nome": "Tradicional",
+ "titulo": "Caneca Tradicional",
+ "tipo": "Caneca",
+ "desenho": "caneca",
+ "fotos": [
+  "media/fotos/tradicional-a9937b78.jpg",
+  "media/fotos/tradicional-45317454.jpg",
+  "media/fotos/tradicional-67c42eed.jpg",
+  "media/fotos/tradicional-e57a51ea.jpg",
+  "media/fotos/tradicional-acfd908d.jpg",
+  "media/fotos/tradicional-1b6d6243.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/tradicional-a9937b78.jpg": "vermelho",
+  "media/fotos/tradicional-67c42eed.jpg": "preto",
+  "media/fotos/tradicional-e57a51ea.jpg": "azul-royal",
+  "media/fotos/tradicional-acfd908d.jpg": "azul-royal",
+  "media/fotos/tradicional-1b6d6243.jpg": "amarelo"
+ },
+ "frase": "Caneca de cerâmica de 350 ml.",
+ "descricao": "Caneca de cerâmica de 350 ml. Podendo ter interior e alça coloridos. Uma caneca perfeita para personalizar.",
+ "cores": [
+  "preto",
+  "vermelho",
+  "laranja",
+  "azul-royal",
+  "amarelo"
+ ],
+ "quantidades": [
+  {
+   "q": 1,
+   "preco": 10
+  },
+  {
+   "q": 10,
+   "preco": 80
+  },
+  {
+   "q": 50,
+   "preco": 100
+  }
+ ],
+ "especificacoes": {},
+ "publicado": false,
+ "ordem": 45
+}
