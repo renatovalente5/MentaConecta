@@ -25,19 +25,22 @@
   "azul-celeste",
   "cinza-mescla"
  ],
- "sobConsulta": true,
  "quantidades": [
   {
    "q": 1,
-   "preco": 10
+   "preco": 15
   },
   {
    "q": 10,
-   "preco": 80
+   "preco": 82
+  },
+  {
+   "q": 25,
+   "preco": 150
   },
   {
    "q": 50,
-   "preco": 110
+   "preco": 250
   }
  ],
  "opcoes": [],
