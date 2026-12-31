@@ -1,0 +1,36 @@
+{
+ "slug": "caneca-liria",
+ "familia": "canecas",
+ "nome": "LIRIA",
+ "titulo": "Caneca LIRIA",
+ "tipo": "Caneca",
+ "desenho": "caneca",
+ "fotos": [
+  "media/fotos/caneca-liria-d7e958c7.jpg",
+  "media/fotos/caneca-liria-d42d8859.jpg"
+ ],
+ "frase": "A caneca de aço inoxidável com revestimento exterior de cobre e pega dourada é uma escolha elegante e sofisticada.",
+ "descricao": "A caneca de aço inoxidável com revestimento exterior de cobre e pega dourada é uma escolha elegante e sofisticada para desfrutar das suas bebidas favoritas com uma capacidade de 480 ml. O aço inoxidável garante durabilidade e resistência, enquanto o revestimento exterior de cobre lhe confere um aspeto distinto e elegante.\nA pega dourada acrescenta um toque extra de estilo, permitindo-lhe segurar a caneca confortavelmente e com um toque de sofisticação.",
+ "cores": [
+  "rosa-velho"
+ ],
+ "sobConsulta": true,
+ "quantidades": [
+  {
+   "q": 1,
+   "preco": 10
+  },
+  {
+   "q": 10,
+   "preco": 80
+  },
+  {
+   "q": 50,
+   "preco": 110
+  }
+ ],
+ "opcoes": [],
+ "especificacoes": {},
+ "publicado": false,
+ "ordem": 45
+}
