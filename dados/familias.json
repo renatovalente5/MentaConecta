@@ -1,5 +1,48 @@
 [
  {
+  "slug": "garrafas-termicas",
+  "nome": "Garrafas & Copos",
+  "grupo": "Garrafas",
+  "icone": "garrafa-termica",
+  "singular": "garrafa",
+  "artigo": "a",
+  "desenhos": [
+   "garrafa-termica",
+   "copo-termico",
+   "garrafa-termica"
+  ],
+  "coresCapa": [
+   "#E43C30",
+   "#209478",
+   "#1B1D24"
+  ],
+  "frase": "Modelos térmicos e não térmicos, em vidro, alumínio e plástico. Uma variedade de opções para oferecer brindes úteis, económicos e personalizados com a identidad",
+  "sublinhado": "onda",
+  "vantagens": [
+   "Gravação a laser incluída",
+   "Oferta dos portes em encomendas superiores a 200 €",
+   "Maquete antes de decidir"
+  ],
+  "filtros": {
+   "cor": true,
+   "tipo": true
+  },
+  "duvidas": [
+   {
+    "p": "Quanto tempo mantêm a temperatura?",
+    "r": "As térmicas mantêm as bebidas frias até 24 horas e quentes até 12. As de alumínio não são térmicas."
+   },
+   {
+    "p": "Podem ir à máquina de lavar loiça?",
+    "r": "Recomendamos lavar à mão: dura mais a cor e a gravação."
+   }
+  ],
+  "h1": {
+   "antes": "Garrafas e copos",
+   "destaque": "térmicos"
+  }
+ },
+ {
   "slug": "canetas",
   "nome": "Canetas",
   "grupo": "Escrita e escritório",
@@ -318,49 +361,6 @@
   "h1": {
    "antes": "Garrafas",
    "destaque": "económicas"
-  }
- },
- {
-  "slug": "garrafas-termicas",
-  "nome": "Garrafas & Copos",
-  "grupo": "Garrafas",
-  "icone": "garrafa-termica",
-  "singular": "garrafa",
-  "artigo": "a",
-  "desenhos": [
-   "garrafa-termica",
-   "copo-termico",
-   "garrafa-termica"
-  ],
-  "coresCapa": [
-   "#E43C30",
-   "#209478",
-   "#1B1D24"
-  ],
-  "frase": "Modelos térmicos e não térmicos, em vidro, alumínio e plástico. Uma variedade de opções para oferecer brindes úteis, económicos e personalizados com a identidad",
-  "sublinhado": "onda",
-  "vantagens": [
-   "Gravação a laser incluída",
-   "Oferta dos portes em encomendas superiores a 200 €",
-   "Maquete antes de decidir"
-  ],
-  "filtros": {
-   "cor": true,
-   "tipo": true
-  },
-  "duvidas": [
-   {
-    "p": "Quanto tempo mantêm a temperatura?",
-    "r": "As térmicas mantêm as bebidas frias até 24 horas e quentes até 12. As de alumínio não são térmicas."
-   },
-   {
-    "p": "Podem ir à máquina de lavar loiça?",
-    "r": "Recomendamos lavar à mão: dura mais a cor e a gravação."
-   }
-  ],
-  "h1": {
-   "antes": "Garrafas e copos",
-   "destaque": "térmicos"
   }
  },
  {
