@@ -46,6 +46,36 @@
   }
  },
  {
+  "slug": "canecas",
+  "nome": "Canecas",
+  "grupo": "Canecas",
+  "icone": "caneca",
+  "artigo": "a",
+  "desenhos": [
+   "caneca"
+  ],
+  "coresCapa": [
+   "#1E4FB8",
+   "#FFFFFF"
+  ],
+  "frase": "Dê mais visibilidade à sua marca com canecas personalizadas! Vários modelos e opções de personalização",
+  "vantagens": [
+   "Personalização incluída",
+   "Oferta dos portes em encomendas superiores a 200 €",
+   "Maquete antes de decidir"
+  ],
+  "duvidas": [
+   {
+    "p": "A personalização está incluída no preço?",
+    "r": "Sim. O preço de cada quantidade já inclui a personalização. Oferecemos os portes em encomendas superiores a 200 €."
+   }
+  ],
+  "h1": {
+   "antes": "Canecas",
+   "destaque": "personalizadas"
+  }
+ },
+ {
   "slug": "t-shirts",
   "nome": "T-shirts",
   "grupo": "Têxtil",
@@ -500,35 +530,5 @@
    "#1B1D24",
    "#209478"
   ]
- },
- {
-  "slug": "canecas",
-  "nome": "Canecas",
-  "grupo": "Canecas",
-  "icone": "caneca",
-  "artigo": "a",
-  "desenhos": [
-   "caneca"
-  ],
-  "coresCapa": [
-   "#1E4FB8",
-   "#FFFFFF"
-  ],
-  "frase": "Dê mais visibilidade à sua marca com canecas personalizadas! Vários modelos e opções de personalização",
-  "vantagens": [
-   "Personalização incluída",
-   "Oferta dos portes em encomendas superiores a 200 €",
-   "Maquete antes de decidir"
-  ],
-  "duvidas": [
-   {
-    "p": "A personalização está incluída no preço?",
-    "r": "Sim. O preço de cada quantidade já inclui a personalização. Oferecemos os portes em encomendas superiores a 200 €."
-   }
-  ],
-  "h1": {
-   "antes": "Canecas",
-   "destaque": "personalizadas"
-  }
  }
 ]
