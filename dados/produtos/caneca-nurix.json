@@ -1,0 +1,42 @@
+{
+ "slug": "caneca-nurix",
+ "familia": "canecas",
+ "nome": "NURIX",
+ "titulo": "Caneca NURIX",
+ "tipo": "Caneca",
+ "desenho": "caneca",
+ "fotos": [
+  "media/fotos/caneca-nurix-b08488cf.jpg",
+  "media/fotos/caneca-nurix-183a319b.jpg",
+  "media/fotos/caneca-nurix-c75dc7b4.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/caneca-nurix-b08488cf.jpg": "preto",
+  "media/fotos/caneca-nurix-183a319b.jpg": "branco"
+ },
+ "frase": "A caneca de cerâmica com acabamento mate tem uma capacidade de 320 ml.",
+ "descricao": "A caneca de cerâmica com acabamento mate tem uma capacidade de 320 ml e possui uma base de cortiça amovível, que proporciona estabilidade e protege as superfícies do calor. O seu design elegante e prático é ideal para desfrutar de bebidas quentes, combinando funcionalidade e estilo num só produto. Perfeito para a casa ou para o escritório.",
+ "cores": [
+  "preto",
+  "branco"
+ ],
+ "sobConsulta": true,
+ "quantidades": [
+  {
+   "q": 1,
+   "preco": 10
+  },
+  {
+   "q": 10,
+   "preco": 80
+  },
+  {
+   "q": 50,
+   "preco": 110
+  }
+ ],
+ "opcoes": [],
+ "especificacoes": {},
+ "publicado": false,
+ "ordem": 45
+}
