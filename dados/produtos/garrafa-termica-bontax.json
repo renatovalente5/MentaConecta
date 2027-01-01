@@ -6,7 +6,23 @@
  "tipo": "Garrafa",
  "grupoTipo": "Térmicas",
  "desenho": "garrafa-termica",
- "fotos": [],
+ "fotos": [
+  "media/fotos/garrafa-termica-bontax-bb0d62d3.jpg",
+  "media/fotos/garrafa-termica-bontax-8aebf9fb.jpg",
+  "media/fotos/garrafa-termica-bontax-fad2cf6d.jpg",
+  "media/fotos/garrafa-termica-bontax-50d251b2.jpg",
+  "media/fotos/garrafa-termica-bontax-22357e13.jpg",
+  "media/fotos/garrafa-termica-bontax-e29ce0b8.jpg",
+  "media/fotos/garrafa-termica-bontax-86384c51.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/garrafa-termica-bontax-8aebf9fb.jpg": "amarelo",
+  "media/fotos/garrafa-termica-bontax-fad2cf6d.jpg": "preto",
+  "media/fotos/garrafa-termica-bontax-50d251b2.jpg": "natural",
+  "media/fotos/garrafa-termica-bontax-22357e13.jpg": "verde",
+  "media/fotos/garrafa-termica-bontax-e29ce0b8.jpg": "azul-royal",
+  "media/fotos/garrafa-termica-bontax-86384c51.jpg": "vermelho"
+ },
  "frase": "Garrafa com corpo em RPET. Tampa e pega de transporte com mosquetão. Capacidade: 800 ml.",
  "descricao": "Garrafa com corpo em RPET. Tampa e pega de transporte com mosquetão. Capacidade: 800 ml",
  "cores": [
@@ -45,7 +61,6 @@
  ],
  "areas": {},
  "especificacoes": {
-  "Material": "Aço inoxidável com parede dupla",
   "Mínimo": "50 unidades"
  },
  "publicado": true,
