@@ -7,28 +7,27 @@
  "grupoTipo": "Térmicas",
  "desenho": "garrafa-termica",
  "fotos": [
-  "media/fotos/garrafa-termica-levu-c64fd2eb.jpg",
-  "media/fotos/garrafa-termica-levu-40757ce8.jpg",
-  "media/fotos/garrafa-termica-levu-4415de3e.jpg",
-  "media/fotos/garrafa-termica-levu-4cf0b86b.jpg",
-  "media/fotos/garrafa-termica-levu-b63c19c1.jpg",
-  "media/fotos/garrafa-termica-levu-1143e2e9.jpg"
+  "media/fotos/garrafa-termica-magun-a676baf6.jpg",
+  "media/fotos/garrafa-termica-magun-35d68f84.jpg",
+  "media/fotos/garrafa-termica-magun-47cd5532.jpg",
+  "media/fotos/garrafa-termica-magun-94329b6a.jpg",
+  "media/fotos/garrafa-termica-magun-8e8bd7e7.jpg"
  ],
  "fotosCor": {
-  "media/fotos/garrafa-termica-levu-40757ce8.jpg": "azul-marinho",
-  "media/fotos/garrafa-termica-levu-4415de3e.jpg": "vermelho",
-  "media/fotos/garrafa-termica-levu-4cf0b86b.jpg": "prateado",
-  "media/fotos/garrafa-termica-levu-b63c19c1.jpg": "preto",
-  "media/fotos/garrafa-termica-levu-1143e2e9.jpg": "branco"
+  "media/fotos/garrafa-termica-magun-a676baf6.jpg": "vermelho",
+  "media/fotos/garrafa-termica-magun-35d68f84.jpg": "preto",
+  "media/fotos/garrafa-termica-magun-47cd5532.jpg": "amarelo",
+  "media/fotos/garrafa-termica-magun-94329b6a.jpg": "branco",
+  "media/fotos/garrafa-termica-magun-8e8bd7e7.jpg": "verde"
  },
- "frase": "Garrafa em aço inoxidável 304 reciclado com acabamento mate e tampa em bambu. Capacidade para 650 ml. Apresentação em ca",
- "descricao": "Garrafa em aço inoxidável 304 reciclado com acabamento mate e tampa em bambu. Capacidade para 650 ml. Apresentação em caixa de design ecológico.",
+ "frase": "Garrafa com acabamento sólido com design fantástico. Capacidade: 800 ml.",
+ "descricao": "Garrafa com acabamento sólido com design fantástico. Capacidade: 800 ml.",
  "cores": [
   "preto",
   "vermelho",
-  "azul-marinho",
-  "prateado",
-  "branco"
+  "branco",
+  "amarelo",
+  "verde"
  ],
  "quantidades": [
   {
@@ -37,19 +36,19 @@
   },
   {
    "q": 25,
-   "preco": 135.75
+   "preco": 124
   },
   {
    "q": 50,
-   "preco": 224.9
+   "preco": 205
   },
   {
    "q": 100,
-   "preco": 405.6
+   "preco": 369
   },
   {
    "q": 200,
-   "preco": 734.2
+   "preco": 668
   }
  ],
  "opcoes": [
@@ -70,7 +69,6 @@
  ],
  "areas": {},
  "especificacoes": {
-  "Material": "Aço inoxidável com parede dupla",
   "Mínimo": "10 unidades"
  },
  "publicado": false,
