@@ -1,37 +1,35 @@
 {
  "slug": "garrafa-termica-bontax",
  "familia": "garrafas-termicas",
- "nome": "teste",
- "titulo": "Garrafa teste",
+ "nome": "FLANKER",
+ "titulo": "Garrafa FLANKER",
  "tipo": "Garrafa",
  "grupoTipo": "Térmicas",
  "desenho": "garrafa-termica",
  "fotos": [],
- "frase": "Abertura dupla no corpo, separando o dispensador do frasco, o que a torna mais versátil e permite adicionar gelo.",
- "descricao": "Capacidade: 550 ml. Possui uma abertura dupla no corpo, separando o dispensador do frasco, o que a torna mais versátil e permite, por exemplo, adicionar gelo ao interior. Além disso, o dispensador tem uma tampa separada.",
+ "frase": "Garrafa com corpo em RPET. Tampa e pega de transporte com mosquetão. Capacidade: 800 ml.",
+ "descricao": "Garrafa com corpo em RPET. Tampa e pega de transporte com mosquetão. Capacidade: 800 ml",
  "cores": [
-  "branco",
-  "preto",
+  "amarelo",
+  "verde",
   "vermelho",
+  "preto",
   "natural",
-  "azul-marinho"
+  "laranja",
+  "azul-royal"
  ],
  "quantidades": [
   {
-   "q": 10,
-   "preco": 107
-  },
-  {
-   "q": 25,
-   "preco": 182.63
-  },
-  {
    "q": 50,
-   "preco": 306.15
+   "preco": 133.9
   },
   {
    "q": 100,
-   "preco": 555.6
+   "preco": 237.6
+  },
+  {
+   "q": 200,
+   "preco": 426.8
   }
  ],
  "opcoes": [
@@ -39,13 +37,8 @@
    "grupo": "Personalização",
    "opcoes": [
     {
-     "nome": "Gravação a laser",
-     "tecnica": "gravacao",
-     "acrescimo": 0
-    },
-    {
      "nome": "Impressão colorida",
-     "acrescimo": 0.25
+     "tecnica": "cor"
     }
    ]
   }
@@ -53,7 +46,7 @@
  "areas": {},
  "especificacoes": {
   "Material": "Aço inoxidável com parede dupla",
-  "Mínimo": "10 unidades"
+  "Mínimo": "50 unidades"
  },
  "publicado": false,
  "ordem": 31
