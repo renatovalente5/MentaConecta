@@ -1,0 +1,74 @@
+{
+ "slug": "garrafa-termica-kisko",
+ "familia": "garrafas-termicas",
+ "nome": "KISKO",
+ "titulo": "Garrafa KISKO",
+ "tipo": "Garrafa",
+ "grupoTipo": "Térmicas",
+ "desenho": "garrafa-termica",
+ "fotos": [
+  "media/fotos/garrafa-termica-kisko-3de64cba.jpg",
+  "media/fotos/garrafa-termica-kisko-aecb61dd.jpg",
+  "media/fotos/garrafa-termica-kisko-ba51fd3a.jpg",
+  "media/fotos/garrafa-termica-kisko-135a0440.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/garrafa-termica-kisko-3de64cba.jpg": "preto",
+  "media/fotos/garrafa-termica-kisko-aecb61dd.jpg": "vermelho",
+  "media/fotos/garrafa-termica-kisko-ba51fd3a.jpg": "verde",
+  "media/fotos/garrafa-termica-kisko-135a0440.jpg": "azul-marinho"
+ },
+ "frase": "Garrafa de alumínio reciclado com revestimento simples e ideal para o seu dia a dia. Capacidade: 550 ml.",
+ "descricao": "Garrafa de alumínio reciclado com revestimento simples e ideal para o seu dia a dia. \nCapacidade: 550 ml.",
+ "cores": [
+  "preto",
+  "vermelho",
+  "azul-marinho",
+  "verde"
+ ],
+ "quantidades": [
+  {
+   "q": 10,
+   "preco": 78
+  },
+  {
+   "q": 25,
+   "preco": 124.5
+  },
+  {
+   "q": 50,
+   "preco": 205.4
+  },
+  {
+   "q": 100,
+   "preco": 369.6
+  },
+  {
+   "q": 200,
+   "preco": 668.8
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão colorida",
+     "acrescimo": 0.25
+    }
+   ]
+  }
+ ],
+ "areas": {},
+ "especificacoes": {
+  "Material": "Aço inoxidável com parede dupla",
+  "Mínimo": "10 unidades"
+ },
+ "publicado": true,
+ "ordem": 30
+}
