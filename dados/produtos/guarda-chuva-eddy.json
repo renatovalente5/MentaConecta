@@ -1,0 +1,76 @@
+{
+ "slug": "guarda-chuva-eddy",
+ "familia": "guarda-chuvas",
+ "nome": "Eddy",
+ "titulo": "Guarda-chuva Eddy",
+ "tipo": "Guarda-chuva",
+ "grupoTipo": "Clássico",
+ "desenho": "guarda-chuva",
+ "fotos": [
+  "media/fotos/guarda-chuva-eddy-964f8f06.jpg",
+  "media/fotos/guarda-chuva-eddy-635f8e10.jpg",
+  "media/fotos/guarda-chuva-eddy-1bdffaf9.jpg",
+  "media/fotos/guarda-chuva-eddy-04a2ff4d.jpg",
+  "media/fotos/guarda-chuva-eddy-766fd0fc.jpg",
+  "media/fotos/guarda-chuva-eddy-4ea4c09b.jpg",
+  "media/fotos/guarda-chuva-eddy-d6e940bd.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/guarda-chuva-eddy-964f8f06.jpg": "laranja",
+  "media/fotos/guarda-chuva-eddy-1bdffaf9.jpg": "amarelo",
+  "media/fotos/guarda-chuva-eddy-766fd0fc.jpg": "verde-lima"
+ },
+ "frase": "Apresentamos o nosso guarda-chuva premium de 8 painéis com pega em forma de J. Várias cores.",
+ "descricao": "A chuva pode ser imprevisível, mas o seu estilo não precisa ser. Apresentamos o nosso guarda-chuva de 8 painéis com pega em forma de J, uma combinação perfeita de funcionalidade e moda, concebido para os que não abdicam de um acessório chique mesmo nos dias mais chuvosos.",
+ "cores": [
+  "laranja",
+  "verde-lima",
+  "amarelo"
+ ],
+ "quantidades": [
+  {
+   "q": 10,
+   "preco": 112
+  },
+  {
+   "q": 25,
+   "preco": 192
+  },
+  {
+   "q": 50,
+   "preco": 325
+  },
+  {
+   "q": 100,
+   "preco": 586
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Impressão num gomo",
+     "acrescimo": 0,
+     "tecnica": "cor"
+    },
+    {
+     "nome": "Impressão em dois gomos",
+     "acrescimo": 1.2,
+     "tecnica": "cor"
+    }
+   ]
+  }
+ ],
+ "areas": {
+  "Gomo": "até 20 × 10 cm"
+ },
+ "especificacoes": {
+  "Tecido": "Poliéster pongee 190T",
+  "Diâmetro": "103 cm",
+  "Varetas": "8, em fibra de vidro",
+  "Mínimo": "10 unidades"
+ },
+ "publicado": true,
+ "ordem": 39
+}
