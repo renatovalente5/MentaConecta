@@ -1,0 +1,45 @@
+{
+ "slug": "davy",
+ "familia": "abre-garrafas",
+ "nome": "DAVY",
+ "titulo": "Abre-Garrafas DAVY",
+ "tipo": "Abre-Garrafas",
+ "fotos": [
+  "media/fotos/davy-23e918f8.jpg",
+  "media/fotos/davy-807a7766.jpg",
+  "media/fotos/davy-91d4157c.jpg",
+  "media/fotos/davy-cecddd91.jpg",
+  "media/fotos/davy-fec32305.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/davy-23e918f8.jpg": "vermelho",
+  "media/fotos/davy-807a7766.jpg": "verde",
+  "media/fotos/davy-91d4157c.jpg": "azul-royal",
+  "media/fotos/davy-cecddd91.jpg": "amarelo"
+ },
+ "frase": "Abre-garrafas clássico em alumínio reciclado.",
+ "descricao": "Abre-garrafas clássico em alumínio reciclado.",
+ "cores": [
+  "vermelho",
+  "verde",
+  "azul-royal",
+  "amarelo"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 102
+  },
+  {
+   "q": 100,
+   "preco": 180
+  },
+  {
+   "q": 200,
+   "preco": 321
+  }
+ ],
+ "especificacoes": {},
+ "publicado": false,
+ "ordem": 54
+}
