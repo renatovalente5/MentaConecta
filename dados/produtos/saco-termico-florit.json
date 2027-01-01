@@ -1,0 +1,46 @@
+{
+ "slug": "saco-termico-florit",
+ "familia": "garrafas-economicas",
+ "nome": "FLORIT",
+ "titulo": "Saco térmico FLORIT",
+ "tipo": "Saco térmico",
+ "desenho": "porta-chaves",
+ "fotos": [
+  "media/fotos/saco-termico-florit-58928b30.jpg",
+  "media/fotos/saco-termico-florit-6de43467.jpg",
+  "media/fotos/saco-termico-florit-92e34797.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/saco-termico-florit-6de43467.jpg": "natural"
+ },
+ "frase": "Saco térmico com bolso frontal em algodão. Compartimento principal com forro isotérmico com acabamento em alumínio.",
+ "descricao": "Saco térmico com bolso frontal em algodão. Compartimento principal com forro isotérmico com acabamento em alumínio. Inclui pegas de algodão para transporte.",
+ "cores": [
+  "natural"
+ ],
+ "quantidades": [
+  {
+   "q": 10,
+   "preco": 74
+  },
+  {
+   "q": 25,
+   "preco": 120
+  },
+  {
+   "q": 50,
+   "preco": 195
+  },
+  {
+   "q": 100,
+   "preco": 340
+  },
+  {
+   "q": 200,
+   "preco": 640
+  }
+ ],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 55
+}
