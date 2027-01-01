@@ -2,8 +2,9 @@
  "slug": "brico",
  "familia": "ferramentas",
  "nome": "BRICO",
- "titulo": "BRICO",
- "tipo": "",
+ "titulo": "Multiferramentas BRICO",
+ "tipo": "Multiferramentas",
+ "desenho": "autocolantes",
  "fotos": [
   "media/fotos/brico-74b06644.jpg",
   "media/fotos/brico-c39288e4.jpg",
@@ -48,6 +49,6 @@
   }
  ],
  "especificacoes": {},
- "publicado": false,
+ "publicado": true,
  "ordem": 51
 }
