@@ -1,0 +1,59 @@
+{
+ "slug": "rivet",
+ "familia": "ferramentas",
+ "nome": "RIVET",
+ "titulo": "Fita Métrica RIVET",
+ "tipo": "Fita Métrica",
+ "desenho": "autocolantes",
+ "fotos": [
+  "media/fotos/rivet-05ae0c37.jpg",
+  "media/fotos/rivet-cfcf324f.jpg",
+  "media/fotos/rivet-58773cb2.jpg",
+  "media/fotos/rivet-c77e91e6.jpg",
+  "media/fotos/rivet-83df291a.jpg",
+  "media/fotos/rivet-b5fdabd5.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/rivet-cfcf324f.jpg": "branco",
+  "media/fotos/rivet-58773cb2.jpg": "vermelho",
+  "media/fotos/rivet-c77e91e6.jpg": "verde",
+  "media/fotos/rivet-83df291a.jpg": "azul-royal",
+  "media/fotos/rivet-b5fdabd5.jpg": "amarelo"
+ },
+ "frase": "Fita métrica de 3 metros homologada, com mecanismo de bloqueio e lâmina metálica. Corpo de cor com capa de borracha.",
+ "descricao": "Fita métrica de 3 metros homologada, com mecanismo de bloqueio e lâmina metálica. Corpo de cor com capa de borracha, clip metálico e asa de transporte. Apresentação em caixa individual.",
+ "cores": [
+  "preto",
+  "vermelho",
+  "azul-royal",
+  "branco",
+  "verde",
+  "amarelo"
+ ],
+ "sobConsulta": true,
+ "quantidades": [
+  {
+   "q": 100,
+   "preco": 210
+  },
+  {
+   "q": 200,
+   "preco": 376
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Gravação a laser",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "acrescimo": 0,
+     "tecnica": "gravacao"
+    }
+   ]
+  }
+ ],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 53
+}
