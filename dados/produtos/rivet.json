@@ -46,9 +46,9 @@
    "grupo": "Gravação a laser",
    "opcoes": [
     {
-     "nome": "Gravação a laser",
+     "nome": "Impressão colorida",
      "acrescimo": 0,
-     "tecnica": "gravacao"
+     "tecnica": "cor"
     }
    ]
   }
