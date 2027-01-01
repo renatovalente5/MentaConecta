@@ -1,0 +1,75 @@
+{
+ "slug": "garrafa-zonda",
+ "familia": "garrafas-termicas",
+ "nome": "ZONDA",
+ "titulo": "Garrafa ZONDA",
+ "tipo": "Garrafa",
+ "grupoTipo": "Térmicas",
+ "desenho": "garrafa-termica",
+ "fotos": [
+  "media/fotos/garrafa-zonda-34718cfc.jpg",
+  "media/fotos/garrafa-zonda-f2e72a19.jpg",
+  "media/fotos/garrafa-zonda-cd064fa1.jpg",
+  "media/fotos/garrafa-zonda-34774c9a.jpg",
+  "media/fotos/garrafa-zonda-716c98c8.jpg",
+  "media/fotos/garrafa-zonda-3c29752e.jpg",
+  "media/fotos/garrafa-zonda-2a6c46c1.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/garrafa-zonda-f2e72a19.jpg": "preto",
+  "media/fotos/garrafa-zonda-cd064fa1.jpg": "verde",
+  "media/fotos/garrafa-zonda-34774c9a.jpg": "azul-royal",
+  "media/fotos/garrafa-zonda-716c98c8.jpg": "vermelho",
+  "media/fotos/garrafa-zonda-3c29752e.jpg": "laranja",
+  "media/fotos/garrafa-zonda-2a6c46c1.jpg": "natural"
+ },
+ "frase": "Corpo em RPET, com capacidade de 700 ml, tampa de abertura automática ativada pressionando o botão frontal.",
+ "descricao": "Garrafa com corpo em RPET, com capacidade de 700 ml. Possui um dispensador com uma palhinha de silicone e uma tampa de abertura automática ativada pressionando o botão frontal. Possui um bloqueio de segurança na tampa. Inclui uma pega de transporte e uma banda de silicone texturizada à volta do corpo para facilitar a aderência.",
+ "cores": [
+  "azul-royal",
+  "preto",
+  "verde",
+  "vermelho",
+  "natural",
+  "laranja"
+ ],
+ "quantidades": [
+  {
+   "q": 10,
+   "preco": 88
+  },
+  {
+   "q": 25,
+   "preco": 132
+  },
+  {
+   "q": 50,
+   "preco": 218
+  },
+  {
+   "q": 100,
+   "preco": 393
+  },
+  {
+   "q": 200,
+   "preco": 712
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Impressão colorida",
+     "tecnica": "cor"
+    }
+   ]
+  }
+ ],
+ "areas": {},
+ "especificacoes": {
+  "Mínimo": "10 unidades"
+ },
+ "publicado": true,
+ "ordem": 29
+}
