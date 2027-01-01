@@ -1,0 +1,47 @@
+{
+ "slug": "stout",
+ "familia": "abre-garrafas",
+ "nome": "STOUT",
+ "titulo": "Abridor STOUT",
+ "tipo": "Abridor",
+ "desenho": "agenda",
+ "fotos": [
+  "media/fotos/stout-7b9e613e.jpg",
+  "media/fotos/stout-81cd30e3.jpg",
+  "media/fotos/stout-5f4a673c.jpg",
+  "media/fotos/stout-52f1bb22.jpg",
+  "media/fotos/stout-962b832d.jpg",
+  "media/fotos/stout-c8764465.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/stout-5f4a673c.jpg": "vermelho",
+  "media/fotos/stout-52f1bb22.jpg": "preto",
+  "media/fotos/stout-962b832d.jpg": "azul-royal",
+  "media/fotos/stout-c8764465.jpg": "preto"
+ },
+ "frase": "Porta-chaves em alumínio com forma de garrafa.",
+ "descricao": "Porta-chaves em alumínio com forma de garrafa.",
+ "cores": [
+  "vermelho",
+  "azul-royal",
+  "preto",
+  "verde"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 100
+  },
+  {
+   "q": 100,
+   "preco": 145
+  },
+  {
+   "q": 200,
+   "preco": 260
+  }
+ ],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 54
+}
