@@ -1,0 +1,44 @@
+{
+ "slug": "multiferramentas-cirok",
+ "familia": "ferramentas",
+ "nome": "CIROK",
+ "titulo": "NÍVEL CIROK",
+ "tipo": "NÍVEL",
+ "desenho": "autocolantes",
+ "fotos": [
+  "media/fotos/multiferramentas-cirok-f41ca508.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/multiferramentas-cirok-f41ca508.jpg": "natural"
+ },
+ "frase": "Nível de bolha em bambu com um abre-garrafas de metal incorporado no corpo.",
+ "descricao": "Nível de bolha em bambu com um abre-garrafas de metal incorporado no corpO.",
+ "cores": [
+  "natural"
+ ],
+ "quantidades": [
+  {
+   "q": 100,
+   "preco": 240
+  },
+  {
+   "q": 200,
+   "preco": 431
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Gravação a laser",
+   "opcoes": [
+    {
+     "nome": "Impressão colorida",
+     "acrescimo": 0,
+     "tecnica": "cor"
+    }
+   ]
+  }
+ ],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 51
+}
