@@ -554,5 +554,26 @@
    "antes": "Ferramentas",
    "destaque": "personalizadas"
   }
+ },
+ {
+  "slug": "abre-garrafas",
+  "nome": "Abre-Garrafas",
+  "grupo": "Acessórios",
+  "icone": "caneta",
+  "artigo": "a",
+  "desenhos": [
+   "porta-chaves-redondo"
+  ],
+  "coresCapa": [
+   "#209478",
+   "#FFFFFF"
+  ],
+  "frase": "Abre-garrafas práticos e funcionais, ideais para oferecer como brindes personalizados. Uma variedade de modelos para o dia a dia, que alia utilidade e criatividade, mantendo a identidade da sua empresa sempre presente.",
+  "vantagens": [],
+  "duvidas": [],
+  "h1": {
+   "antes": "Abre-Garrafas",
+   "destaque": "personalizadas"
+  }
  }
 ]
