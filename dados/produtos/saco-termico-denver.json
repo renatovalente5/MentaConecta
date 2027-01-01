@@ -1,0 +1,52 @@
+{
+ "slug": "saco-termico-denver",
+ "familia": "garrafas-economicas",
+ "nome": "DENVER",
+ "titulo": "Geleira DENVER",
+ "tipo": "Geleira",
+ "desenho": "porta-chaves",
+ "fotos": [
+  "media/fotos/saco-termico-denver-8edc59de.jpg",
+  "media/fotos/saco-termico-denver-37031580.jpg",
+  "media/fotos/saco-termico-denver-c91e9ab1.jpg",
+  "media/fotos/saco-termico-denver-0a2a6c00.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/saco-termico-denver-37031580.jpg": "cinza-mescla",
+  "media/fotos/saco-termico-denver-c91e9ab1.jpg": "preto",
+  "media/fotos/saco-termico-denver-0a2a6c00.jpg": "azul-marinho"
+ },
+ "frase": "Geleira em pele PU com pegas ajustáveis. Compartimento isotérmico interior. Bolso exterior prático à frente.",
+ "descricao": "Geleira em pele PU com pegas ajustáveis. Compartimento isotérmico interior. Bolso exterior prático à frente.",
+ "cores": [
+  "preto",
+  "azul-marinho",
+  "cinza-mescla"
+ ],
+ "sobConsulta": true,
+ "quantidades": [
+  {
+   "q": 10,
+   "preco": 74
+  },
+  {
+   "q": 25,
+   "preco": 120
+  },
+  {
+   "q": 50,
+   "preco": 195
+  },
+  {
+   "q": 100,
+   "preco": 340
+  },
+  {
+   "q": 200,
+   "preco": 640
+  }
+ ],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 55
+}
