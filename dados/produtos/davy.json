@@ -4,6 +4,7 @@
  "nome": "DAVY",
  "titulo": "Abre-Garrafas DAVY",
  "tipo": "Abre-Garrafas",
+ "desenho": "agenda",
  "fotos": [
   "media/fotos/davy-23e918f8.jpg",
   "media/fotos/davy-807a7766.jpg",
@@ -40,6 +41,6 @@
   }
  ],
  "especificacoes": {},
- "publicado": false,
+ "publicado": true,
  "ordem": 54
 }
