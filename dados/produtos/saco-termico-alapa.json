@@ -1,0 +1,49 @@
+{
+ "slug": "saco-termico-alapa",
+ "familia": "garrafas-economicas",
+ "nome": "ALAPA",
+ "titulo": "Geleira ALAPA",
+ "tipo": "Geleira",
+ "desenho": "porta-chaves",
+ "fotos": [
+  "media/fotos/saco-termico-alapa-359b9fd8.jpg",
+  "media/fotos/saco-termico-alapa-098afc67.jpg",
+  "media/fotos/saco-termico-alapa-41b25e14.jpg",
+  "media/fotos/saco-termico-alapa-0ac0fe9f.jpg",
+  "media/fotos/saco-termico-alapa-4094450b.jpg",
+  "media/fotos/saco-termico-alapa-32798900.jpg",
+  "media/fotos/saco-termico-alapa-6b9ca4c2.jpg",
+  "media/fotos/saco-termico-alapa-49142662.jpg",
+  "media/fotos/saco-termico-alapa-79be63af.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/saco-termico-alapa-359b9fd8.jpg": "vermelho",
+  "media/fotos/saco-termico-alapa-32798900.jpg": "laranja",
+  "media/fotos/saco-termico-alapa-6b9ca4c2.jpg": "verde",
+  "media/fotos/saco-termico-alapa-49142662.jpg": "azul-royal",
+  "media/fotos/saco-termico-alapa-79be63af.jpg": "preto"
+ },
+ "frase": "Geleira em tecido com grande capacidade e interior isotérmico.",
+ "descricao": "Geleira em tecido com grande capacidade e interior isotérmico.",
+ "cores": [
+  "preto",
+  "azul-royal",
+  "vermelho",
+  "fucsia",
+  "laranja",
+  "verde"
+ ],
+ "quantidades": [
+  {
+   "q": 100,
+   "preco": 165
+  },
+  {
+   "q": 200,
+   "preco": 295
+  }
+ ],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 55
+}
