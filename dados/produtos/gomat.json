@@ -1,0 +1,58 @@
+{
+ "slug": "gomat",
+ "familia": "garrafas-economicas",
+ "nome": "GOMAT",
+ "titulo": "Saco térmico GOMAT",
+ "tipo": "Saco térmico",
+ "desenho": "porta-chaves",
+ "fotos": [
+  "media/fotos/gomat-2968c3cd.jpg",
+  "media/fotos/gomat-288248c9.jpg",
+  "media/fotos/gomat-de1fa489.jpg",
+  "media/fotos/gomat-c8f706de.jpg",
+  "media/fotos/gomat-ddcbc103.jpg",
+  "media/fotos/gomat-7a52318a.jpg",
+  "media/fotos/gomat-53db5523.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/gomat-de1fa489.jpg": "preto",
+  "media/fotos/gomat-c8f706de.jpg": "verde",
+  "media/fotos/gomat-ddcbc103.jpg": "azul-royal",
+  "media/fotos/gomat-7a52318a.jpg": "vermelho",
+  "media/fotos/gomat-53db5523.jpg": "amarelo"
+ },
+ "frase": "Saco térmico em neopreno com fecho de correr.",
+ "descricao": "Saco térmico em neopreno com fecho de correr.",
+ "cores": [
+  "preto",
+  "verde",
+  "azul-royal",
+  "vermelho",
+  "amarelo"
+ ],
+ "quantidades": [
+  {
+   "q": 10,
+   "preco": 70
+  },
+  {
+   "q": 25,
+   "preco": 110
+  },
+  {
+   "q": 50,
+   "preco": 180
+  },
+  {
+   "q": 100,
+   "preco": 322
+  },
+  {
+   "q": 200,
+   "preco": 583
+  }
+ ],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 55
+}
