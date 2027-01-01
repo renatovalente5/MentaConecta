@@ -1,0 +1,78 @@
+{
+ "slug": "garrafa-termica-levu",
+ "familia": "garrafas-termicas",
+ "nome": "LEVU",
+ "titulo": "Garrafa LEVU",
+ "tipo": "Garrafa",
+ "grupoTipo": "Térmicas",
+ "desenho": "garrafa-termica",
+ "fotos": [
+  "media/fotos/garrafa-termica-levu-c64fd2eb.jpg",
+  "media/fotos/garrafa-termica-levu-40757ce8.jpg",
+  "media/fotos/garrafa-termica-levu-4415de3e.jpg",
+  "media/fotos/garrafa-termica-levu-4cf0b86b.jpg",
+  "media/fotos/garrafa-termica-levu-b63c19c1.jpg",
+  "media/fotos/garrafa-termica-levu-1143e2e9.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/garrafa-termica-levu-40757ce8.jpg": "azul-marinho",
+  "media/fotos/garrafa-termica-levu-4415de3e.jpg": "vermelho",
+  "media/fotos/garrafa-termica-levu-4cf0b86b.jpg": "prateado",
+  "media/fotos/garrafa-termica-levu-b63c19c1.jpg": "preto",
+  "media/fotos/garrafa-termica-levu-1143e2e9.jpg": "branco"
+ },
+ "frase": "Garrafa em aço inoxidável 304 reciclado com acabamento mate e tampa em bambu. Capacidade para 650 ml. Apresentação em ca",
+ "descricao": "Garrafa em aço inoxidável 304 reciclado com acabamento mate e tampa em bambu. Capacidade para 650 ml. Apresentação em caixa de design ecológico.",
+ "cores": [
+  "preto",
+  "vermelho",
+  "azul-marinho",
+  "prateado",
+  "branco"
+ ],
+ "quantidades": [
+  {
+   "q": 10,
+   "preco": 82
+  },
+  {
+   "q": 25,
+   "preco": 135.75
+  },
+  {
+   "q": 50,
+   "preco": 224.9
+  },
+  {
+   "q": 100,
+   "preco": 405.6
+  },
+  {
+   "q": 200,
+   "preco": 734.2
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão colorida",
+     "acrescimo": 0.25
+    }
+   ]
+  }
+ ],
+ "areas": {},
+ "especificacoes": {
+  "Material": "Aço inoxidável com parede dupla",
+  "Mínimo": "10 unidades"
+ },
+ "publicado": true,
+ "ordem": 30
+}
