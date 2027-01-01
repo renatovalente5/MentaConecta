@@ -1,0 +1,63 @@
+{
+ "slug": "kinkan",
+ "familia": "garrafas-termicas",
+ "nome": "KINKAN",
+ "titulo": "Garrafa KINKAN",
+ "tipo": "Garrafa",
+ "grupoTipo": "Térmicas",
+ "desenho": "garrafa-termica",
+ "fotos": [
+  "media/fotos/kinkan-2224f3a4.jpg",
+  "media/fotos/kinkan-a9fac46f.jpg",
+  "media/fotos/kinkan-cd113d61.jpg",
+  "media/fotos/kinkan-7cfa64de.jpg",
+  "media/fotos/kinkan-8c7bc816.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/kinkan-2224f3a4.jpg": "azul-royal",
+  "media/fotos/kinkan-a9fac46f.jpg": "preto",
+  "media/fotos/kinkan-cd113d61.jpg": "verde",
+  "media/fotos/kinkan-7cfa64de.jpg": "vermelho",
+  "media/fotos/kinkan-8c7bc816.jpg": "amarelo"
+ },
+ "frase": "Garrafa tritan com corpo translúcido colorido com tampa a condizer e pega de transporte integrada. Capacidade: 650 ml.",
+ "descricao": "Garrafa tritan com corpo translúcido colorido com tampa a condizer e pega de transporte integrada. Capacidade: 650 ml. Apresenta uma grande variedade de cores ousadas.",
+ "cores": [
+  "preto",
+  "azul-royal",
+  "verde",
+  "amarelo",
+  "vermelho"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 156
+  },
+  {
+   "q": 100,
+   "preco": 279
+  },
+  {
+   "q": 200,
+   "preco": 503
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Impressão colorida",
+     "tecnica": "cor"
+    }
+   ]
+  }
+ ],
+ "areas": {},
+ "especificacoes": {
+  "Mínimo": "50 unidades"
+ },
+ "publicado": true,
+ "ordem": 31
+}
