@@ -1,0 +1,59 @@
+{
+ "slug": "garrafa-termica-coiba",
+ "familia": "garrafas-termicas",
+ "nome": "COIBA",
+ "titulo": "Garrafa Térmica COIBA",
+ "tipo": "Garrafa Térmica",
+ "grupoTipo": "Térmicas",
+ "desenho": "garrafa-termica",
+ "fotos": [
+  "media/fotos/garrafa-termica-coiba-a686775f.jpg",
+  "media/fotos/garrafa-termica-coiba-1231f27d.jpg",
+  "media/fotos/garrafa-termica-coiba-258e9fba.jpg",
+  "media/fotos/garrafa-termica-coiba-078d8a12.jpg",
+  "media/fotos/garrafa-termica-coiba-ad148fc6.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/garrafa-termica-coiba-1231f27d.jpg": "preto"
+ },
+ "frase": "Garrafa térmica de revestimento duplo com detalhes em bambu.Tampa com pega, função de suporte, ideal para smartphone.",
+ "descricao": "Garrafa térmica em aço de revestimento duplo com detalhes em bambu. Garrafa ideal para manter as bebidas quentes e frias. Tampa com pega, função de suporte, ideal para smartphones. Capacidade: 450 ml.",
+ "cores": [
+  "preto"
+ ],
+ "quantidades": [
+  {
+   "q": 10,
+   "preco": 131
+  },
+  {
+   "q": 25,
+   "preco": 227.63
+  },
+  {
+   "q": 50,
+   "preco": 384.3
+  },
+  {
+   "q": 100,
+   "preco": 699.6
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao"
+    }
+   ]
+  }
+ ],
+ "areas": {},
+ "especificacoes": {
+  "Mínimo": "10 unidades"
+ },
+ "publicado": true,
+ "ordem": 31
+}
