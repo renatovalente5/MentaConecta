@@ -530,5 +530,28 @@
    "#1B1D24",
    "#209478"
   ]
+ },
+ {
+  "slug": "ferramentas",
+  "nome": "Ferramentas",
+  "grupo": "Construção",
+  "icone": "caneta",
+  "artigo": "a",
+  "desenhos": [
+   "autocolantes"
+  ],
+  "coresCapa": [
+   "#209478",
+   "#FFFFFF"
+  ],
+  "frase": "Uma variedade de ferramentas úteis e funcionais, ideais para oferecer como brindes personalizados. Opções práticas para o dia a dia, com personalização que reforça a identidade da sua empresa e mantém a sua marca sempre presente.",
+  "vantagens": [
+   "Maquete antes de decidir"
+  ],
+  "duvidas": [],
+  "h1": {
+   "antes": "Ferramentas",
+   "destaque": "personalizadas"
+  }
  }
 ]
