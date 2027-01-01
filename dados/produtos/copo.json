@@ -1,0 +1,61 @@
+{
+ "slug": "copo",
+ "familia": "garrafas-termicas",
+ "nome": "COPPO",
+ "titulo": "Garrafa Térmica COPPO",
+ "tipo": "Garrafa Térmica",
+ "grupoTipo": "Térmicas",
+ "desenho": "garrafa-termica",
+ "fotos": [
+  "media/fotos/copo-8a11a752.jpg",
+  "media/fotos/copo-16b0e8df.jpg",
+  "media/fotos/copo-50290b23.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/copo-16b0e8df.jpg": "branco"
+ },
+ "frase": "Garrafa térmica especial de revestimento duplo. Capacidade: 500 ml.",
+ "descricao": "Garrafa térmica especial de revestimento duplo. Capacidade: 500 ml.\nA garrafa perfeita para personalizar com padrões originais.",
+ "cores": [
+  "branco"
+ ],
+ "quantidades": [
+  {
+   "q": 10,
+   "preco": 88
+  },
+  {
+   "q": 25,
+   "preco": 145.5
+  },
+  {
+   "q": 50,
+   "preco": 241
+  },
+  {
+   "q": 100,
+   "preco": 435
+  },
+  {
+   "q": 200,
+   "preco": 768
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Impressão colorida",
+     "tecnica": "cor"
+    }
+   ]
+  }
+ ],
+ "areas": {},
+ "especificacoes": {
+  "Mínimo": "10 unidades"
+ },
+ "publicado": false,
+ "ordem": 31
+}
