@@ -1,0 +1,64 @@
+{
+ "slug": "garrafa-valsan",
+ "familia": "garrafas-termicas",
+ "nome": "VALSAN",
+ "titulo": "Garrafa VALSAN",
+ "tipo": "Garrafa",
+ "grupoTipo": "Térmicas",
+ "desenho": "garrafa-termica",
+ "fotos": [
+  "media/fotos/garrafa-valsan-0c1a0f5f.jpg",
+  "media/fotos/garrafa-valsan-a488e7b3.jpg",
+  "media/fotos/garrafa-valsan-0ac2e075.jpg",
+  "media/fotos/garrafa-valsan-7ec34c2f.jpg",
+  "media/fotos/garrafa-valsan-fd38f881.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/garrafa-valsan-0c1a0f5f.jpg": "preto",
+  "media/fotos/garrafa-valsan-a488e7b3.jpg": "natural",
+  "media/fotos/garrafa-valsan-0ac2e075.jpg": "verde",
+  "media/fotos/garrafa-valsan-7ec34c2f.jpg": "vermelho",
+  "media/fotos/garrafa-valsan-fd38f881.jpg": "azul-royal"
+ },
+ "frase": "Garrafa RPET com corpo de cor translúcida. Capacidade 600 ml. Alça de transporte incluída.",
+ "descricao": "Garrafa RPET com corpo de cor translúcida. Capacidade 600 ml. Alça de transporte incluída. Uma garrafa com um design diferente, sem esquecer o cuidado com o planeta.",
+ "cores": [
+  "azul-royal",
+  "laranja",
+  "natural",
+  "preto",
+  "verde",
+  "vermelho"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 134
+  },
+  {
+   "q": 100,
+   "preco": 260
+  },
+  {
+   "q": 200,
+   "preco": 485
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Impressão colorida",
+     "tecnica": "cor"
+    }
+   ]
+  }
+ ],
+ "areas": {},
+ "especificacoes": {
+  "Mínimo": "50 unidades"
+ },
+ "publicado": true,
+ "ordem": 29
+}
