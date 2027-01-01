@@ -1,0 +1,74 @@
+{
+ "slug": "garrafa-termica-cubel",
+ "familia": "garrafas-termicas",
+ "nome": "CUBEL",
+ "titulo": "Garrafa Térmica CUBEL",
+ "tipo": "Garrafa Térmica",
+ "grupoTipo": "Térmicas",
+ "desenho": "garrafa-termica",
+ "fotos": [
+  "media/fotos/garrafa-termica-cubel-a1cc33f6.jpg",
+  "media/fotos/garrafa-termica-cubel-a414deb6.jpg",
+  "media/fotos/garrafa-termica-cubel-e601a656.jpg",
+  "media/fotos/garrafa-termica-cubel-5525eb45.jpg",
+  "media/fotos/garrafa-termica-cubel-82ebde50.jpg",
+  "media/fotos/garrafa-termica-cubel-5f890ef3.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/garrafa-termica-cubel-a414deb6.jpg": "vermelho",
+  "media/fotos/garrafa-termica-cubel-e601a656.jpg": "verde",
+  "media/fotos/garrafa-termica-cubel-5525eb45.jpg": "bege",
+  "media/fotos/garrafa-termica-cubel-82ebde50.jpg": "preto",
+  "media/fotos/garrafa-termica-cubel-5f890ef3.jpg": "azul-marinho"
+ },
+ "frase": "Garrafa térmica de parede dupla em aço inoxidável 304 reciclado com acabamento mate. Capacidade: 550 ml.",
+ "descricao": "Garrafa térmica de parede dupla em aço inoxidável 304 reciclado com acabamento mate. Capacidade: 550 ml. Tampa a condizer. Inclui mosquetão de transporte.",
+ "cores": [
+  "preto",
+  "vermelho",
+  "azul-marinho",
+  "bege",
+  "verde"
+ ],
+ "quantidades": [
+  {
+   "q": 10,
+   "preco": 94
+  },
+  {
+   "q": 25,
+   "preco": 157.5
+  },
+  {
+   "q": 50,
+   "preco": 262.6
+  },
+  {
+   "q": 100,
+   "preco": 475.1
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão colorida",
+     "acrescimo": 0.25
+    }
+   ]
+  }
+ ],
+ "areas": {},
+ "especificacoes": {
+  "Material": "Aço inoxidável com parede dupla",
+  "Mínimo": "10 unidades"
+ },
+ "publicado": false,
+ "ordem": 30
+}
