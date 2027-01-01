@@ -1,0 +1,53 @@
+{
+ "slug": "brico",
+ "familia": "ferramentas",
+ "nome": "BRICO",
+ "titulo": "BRICO",
+ "tipo": "",
+ "fotos": [
+  "media/fotos/brico-74b06644.jpg",
+  "media/fotos/brico-c39288e4.jpg",
+  "media/fotos/brico-2ad0f1c7.jpg",
+  "media/fotos/brico-fed8521a.jpg",
+  "media/fotos/brico-50f88a3b.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/brico-c39288e4.jpg": "preto",
+  "media/fotos/brico-2ad0f1c7.jpg": "verde",
+  "media/fotos/brico-fed8521a.jpg": "azul-royal",
+  "media/fotos/brico-50f88a3b.jpg": "vermelho"
+ },
+ "frase": "Multiferramentas de alumínio em forma de caneta. 8 cabeças de chave de fenda, estrela e plana incluídas.",
+ "descricao": "Multiferramentas de alumínio em forma de caneta. 8 cabeças de chave de fenda, estrela e plana incluídas.",
+ "cores": [
+  "preto",
+  "verde",
+  "azul-royal",
+  "vermelho"
+ ],
+ "quantidades": [
+  {
+   "q": 100,
+   "preco": 210
+  },
+  {
+   "q": 200,
+   "preco": 376
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Gravação a laser",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "acrescimo": 0,
+     "tecnica": "gravacao"
+    }
+   ]
+  }
+ ],
+ "especificacoes": {},
+ "publicado": false,
+ "ordem": 51
+}
