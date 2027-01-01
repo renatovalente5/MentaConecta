@@ -1,0 +1,45 @@
+{
+ "slug": "abre-garrafas-bioko",
+ "familia": "abre-garrafas",
+ "nome": "BIOKO",
+ "titulo": "Abridor BIOKO",
+ "tipo": "Abridor",
+ "desenho": "agenda",
+ "fotos": [
+  "media/fotos/abre-garrafas-bioko-6d6a2fad.jpg",
+  "media/fotos/abre-garrafas-bioko-d022df54.jpg",
+  "media/fotos/abre-garrafas-bioko-fcde37f4.jpg",
+  "media/fotos/abre-garrafas-bioko-ec70357a.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/abre-garrafas-bioko-6d6a2fad.jpg": "verde",
+  "media/fotos/abre-garrafas-bioko-d022df54.jpg": "vermelho",
+  "media/fotos/abre-garrafas-bioko-fcde37f4.jpg": "preto",
+  "media/fotos/abre-garrafas-bioko-ec70357a.jpg": "azul-royal"
+ },
+ "frase": "Porta-chaves abridor de alumínio.",
+ "descricao": "Porta-chaves abridor de alumínio.",
+ "cores": [
+  "vermelho",
+  "azul-royal",
+  "preto",
+  "verde"
+ ],
+ "quantidades": [
+  {
+   "q": 50,
+   "preco": 100
+  },
+  {
+   "q": 100,
+   "preco": 145
+  },
+  {
+   "q": 200,
+   "preco": 260
+  }
+ ],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 54
+}
