@@ -2,6 +2,13 @@
  "familia": "guarda-chuvas",
  "tipo": "Guarda-chuva",
  "desenho": "guarda-chuva",
+ "fotos": [
+  "media/fotos/automatico-042e406a.jpg",
+  "media/fotos/automatico-a770aa33.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/automatico-042e406a.jpg": "preto"
+ },
  "opcoes": [
   {
    "grupo": "Personalização",
@@ -20,36 +27,29 @@
   }
  ],
  "slug": "automatico",
- "nome": "Automático",
+ "nome": "Stoprai",
  "grupoTipo": "Clássico",
- "frase": "Abre num botão, 8 varetas.",
- "descricao": "Guarda-chuva de 23 polegadas com abertura automática, 8 varetas em fibra de vidro e cabo curvo.",
+ "frase": "Guarda-chuva automático, cabo em EVA.Este guarda-chuva, disponível na elegante cor preto é uma combinação perfeita",
+ "descricao": "Guarda-chuva automático, P-190T, cabo em EVA.Este guarda-chuva, disponível na elegante cor preto é uma combinação perfeita de funcionalidade e design.",
  "cores": [
-  "preto",
-  "azul-marinho",
-  "vermelho",
-  "azul-royal",
-  "verde",
-  "branco",
-  "amarelo",
-  "laranja"
+  "preto"
  ],
  "quantidades": [
   {
+   "q": 10,
+   "preco": 81
+  },
+  {
    "q": 25,
-   "preco": 237.5
+   "preco": 132
   },
   {
    "q": 50,
-   "preco": 440
+   "preco": 218
   },
   {
    "q": 100,
-   "preco": 820
-  },
-  {
-   "q": 250,
-   "preco": 1912.5
+   "preco": 393
   }
  ],
  "areas": {
@@ -59,8 +59,9 @@
   "Tecido": "Poliéster pongee 190T",
   "Diâmetro": "103 cm",
   "Varetas": "8, em fibra de vidro",
-  "Mínimo": "25 unidades"
+  "Mínimo": "10 unidades"
  },
- "titulo": "Guarda-chuva automático",
+ "titulo": "Guarda-chuva Stoprai",
+ "publicado": true,
  "ordem": 39
 }
