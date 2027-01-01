@@ -36,23 +36,23 @@
  "quantidades": [
   {
    "q": 10,
-   "preco": 84.4
+   "preco": 73.5
   },
   {
    "q": 25,
-   "preco": 138.38
+   "preco": 119
   },
   {
    "q": 50,
-   "preco": 229.45
+   "preco": 196
   },
   {
    "q": 100,
-   "preco": 414
+   "preco": 354
   },
   {
    "q": 200,
-   "preco": 750.2
+   "preco": 640.2
   }
  ],
  "opcoes": [
