@@ -1,6 +1,6 @@
 {
  "slug": "multiferramentas-cirok",
- "familia": "ferramentas",
+ "familia": "guarda-chuvas",
  "nome": "CIROK",
  "titulo": "NÍVEL CIROK",
  "tipo": "NÍVEL",
@@ -40,5 +40,5 @@
  ],
  "especificacoes": {},
  "publicado": true,
- "ordem": 51
+ "ordem": 52
 }
