@@ -1,0 +1,66 @@
+{
+ "slug": "garrafa-voznan",
+ "familia": "garrafas-termicas",
+ "nome": "VOZNAN",
+ "titulo": "Garrafa VOZNAN",
+ "tipo": "Garrafa",
+ "grupoTipo": "Térmicas",
+ "desenho": "garrafa-termica",
+ "fotos": [
+  "media/fotos/garrafa-voznan-ced00710.jpg",
+  "media/fotos/garrafa-voznan-2d955991.jpg",
+  "media/fotos/garrafa-voznan-571dee80.jpg",
+  "media/fotos/garrafa-voznan-78e5fa6f.jpg",
+  "media/fotos/garrafa-voznan-0847cea8.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/garrafa-voznan-2d955991.jpg": "azul-royal",
+  "media/fotos/garrafa-voznan-571dee80.jpg": "preto",
+  "media/fotos/garrafa-voznan-78e5fa6f.jpg": "verde",
+  "media/fotos/garrafa-voznan-0847cea8.jpg": "natural"
+ },
+ "frase": "Apresenta uma elegante tampa de rosca em bambu e uma prática pega de transporte. Ideal para quem procura uma opção eco.",
+ "descricao": "Garrafão de vidro translúcido. Apresenta uma elegante tampa de rosca em bambu e uma prática pega de transporte. Ideal para quem procura uma opção ecológica e elegante para se manter hidratado. Perfeito para utilizar em viagem, combinando sustentabilidade e design moderno num só produto. Capacidade de 500 ml.",
+ "cores": [
+  "azul-royal",
+  "preto",
+  "verde",
+  "vermelho",
+  "natural"
+ ],
+ "quantidades": [
+  {
+   "q": 25,
+   "preco": 90.75
+  },
+  {
+   "q": 50,
+   "preco": 147
+  },
+  {
+   "q": 100,
+   "preco": 260
+  },
+  {
+   "q": 200,
+   "preco": 485
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Impressão colorida",
+     "tecnica": "cor"
+    }
+   ]
+  }
+ ],
+ "areas": {},
+ "especificacoes": {
+  "Mínimo": "25 unidades"
+ },
+ "publicado": true,
+ "ordem": 29
+}
