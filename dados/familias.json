@@ -323,8 +323,8 @@
  },
  {
   "slug": "garrafas-economicas",
-  "nome": "Garrafas economicas",
-  "grupo": "Garrafas",
+  "nome": "Térmicos",
+  "grupo": "Acessórios",
   "icone": "garrafa",
   "singular": "garrafa",
   "artigo": "a",
@@ -338,7 +338,7 @@
    "#D81C5C",
    "#1B1D24"
   ],
-  "frase": "Uma variedade de modelos em vidro, alumínio e plástico, ideais para brindes promocionais, eventos e divulgação da sua marca.",
+  "frase": "Bolsas térmicas práticas e funcionais, ideais para transportar alimentos e bebidas, mantendo a temperatura por mais tempo.",
   "sublinhado": "onda",
   "vantagens": [
    "Gravação a laser incluída",
@@ -359,8 +359,8 @@
    }
   ],
   "h1": {
-   "antes": "Garrafas",
-   "destaque": "económicas"
+   "antes": "Térmicos",
+   "destaque": "Diversos"
   }
  },
  {
