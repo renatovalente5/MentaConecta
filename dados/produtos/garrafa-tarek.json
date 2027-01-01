@@ -1,0 +1,90 @@
+{
+ "slug": "garrafa-tarek",
+ "familia": "garrafas-termicas",
+ "nome": "TAREK",
+ "titulo": "Garrafa TAREK",
+ "tipo": "Garrafa",
+ "grupoTipo": "Térmicas",
+ "desenho": "garrafa-termica",
+ "fotos": [
+  "media/fotos/garrafa-tarek-e9c710f2.jpg",
+  "media/fotos/garrafa-tarek-59cf0215.jpg",
+  "media/fotos/garrafa-tarek-9c724128.jpg",
+  "media/fotos/garrafa-tarek-f2172ac0.jpg",
+  "media/fotos/garrafa-tarek-67acb4b3.jpg",
+  "media/fotos/garrafa-tarek-c5be085c.jpg",
+  "media/fotos/garrafa-tarek-ae289b37.jpg",
+  "media/fotos/garrafa-tarek-70bfa170.jpg",
+  "media/fotos/garrafa-tarek-71430226.jpg",
+  "media/fotos/garrafa-tarek-3a5e25f9.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/garrafa-tarek-59cf0215.jpg": "vermelho",
+  "media/fotos/garrafa-tarek-9c724128.jpg": "azul-marinho",
+  "media/fotos/garrafa-tarek-f2172ac0.jpg": "fucsia",
+  "media/fotos/garrafa-tarek-67acb4b3.jpg": "laranja",
+  "media/fotos/garrafa-tarek-c5be085c.jpg": "verde",
+  "media/fotos/garrafa-tarek-ae289b37.jpg": "azul-royal",
+  "media/fotos/garrafa-tarek-70bfa170.jpg": "branco",
+  "media/fotos/garrafa-tarek-71430226.jpg": "preto",
+  "media/fotos/garrafa-tarek-3a5e25f9.jpg": "amarelo"
+ },
+ "frase": "Garrafa em aço inoxidável 304 com acabamento fosco. Capacidade: 790 ml. Tampa combinando com o corpo da garrafa.",
+ "descricao": "Garrafa em aço inoxidável 304 com acabamento fosco. Capacidade: 790 ml. Tampa combinando com o corpo da garrafa. Disponível em várias cores foscas, com as quais consegue um padrão diferente.",
+ "cores": [
+  "vermelho",
+  "azul-marinho",
+  "fucsia",
+  "laranja",
+  "verde",
+  "azul-royal",
+  "preto",
+  "branco",
+  "amarelo"
+ ],
+ "quantidades": [
+  {
+   "q": 10,
+   "preco": 85
+  },
+  {
+   "q": 25,
+   "preco": 127
+  },
+  {
+   "q": 50,
+   "preco": 230
+  },
+  {
+   "q": 100,
+   "preco": 401
+  },
+  {
+   "q": 200,
+   "preco": 668
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Personalização",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "tecnica": "gravacao",
+     "acrescimo": 0
+    },
+    {
+     "nome": "Impressão colorida",
+     "acrescimo": 0.2,
+     "tecnica": "cor"
+    }
+   ]
+  }
+ ],
+ "areas": {},
+ "especificacoes": {
+  "Mínimo": "10 unidades"
+ },
+ "publicado": false,
+ "ordem": 30
+}
