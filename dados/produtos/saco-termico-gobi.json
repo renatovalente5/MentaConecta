@@ -1,0 +1,52 @@
+{
+ "slug": "saco-termico-gobi",
+ "familia": "garrafas-economicas",
+ "nome": "GOBI",
+ "titulo": "Saco térmico GOBI",
+ "tipo": "Saco térmico",
+ "desenho": "porta-chaves",
+ "fotos": [
+  "media/fotos/saco-termico-gobi-78ef6126.jpg",
+  "media/fotos/saco-termico-gobi-8506af9a.jpg",
+  "media/fotos/saco-termico-gobi-033dcd38.jpg",
+  "media/fotos/saco-termico-gobi-78219221.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/saco-termico-gobi-8506af9a.jpg": "azul-royal",
+  "media/fotos/saco-termico-gobi-033dcd38.jpg": "preto",
+  "media/fotos/saco-termico-gobi-78219221.jpg": "vermelho"
+ },
+ "frase": "Saco térmico para garrafas até 1,5 L. Fabricado em RPET 600D no exterior, com um ótimo isolamento térmico no interior.",
+ "descricao": "Saco térmico para garrafas até 1,5 L. Fabricado em RPET 600D no exterior, com um ótimo isolamento térmico no interior. Apresenta um fecho de correr superior com fivela ajustável. Também inclui uma alça de ombro ajustável com mosquetões em ambas as extremidades, tornando-a mais confortável de transportar e ajustar.",
+ "cores": [
+  "azul-royal",
+  "preto",
+  "vermelho"
+ ],
+ "sobConsulta": true,
+ "quantidades": [
+  {
+   "q": 10,
+   "preco": 74
+  },
+  {
+   "q": 25,
+   "preco": 120
+  },
+  {
+   "q": 50,
+   "preco": 195
+  },
+  {
+   "q": 100,
+   "preco": 340
+  },
+  {
+   "q": 200,
+   "preco": 640
+  }
+ ],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 55
+}
