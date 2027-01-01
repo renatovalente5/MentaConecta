@@ -1,0 +1,52 @@
+{
+ "slug": "hale",
+ "familia": "ferramentas",
+ "nome": "HALE",
+ "titulo": "Lanterna HALE",
+ "tipo": "Lanterna",
+ "desenho": "autocolantes",
+ "fotos": [
+  "media/fotos/hale-62bec4d4.jpg",
+  "media/fotos/hale-b244e335.jpg",
+  "media/fotos/hale-8f23f0b5.jpg",
+  "media/fotos/hale-f257b8d5.jpg",
+  "media/fotos/hale-abebd2b5.jpg"
+ ],
+ "fotosCor": {
+  "media/fotos/hale-62bec4d4.jpg": "vermelho",
+  "media/fotos/hale-b244e335.jpg": "preto",
+  "media/fotos/hale-f257b8d5.jpg": "azul-royal"
+ },
+ "frase": "Lanterna em alumínio com acabamento metalizado com 1 LED. Incluí mosquetão de transporte. Pilhas de botão incluidas.",
+ "descricao": "Lanterna em alumínio com acabamento metalizado com 1 LED. Incluí mosquetão de transporte a combinar. Pilhas de botão incluídas.",
+ "cores": [
+  "preto",
+  "vermelho",
+  "azul-royal"
+ ],
+ "quantidades": [
+  {
+   "q": 100,
+   "preco": 210
+  },
+  {
+   "q": 200,
+   "preco": 376
+  }
+ ],
+ "opcoes": [
+  {
+   "grupo": "Gravação a laser",
+   "opcoes": [
+    {
+     "nome": "Gravação a laser",
+     "acrescimo": 0,
+     "tecnica": "gravacao"
+    }
+   ]
+  }
+ ],
+ "especificacoes": {},
+ "publicado": true,
+ "ordem": 53
+}
